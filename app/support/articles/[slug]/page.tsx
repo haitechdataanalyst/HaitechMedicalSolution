@@ -97,7 +97,7 @@ export default async function ArticlePage({ params }: PageProps) {
             {/* Back Link */}
             <Link
                 href="/support/articles"
-                className="-ml-2 inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-[15px] font-medium text-primary-700 hover:text-primary-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
+                className="text-primary-700 hover:text-primary-800 focus-visible:outline-primary-500 -ml-2 inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-[15px] font-medium focus-visible:outline-2 focus-visible:outline-offset-2"
             >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                 Back to Articles
@@ -105,7 +105,7 @@ export default async function ArticlePage({ params }: PageProps) {
 
             {/* Article Header */}
             <header className="mt-6 mb-10 md:mb-12">
-                <p className="text-[15px] font-medium text-primary-700">{article.category}</p>
+                <p className="text-primary-700 text-[15px] font-medium">{article.category}</p>
                 <h1 className="mt-3 text-[2rem] leading-[1.08] font-semibold tracking-[-0.025em] text-balance text-neutral-900 md:text-5xl">{article.title}</h1>
 
                 <p className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] text-neutral-500">
@@ -125,8 +125,8 @@ export default async function ArticlePage({ params }: PageProps) {
 
             {/* Answer box — the direct answer to the article's main question */}
             {article.summary && (
-                <aside aria-labelledby="article-summary" className="mb-12 max-w-[68ch] rounded-2xl bg-primary-50/70 px-6 py-5 md:px-7 md:py-6">
-                    <h2 id="article-summary" className="text-[15px] font-semibold text-primary-800">
+                <aside aria-labelledby="article-summary" className="bg-primary-50/70 mb-12 max-w-[68ch] rounded-2xl px-6 py-5 md:px-7 md:py-6">
+                    <h2 id="article-summary" className="text-primary-800 text-[15px] font-semibold">
                         In short
                     </h2>
                     <p className="mt-2 text-[17px] leading-[1.65] text-neutral-800">{article.summary}</p>
@@ -149,24 +149,12 @@ export default async function ArticlePage({ params }: PageProps) {
 
             {/* Enquiry CTA */}
             <aside className="mt-16 rounded-3xl bg-neutral-50 px-6 py-12 text-center md:px-12 md:py-14">
-                <h2 className="text-2xl leading-tight font-semibold tracking-[-0.02em] text-neutral-900 md:text-[2rem]">
-                    {hub?.offerLoupeFitting ? "Ready to try loupes?" : "Talk to the Haitech team"}
-                </h2>
-                <p className="mx-auto mt-3 max-w-lg text-base leading-relaxed text-neutral-600 md:text-[17px]">
-                    {hub?.offerLoupeFitting
-                        ? "Every pair is fitted to your posture and working distance. Book a fitting or ask us for a quote."
-                        : "Tell us what you are looking for and we will reply with options and a quote."}
-                </p>
+                <h2 className="text-2xl leading-tight font-semibold tracking-[-0.02em] text-neutral-900 md:text-[2rem]">Talk to the Haitech team</h2>
+                <p className="mx-auto mt-3 max-w-lg text-base leading-relaxed text-neutral-600 md:text-[17px]">Tell us what you are looking for and we will reply with options and a quote.</p>
                 <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                    {hub?.offerLoupeFitting ? (
-                        <Link href="/book-loupe-fitting" className={PILL_PRIMARY}>
-                            Book a loupe fitting
-                        </Link>
-                    ) : (
-                        <Link href="/book-demo" className={PILL_PRIMARY}>
-                            Book a demo
-                        </Link>
-                    )}
+                    <Link href="/book-demo" className={PILL_PRIMARY}>
+                        Book a demo
+                    </Link>
                     <Link href="/support/contact" className="btn btn-secondary btn-lg">
                         Request a quote
                     </Link>
@@ -185,7 +173,7 @@ export default async function ArticlePage({ params }: PageProps) {
                                 <Link href={link.href} className={cn(INTERACTIVE_CARD, "w-full flex-row items-center justify-between gap-3 p-5")}>
                                     <span aria-hidden="true" className={CARD_HOVER_SHADOW} />
                                     <span className="text-[16px] font-semibold tracking-[-0.01em] text-neutral-900">{link.label}</span>
-                                    <ChevronRight className="h-4 w-4 shrink-0 text-primary-700 transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
+                                    <ChevronRight className="text-primary-700 h-4 w-4 shrink-0 transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
                                 </Link>
                             </li>
                         ))}
@@ -197,7 +185,7 @@ export default async function ArticlePage({ params }: PageProps) {
                                         <span className="block text-[13px] font-medium text-neutral-500">Guide · {guide.readTime}</span>
                                         <span className="mt-1 block text-[16px] leading-snug font-semibold tracking-[-0.01em] text-neutral-900">{guide.title}</span>
                                     </span>
-                                    <ChevronRight className="h-4 w-4 shrink-0 text-primary-700 transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
+                                    <ChevronRight className="text-primary-700 h-4 w-4 shrink-0 transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
                                 </Link>
                             </li>
                         ))}

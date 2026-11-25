@@ -11,7 +11,7 @@ Site language and region: English (India). Prices are in INR and include GST whe
 - [Dental chairs](https://medical.haitech-group.com/dental-chairs): Almadent AY-3000, AY-6000 and AY-8000 dental chairs and units.
 - [Saddle chairs](https://medical.haitech-group.com/saddle-chairs): Salli ergonomic saddle chairs for dentists and clinicians.
 - [Endodontics](https://medical.haitech-group.com/endodontics): Bondent rotary, reciprocating and hand files, endo motors, apex locators, obturation and irrigation devices.
-- [CBCT imaging](https://medical.haitech-group.com/cbct): Bondent CBCT 1030 Pro, 1030 Pro 2-in-1 and 1020MS.
+- [CBCT imaging](https://medical.haitech-group.com/cbct): Bondent CBCT 1030 Pro and 1030 Pro 2-in-1.
 
 ## Brands
 - [Admetec](https://medical.haitech-group.com/product/admetec)
@@ -30,7 +30,6 @@ Site language and region: English (India). Prices are in INR and include GST whe
 - [Contact](https://medical.haitech-group.com/support/contact)
 
 ## Services
-- [Book a loupe fitting](https://medical.haitech-group.com/book-loupe-fitting)
 - [Book a demo](https://medical.haitech-group.com/book-demo)
 
 ## Optional

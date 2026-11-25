@@ -15,7 +15,7 @@ export const ADMETEC_FAQ = [
     },
     {
         question: "Which magnification should I choose?",
-        answer: "It depends on your specialty and the procedures you do. A fitting session lets you compare options before you order.",
+        answer: "It depends on your specialty and the procedures you do. A demo lets you compare options before you order.",
     },
     {
         question: "Can I try Admetec loupes before buying?",

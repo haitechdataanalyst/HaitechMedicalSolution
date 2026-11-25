@@ -20,7 +20,6 @@ const STATIC_PATHS = [
     "/products",
     "/about",
     "/book-demo",
-    "/book-loupe-fitting",
     "/our-frames",
     "/our-headlights",
     "/product/admetec",

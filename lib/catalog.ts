@@ -367,10 +367,10 @@ export async function getCategoryBreadcrumbs(category: Category): Promise<Breadc
     const byId = indexCategories(cats);
     const trail = categoryTrail(category, byId);
 
-    // Product-type hub first (Home → Dental Loupes → Admetec → …) when one
-    // claims this trail; brand-only trails keep the generic Products crumb.
+    // Products is always the second crumb (Home → Products → Dental Loupes → Admetec → …), so every trail can climb back up to it.
+    // A product-type hub, when one claims this trail, comes right after it.
     const hub = findHubForCategoryTrail([...trail].reverse().map((c) => c.slug));
-    const crumbs: Breadcrumb[] = [{ name: "Home", path: "/" }, hub ? { name: hub.name, path: hubPath(hub) } : { name: "Products", path: "/products" }];
+    const crumbs: Breadcrumb[] = [{ name: "Home", path: "/" }, { name: "Products", path: "/products" }, ...(hub ? [{ name: hub.name, path: hubPath(hub) }] : [])];
     for (const cat of trail) {
         // "Home → Dental Chairs → Almadent → Dental Chairs" reads as a stutter; the hub already stands in for it.
         if (hub && cat.name.toLowerCase() === hub.name.toLowerCase()) continue;

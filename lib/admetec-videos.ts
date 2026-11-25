@@ -33,7 +33,7 @@ export const ADMETEC_VIDEOS: AdmetecVideo[] = [
         ],
         uploadDate: "2023-08-24T06:02:52-07:00",
         seconds: 104,
-        cta: { href: "/book-loupe-fitting", label: "Book a loupe fitting" },
+        cta: { href: "/book-demo", label: "Book a demo" },
     },
     {
         id: "kOCvOpF45Ac",
@@ -42,7 +42,7 @@ export const ADMETEC_VIDEOS: AdmetecVideo[] = [
         points: [
             "Everything about the Ergo loupes in one film from Admetec",
             "Six single-power magnifications: 3.0x, 4.0x, 5.0x, 6.0x, 7.5x and 10x",
-            "Not sure which one? A fitting lets you compare options before you order",
+            "Not sure which one? A demo lets you compare options before you order",
         ],
         uploadDate: "2021-04-06T03:37:31-07:00",
         seconds: 255,
@@ -81,11 +81,11 @@ export const ADMETEC_VIDEOS: AdmetecVideo[] = [
         points: [
             "You wear loupes for hours, so a healthy, ergonomic posture comes first",
             "As working distance increases, you may need higher magnification to keep a sharp view without giving up your posture",
-            "Your working distance is one of the things your loupe fitting takes into account",
+            "Your working distance shapes which magnification suits you, so mention it when you book a demo",
         ],
         uploadDate: "2025-12-21T04:06:42-08:00",
         seconds: 55,
-        cta: { href: "/book-loupe-fitting", label: "Book a loupe fitting" },
+        cta: { href: "/book-demo", label: "Book a demo" },
     },
 ];
 

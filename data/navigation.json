@@ -14,13 +14,13 @@
                 { "label": "Saddle Chairs", "href": "/saddle-chairs" },
                 { "label": "Endodontics", "href": "/endodontics" },
                 { "label": "CBCT Imaging", "href": "/cbct" },
-                { "label": "Diamond Burs", "href": "/product-category/strauss" },
-                { "label": "Surgical Instruments", "href": "/product-category/medesy" }
+                { "label": "Diamond Burs (Strauss)", "href": "/product-category/strauss" },
+                { "label": "Surgical Instruments (Medesy)", "href": "/product-category/medesy" }
             ]
         },
         {
             "label": "Brands",
-            "href": "/products",
+            "href": "/products#brands",
             "children": [
                 { "label": "Admetec", "href": "/product-category/admetec" },
                 { "label": "Salli", "href": "/product-category/salli" },
@@ -30,8 +30,25 @@
                 { "label": "Bondent", "href": "/product-category/bondent" }
             ]
         },
-        { "label": "About Us", "href": "/about" },
-        { "label": "Support", "href": "/support" }
+        {
+            "label": "About Us",
+            "href": "/about",
+            "children": [
+                { "label": "Our Company", "href": "/about" },
+                { "label": "Our Team", "href": "/about#team" }
+            ]
+        },
+        {
+            "label": "Support",
+            "href": "/support",
+            "children": [
+                { "label": "Contact Us", "href": "/support/contact" },
+                { "label": "Book a Demo", "href": "/book-demo" },
+                { "label": "Help Center", "href": "/support/faq" },
+                { "label": "Articles", "href": "/support/articles" },
+                { "label": "Policies", "href": "/support/policies" }
+            ]
+        }
     ],
     "footer": {
         "sections": [
@@ -43,8 +60,8 @@
                     { "label": "Saddle Chairs", "href": "/saddle-chairs" },
                     { "label": "Endodontics", "href": "/endodontics" },
                     { "label": "CBCT Imaging", "href": "/cbct" },
-                    { "label": "Diamond Burs", "href": "/product-category/strauss" },
-                    { "label": "Surgical Instruments", "href": "/product-category/medesy" }
+                    { "label": "Diamond Burs (Strauss)", "href": "/product-category/strauss" },
+                    { "label": "Surgical Instruments (Medesy)", "href": "/product-category/medesy" }
                 ]
             },
             {
@@ -63,9 +80,9 @@
                 "links": [
                     { "label": "Contact Us", "href": "/support/contact" },
                     { "label": "Book a Demo", "href": "/book-demo" },
-                    { "label": "Book a Loupe Fitting", "href": "/book-loupe-fitting" },
                     { "label": "Help Center", "href": "/support/faq" },
-                    { "label": "Articles", "href": "/support/articles" }
+                    { "label": "Articles", "href": "/support/articles" },
+                    { "label": "Policies", "href": "/support/policies" }
                 ]
             },
             {

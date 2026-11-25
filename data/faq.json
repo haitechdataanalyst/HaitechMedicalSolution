@@ -281,12 +281,12 @@
                 {
                     "id": 400,
                     "question": "Which CBCT machines does Haitech supply?",
-                    "answer": "Haitech supplies three Bondent systems:\n• Bondent CBCT-1030 Pro: an AI-powered CBCT, panoramic and cephalometric imaging system\n• Bondent CBCT-1030 Pro (2-in-1): an all-in-one CBCT, panoramic and 3D cephalometric imaging system\n• Bondent CBCT 1020MS: a 3D CBCT, panoramic and cephalometric imaging system with an 18x10 cm FOV"
+                    "answer": "Haitech supplies two Bondent systems:\n• Bondent CBCT-1030 Pro: an AI-powered CBCT, panoramic and cephalometric imaging system\n• Bondent CBCT-1030 Pro (2-in-1): an all-in-one CBCT, panoramic and 3D cephalometric imaging system"
                 },
                 {
                     "id": 401,
                     "question": "What field of view do the CBCT models offer?",
-                    "answer": "The Bondent CBCT-1030 Pro and CBCT-1030 Pro (2-in-1) offer six fields of view: 16x18, 16x10, 12x8, 8x8, 8x5 and 5x5 cm. The Bondent CBCT 1020MS offers four: 18x10, 8x8, 5x5 and 4x4 cm."
+                    "answer": "The Bondent CBCT-1030 Pro and CBCT-1030 Pro (2-in-1) offer six fields of view: 16x18, 16x10, 12x8, 8x8, 8x5 and 5x5 cm."
                 },
                 {
                     "id": 402,

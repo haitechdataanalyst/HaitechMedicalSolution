@@ -180,8 +180,8 @@
     "lastmod": "2026-10-14"
   },
   "category:77": {
-    "hash": "9aa41d7c31bb8ab4",
-    "lastmod": "2026-10-14"
+    "hash": "b4283ea997d3aa94",
+    "lastmod": "2026-11-13"
   },
   "category:79": {
     "hash": "a8f018d3cd57e954",
@@ -192,28 +192,24 @@
     "lastmod": "2026-10-14"
   },
   "hubs": {
-    "hash": "4f7c4c421133a75c",
-    "lastmod": "2026-10-28"
+    "hash": "4d5c3a6950bc4eac",
+    "lastmod": "2026-11-13"
   },
   "lights": {
     "hash": "4c184325ab067608",
     "lastmod": "2026-10-28"
   },
   "page:/": {
-    "hash": "296749e085f18845",
-    "lastmod": "2026-10-28"
+    "hash": "a008cf87762df46b",
+    "lastmod": "2026-11-13"
   },
   "page:/about": {
     "hash": "2e7b57f5eda2fa02",
     "lastmod": "2026-10-28"
   },
   "page:/book-demo": {
-    "hash": "120be6eaf7c7d619",
-    "lastmod": "2026-10-14"
-  },
-  "page:/book-loupe-fitting": {
-    "hash": "17dbcd215e4d3f60",
-    "lastmod": "2026-10-14"
+    "hash": "40ad0bd4a2b27dac",
+    "lastmod": "2026-11-13"
   },
   "page:/our-frames": {
     "hash": "b20f540b4600e40e",
@@ -224,16 +220,16 @@
     "lastmod": "2026-10-28"
   },
   "page:/product/admetec": {
-    "hash": "e33dd1e06992f875",
-    "lastmod": "2026-10-28"
+    "hash": "57d2382b619d0c4e",
+    "lastmod": "2026-11-13"
   },
   "page:/product/almadent": {
     "hash": "c4568e57ccf9c8e9",
     "lastmod": "2026-10-28"
   },
   "page:/product/bondent": {
-    "hash": "d3bf8c88972db1c8",
-    "lastmod": "2026-10-28"
+    "hash": "89d6bd06b1ee24e0",
+    "lastmod": "2026-11-13"
   },
   "page:/product/medesy": {
     "hash": "fb20836dfbeb142a",
@@ -252,16 +248,16 @@
     "lastmod": "2026-10-28"
   },
   "page:/support": {
-    "hash": "93c56a160cf0b0c8",
-    "lastmod": "2026-10-14"
+    "hash": "1c13a4489f0b666d",
+    "lastmod": "2026-11-13"
   },
   "page:/support/articles": {
     "hash": "8db77a01012d231b",
     "lastmod": "2026-02-24"
   },
   "page:/support/contact": {
-    "hash": "137917a0e68fe41b",
-    "lastmod": "2026-10-14"
+    "hash": "fa5fffd9c9286b2b",
+    "lastmod": "2026-11-13"
   },
   "page:/support/faq": {
     "hash": "8be19bc3912f52ef",
@@ -405,10 +401,6 @@
   },
   "product:castroviejo-scissors": {
     "hash": "b697df12003f6717",
-    "lastmod": "2026-10-14"
-  },
-  "product:cbct-1020ms": {
-    "hash": "c816adad9140e502",
     "lastmod": "2026-10-14"
   },
   "product:cc-one-blue": {
@@ -752,20 +744,20 @@
     "lastmod": "2026-10-14"
   },
   "product:prismatic-3.8x": {
-    "hash": "135cf0c1ba99951a",
-    "lastmod": "2026-10-27"
+    "hash": "9182cbfb663bb046",
+    "lastmod": "2026-11-13"
   },
   "product:prismatic-4.8x": {
-    "hash": "df945e192d39d5e4",
-    "lastmod": "2026-10-27"
+    "hash": "88d2f313e5102378",
+    "lastmod": "2026-11-13"
   },
   "product:prismatic-5.8x": {
-    "hash": "dd10bbd0f26128c5",
-    "lastmod": "2026-10-27"
+    "hash": "07925be7f909e8eb",
+    "lastmod": "2026-11-13"
   },
   "product:prismatic-7.2x": {
-    "hash": "fab2697403c0d3c3",
-    "lastmod": "2026-10-27"
+    "hash": "d0213ac087fa4b24",
+    "lastmod": "2026-11-13"
   },
   "product:rsi-intro": {
     "hash": "77f9c161ec3a713b",
