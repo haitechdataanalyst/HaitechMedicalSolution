@@ -26,11 +26,7 @@ export interface CategoryBrowserProps {
     fetchCategoryContents: (categoryId: number) => Promise<{ type: "categories" | "products"; items: CategoryWithPath[] | ProductWithPath[] }>;
 }
 
-type ContentState =
-    | { status: "idle" }
-    | { status: "loading" }
-    | { status: "categories"; items: CategoryWithPath[] }
-    | { status: "products"; items: ProductWithPath[] };
+type ContentState = { status: "idle" } | { status: "loading" } | { status: "categories"; items: CategoryWithPath[] } | { status: "products"; items: ProductWithPath[] };
 
 type NavEntry = { id: number; name: string; path?: string };
 type SortOption = "default" | "price-asc" | "price-desc" | "name-asc";
@@ -39,14 +35,6 @@ const PAGE_SIZE = 12;
 // Search and sort only earn their space on longer lists; a handful of categories needs neither.
 const SEARCH_SORT_MIN_ITEMS = 8;
 const PLACEHOLDER = "/images/site/placeholder.svg";
-
-const BRAND_CATEGORY: Record<string, string> = {
-    Admetec: "Loupes · Optics",
-    Almadent: "Dental Chairs",
-    Medesy: "Instruments",
-    Salli: "Ergonomic Seating",
-    Strauss: "Burs · Rotary",
-};
 
 // Same card material and grid as components/catalog/CategoryPageClient.
 const CARD_CLASS = `${INTERACTIVE_CARD} p-2`;
@@ -58,20 +46,15 @@ const EMPTY = `${SURFACE_CARD} flex h-40 items-center justify-center px-6 text-c
 
 function SafeImage({ src, alt, ...props }: React.ComponentProps<typeof Image>) {
     const [imgSrc, setImgSrc] = useState((src as string) || PLACEHOLDER);
-    useEffect(() => { setImgSrc((src as string) || PLACEHOLDER); }, [src]);
-    return (
-        <Image
-            {...props}
-            src={imgSrc}
-            alt={alt}
-            onError={() => setImgSrc(PLACEHOLDER)}
-        />
-    );
+    useEffect(() => {
+        setImgSrc((src as string) || PLACEHOLDER);
+    }, [src]);
+    return <Image {...props} src={imgSrc} alt={alt} onError={() => setImgSrc(PLACEHOLDER)} />;
 }
 
 function CardLink({ label }: { label: string }) {
     return (
-        <span className="text-primary-700 mt-auto inline-flex items-center gap-1 pt-3 text-sm font-medium">
+        <span className="text-primary-700 mt-auto inline-flex items-center gap-1 pt-3 text-sm font-medium whitespace-nowrap">
             {label}
             <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
         </span>
@@ -86,7 +69,7 @@ function CategoryCard({ category, onClick }: { category: CategoryWithPath; onCli
                 <SafeImage src={category.image || PLACEHOLDER} alt={category.name} fill className={CARD_IMAGE} sizes={CARD_SIZES} />
             </div>
             <div className="flex flex-1 flex-col px-2.5 pt-4 pb-2.5">
-                <h3 className="line-clamp-2 text-[15px] leading-snug font-semibold tracking-[-0.01em] text-neutral-900">{category.name}</h3>
+                <h3 className="line-clamp-2 text-base leading-snug font-bold tracking-[-0.01em] text-neutral-900">{category.name}</h3>
                 <CardLink label="View range" />
             </div>
         </button>
@@ -94,11 +77,7 @@ function CategoryCard({ category, onClick }: { category: CategoryWithPath; onCli
 }
 
 function ProductCard({ product }: { product: ProductWithPath }) {
-    const image =
-        product.defaultImage ||
-        product.variants?.[0]?.image ||
-        (product.gallery && product.gallery.length > 0 ? product.gallery[0] : "") ||
-        PLACEHOLDER;
+    const image = product.defaultImage || product.variants?.[0]?.image || (product.gallery && product.gallery.length > 0 ? product.gallery[0] : "") || PLACEHOLDER;
     const path = product.path || `/product/${product.slug}`;
     const showPrice = shouldShowPrice(detectBrand(product.sku).name);
 
@@ -109,17 +88,17 @@ function ProductCard({ product }: { product: ProductWithPath }) {
                 <SafeImage src={image} alt={product.name} fill className={CARD_IMAGE} sizes={CARD_SIZES} />
             </div>
             <div className="flex flex-1 flex-col px-2.5 pt-4 pb-2.5">
-                <h3 className="line-clamp-2 text-[15px] leading-snug font-semibold tracking-[-0.01em] text-neutral-900">{product.name}</h3>
-                {showPrice && (product.basePrice ? (
-                    <p className="mt-2 text-base font-semibold text-neutral-900 tabular-nums">
-                        {formatPrice(product.basePrice, product.currency ?? "INR")}
-                    </p>
-                ) : (
-                    <p className="mt-2 text-[13px] text-neutral-500">Price on request</p>
-                ))}
-                <div className="mt-auto flex items-end justify-between gap-2">
-                    <CardLink label="View" />
-                    <span className="pb-px text-xs font-medium text-emerald-700">Free Delivery</span>
+                <h3 className="line-clamp-2 text-base leading-snug font-bold tracking-[-0.01em] text-neutral-900">{product.name}</h3>
+                {showPrice &&
+                    (product.basePrice ? (
+                        <p className="mt-2 text-lg font-bold text-neutral-900 tabular-nums">{formatPrice(product.basePrice, product.currency ?? "INR")}</p>
+                    ) : (
+                        <p className="mt-2 text-[13px] text-neutral-500">Price on request</p>
+                    ))}
+                {/* The whole card is the link, so phones drop this row and keep just the photo, name and price. */}
+                <div className="mt-auto flex flex-wrap items-end justify-between gap-x-2 gap-y-1 max-sm:hidden">
+                    <CardLink label="View details" />
+                    <span className="pb-px text-xs font-medium whitespace-nowrap text-emerald-700">Free Delivery</span>
                 </div>
             </div>
         </Link>
@@ -141,7 +120,9 @@ export default function CategoryBrowser({ initialCategories, fetchCategoryConten
     const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
     useEffect(() => {
-        return () => { if (fadeTimer.current) clearTimeout(fadeTimer.current); };
+        return () => {
+            if (fadeTimer.current) clearTimeout(fadeTimer.current);
+        };
     }, []);
 
     const transitionTo = useCallback((newContent: ContentState) => {
@@ -163,11 +144,7 @@ export default function CategoryBrowser({ initialCategories, fetchCategoryConten
                     router.push(nodePath || item.path || `/product/${item.slug}`);
                     return;
                 }
-                transitionTo(
-                    cached.type === "categories"
-                        ? { status: "categories", items: cached.items as CategoryWithPath[] }
-                        : { status: "products", items: cached.items as ProductWithPath[] }
-                );
+                transitionTo(cached.type === "categories" ? { status: "categories", items: cached.items as CategoryWithPath[] } : { status: "products", items: cached.items as ProductWithPath[] });
                 return;
             }
 
@@ -183,11 +160,7 @@ export default function CategoryBrowser({ initialCategories, fetchCategoryConten
                     return;
                 }
 
-                transitionTo(
-                    result.type === "categories"
-                        ? { status: "categories", items: result.items as CategoryWithPath[] }
-                        : { status: "products", items: result.items as ProductWithPath[] }
-                );
+                transitionTo(result.type === "categories" ? { status: "categories", items: result.items as CategoryWithPath[] } : { status: "products", items: result.items as ProductWithPath[] });
             } catch {
                 transitionTo({ status: "idle" });
             }
@@ -275,12 +248,10 @@ export default function CategoryBrowser({ initialCategories, fetchCategoryConten
 
     return (
         <div className="flex flex-col">
-
             {/* ── Brand tiles: logos on every screen size ── */}
             <div className="grid grid-cols-3 gap-2 sm:gap-3 lg:grid-cols-6" role="group" aria-label="Brands">
                 {initialCategories.map((cat) => {
                     const isActive = activeBrandId === cat.id;
-                    const categoryLabel = BRAND_CATEGORY[cat.name];
                     return (
                         <button
                             key={cat.id}
@@ -292,15 +263,17 @@ export default function CategoryBrowser({ initialCategories, fetchCategoryConten
                                 isActive ? "ring-primary-600 shadow-[0_1px_2px_rgba(15,23,42,0.04)] ring-2" : "ring-1 ring-neutral-900/[0.06] hover:ring-neutral-900/[0.14]"
                             )}
                         >
-                            {cat.image && (
-                                <div className="relative h-8 w-16 shrink-0 sm:h-10 sm:w-20">
-                                    <Image src={cat.image} alt="" fill className="object-contain" sizes="80px" />
-                                </div>
+                            {/* The logo already says the name, so it stands alone (large); the name stays for screen readers. A brand with no logo shows its name. */}
+                            {cat.image ? (
+                                <>
+                                    <div className="relative h-12 w-full shrink-0 sm:h-14 lg:h-16">
+                                        <Image src={cat.image} alt="" fill className="object-contain" sizes="(max-width: 640px) 33vw, 160px" />
+                                    </div>
+                                    <span className="sr-only">{cat.name}</span>
+                                </>
+                            ) : (
+                                <p className={cn("text-[15px] leading-tight font-semibold tracking-[-0.01em]", isActive ? "text-primary-800" : "text-neutral-900")}>{cat.name}</p>
                             )}
-                            <div className="space-y-0.5">
-                                <p className={cn("text-[13px] leading-tight font-semibold tracking-[-0.01em] sm:text-[15px]", isActive ? "text-primary-800" : "text-neutral-900")}>{cat.name}</p>
-                                {categoryLabel && <p className="hidden text-[13px] leading-tight text-neutral-500 sm:block">{categoryLabel}</p>}
-                            </div>
                         </button>
                     );
                 })}
@@ -378,7 +351,6 @@ export default function CategoryBrowser({ initialCategories, fetchCategoryConten
 
             {/* ── Grid ── */}
             <div className={cn("transition-opacity duration-150", content.status !== "idle" && "mt-6", isFading ? "opacity-0" : "opacity-100")}>
-
                 {content.status === "loading" && (
                     <div className={cn(GRID, "motion-safe:animate-pulse")} aria-hidden="true">
                         {Array.from({ length: 8 }).map((_, i) => (
@@ -387,9 +359,7 @@ export default function CategoryBrowser({ initialCategories, fetchCategoryConten
                     </div>
                 )}
 
-                {content.status === "categories" && displayItems.length === 0 && (
-                    <div className={EMPTY}>No categories found{searchQuery ? ` for "${searchQuery}"` : ""}</div>
-                )}
+                {content.status === "categories" && displayItems.length === 0 && <div className={EMPTY}>No categories found{searchQuery ? ` for "${searchQuery}"` : ""}</div>}
 
                 {content.status === "categories" && displayItems.length > 0 && (
                     <BalancedGrid>
@@ -399,9 +369,7 @@ export default function CategoryBrowser({ initialCategories, fetchCategoryConten
                     </BalancedGrid>
                 )}
 
-                {content.status === "products" && displayItems.length === 0 && (
-                    <div className={EMPTY}>No products found{searchQuery ? ` for "${searchQuery}"` : ""}</div>
-                )}
+                {content.status === "products" && displayItems.length === 0 && <div className={EMPTY}>No products found{searchQuery ? ` for "${searchQuery}"` : ""}</div>}
 
                 {content.status === "products" && displayItems.length > 0 && (
                     <BalancedGrid>

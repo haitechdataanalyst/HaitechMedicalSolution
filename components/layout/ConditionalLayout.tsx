@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { TopHeader, Header, Footer } from "@/components/layout";
 import { PageTransition } from "@/components/layout/PageTransition";
@@ -16,13 +17,31 @@ const AUTH_ROUTES = ["/login", "/signup", "/register", "/forgot-password", "/das
 
 // Two calm round actions. On hover-capable devices a label fades in beside the button (opacity/transform only).
 const ACTION =
-    "group relative flex h-12 w-12 items-center justify-center rounded-full text-white shadow-[0_6px_20px_-6px_rgba(15,23,42,0.35)] transition-[background-color,transform] duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 motion-safe:active:scale-[0.94]";
+    "group relative flex h-11 w-11 items-center justify-center rounded-full text-white sm:h-12 sm:w-12 shadow-[0_6px_20px_-6px_rgba(15,23,42,0.35)] transition-[background-color,transform] duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 motion-safe:active:scale-[0.94]";
 const LABEL =
     "pointer-events-none absolute right-full mr-3 hidden translate-x-1 rounded-full bg-neutral-900/85 px-3 py-1.5 text-[13px] font-medium whitespace-nowrap text-white opacity-0 transition-[opacity,transform] duration-200 ease-out group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 [@media(hover:hover)]:block";
+
+// Scrolling down further than this, by at least this much in one go, tucks the buttons away; any upward scroll brings them back.
+const AWAY_AFTER_PX = 160;
+const SCROLL_NOISE_PX = 6;
 
 function FloatingButtons() {
     const { items } = useCompare();
     const hasCompareBar = items.length > 0;
+    const [away, setAway] = useState(false);
+
+    useEffect(() => {
+        let lastY = window.scrollY;
+        const onScroll = () => {
+            const y = window.scrollY;
+            const delta = y - lastY;
+            if (Math.abs(delta) < SCROLL_NOISE_PX) return;
+            lastY = y;
+            setAway(delta > 0 && y > AWAY_AFTER_PX);
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => window.removeEventListener("scroll", onScroll);
+    }, []);
 
     const handleWhatsApp = () => {
         const clean = siteConfig.company.phone.replace(/\D/g, "");
@@ -33,7 +52,7 @@ function FloatingButtons() {
     const bottom = hasCompareBar ? "calc(68px + env(safe-area-inset-bottom, 0px) + 1rem)" : "calc(env(safe-area-inset-bottom, 0px) + 1.25rem)";
 
     return (
-        <div className="floating-actions fixed right-4 z-40 flex flex-col gap-3 sm:right-6" style={{ bottom }}>
+        <div className="floating-actions fixed right-4 z-40 flex flex-col gap-2.5 sm:right-6 sm:gap-3" data-away={away} style={{ bottom }}>
             {/* Get a Quote */}
             <Link href="/support/contact" className={`${ACTION} bg-primary-800 hover:bg-primary-900`} aria-label="Get a Quote">
                 <MessageSquare size={20} aria-hidden="true" />

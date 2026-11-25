@@ -15,6 +15,7 @@ import PrescriptionSection from "./PrescriptionSection";
 import MatchHeadlightsSection from "./MatchHeadlightsSection";
 import TempleTipEngraving from "./TempleTipEngraving";
 import BoxEngraving from "./BoxEngraving";
+import MobileCollapse from "./MobileCollapse";
 import SalliCustomizationSection, { SalliSelection } from "./SalliCustomizationSection";
 import { ShoppingCart, FileDown, HelpCircle, Tag, Zap, FileText, Heart, GitCompareArrows, Share2 } from "lucide-react";
 import { toast } from "sonner";
@@ -227,6 +228,16 @@ export default function ActionsBlock({ data, product, onVariantSelect, frames = 
         }
     };
 
+    // The optional extras that exist for this product, and the one line that names them while they are folded away on a phone.
+    const showMatchHeadlights = !!data.matchHeadlights?.enabled && headlightCategories.length > 0;
+    const addOnNames = [
+        data.prescription?.enabled ? "Prescription" : "",
+        showMatchHeadlights ? "Headlights" : "",
+        data.templeTipEngraving?.enabled || data.boxEngraving?.enabled ? "Engraving" : "",
+    ].filter(Boolean);
+    const hasAddOns = addOnNames.length > 0;
+    const addOnSummary = addOnNames.join(" · ");
+
     // Only bail if there is truly nothing to show
     if (!data.addToCart && !catalogueUrl && !product.catalogueFile) {
         return null;
@@ -317,17 +328,22 @@ export default function ActionsBlock({ data, product, onVariantSelect, frames = 
                                 );
                             })}
 
-                        {/* Prescription Section */}
-                        {data.prescription?.enabled && <PrescriptionSection config={data.prescription} onFileChange={setPrescriptionFile} />}
+                        {/* Optional extras: one tap on a phone, always open from lg up (see MobileCollapse). */}
+                        {hasAddOns && (
+                            <MobileCollapse title="Customise your loupes" summary={addOnSummary}>
+                                {/* Prescription Section */}
+                                {data.prescription?.enabled && <PrescriptionSection config={data.prescription} onFileChange={setPrescriptionFile} />}
 
-                        {/* Match Headlights Section */}
-                        {data.matchHeadlights?.enabled && headlightCategories.length > 0 && <MatchHeadlightsSection config={data.matchHeadlights} headlightCategories={headlightCategories} />}
+                                {/* Match Headlights Section */}
+                                {showMatchHeadlights && <MatchHeadlightsSection config={data.matchHeadlights!} headlightCategories={headlightCategories} />}
 
-                        {/* Temple Tip Engraving Section */}
-                        {data.templeTipEngraving?.enabled && <TempleTipEngraving config={data.templeTipEngraving} onTextChange={setTempleTipText} />}
+                                {/* Temple Tip Engraving Section */}
+                                {data.templeTipEngraving?.enabled && <TempleTipEngraving config={data.templeTipEngraving} onTextChange={setTempleTipText} />}
 
-                        {/* Box Engraving Section */}
-                        {data.boxEngraving?.enabled && <BoxEngraving config={data.boxEngraving} onTextChange={setBoxEngravingText} />}
+                                {/* Box Engraving Section */}
+                                {data.boxEngraving?.enabled && <BoxEngraving config={data.boxEngraving} onTextChange={setBoxEngravingText} />}
+                            </MobileCollapse>
+                        )}
 
                         {/* Cart / order buttons — the quote CTA for capital equipment
                         is never gated behind COMMERCE_ENABLED: requesting a quote

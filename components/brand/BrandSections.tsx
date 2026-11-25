@@ -64,7 +64,7 @@ export function BrandHero({ name, tagline, description, primary, secondary, path
                 <nav aria-label="Breadcrumb" className="text-[13px] text-neutral-500">
                     <ol className="flex flex-wrap items-center">
                         <li>
-                            <Link href="/" className="hover:text-primary-700 inline-flex min-h-11 items-center">
+                            <Link href="/" className="hover:text-primary-700 inline-flex min-h-11 min-w-11 items-center">
                                 Home
                             </Link>
                         </li>
@@ -236,9 +236,15 @@ export function BrandPillars({ title, subtitle, items, columns = 3, tone = "whit
             <ScrollReveal variant="fade">
                 <SectionHeader title={title} subtitle={subtitle} />
             </ScrollReveal>
-            <ul className={cn("grid gap-5 sm:grid-cols-2 md:gap-6", columns === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4")}>
+            {/* Phone: a snapping row of cards (the next one peeks in); from sm up the grid is as before. */}
+            <ul
+                className={cn(
+                    "grid gap-5 max-sm:relative max-sm:-mx-[var(--container-padding)] max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-pl-[var(--container-padding)] max-sm:[scrollbar-width:none] max-sm:items-stretch max-sm:gap-4 max-sm:overflow-x-auto max-sm:px-[var(--container-padding)] max-sm:pb-3 sm:grid-cols-2 md:gap-6 max-sm:[&::-webkit-scrollbar]:hidden",
+                    columns === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"
+                )}
+            >
                 {items.map((item) => (
-                    <li key={item.title} className={cn(SURFACE_CARD, "p-6 md:p-7")}>
+                    <li key={item.title} className={cn(SURFACE_CARD, "p-6 max-sm:w-[78vw] max-sm:max-w-[320px] max-sm:shrink-0 max-sm:snap-start md:p-7")}>
                         <span className="text-primary-700 block [&_svg]:h-6 [&_svg]:w-6" aria-hidden="true">
                             {item.icon}
                         </span>
@@ -292,7 +298,7 @@ export function BrandProductCards({
             </ScrollReveal>
             <ul
                 className={cn(
-                    "-mx-[var(--container-padding)] flex snap-x snap-mandatory scroll-pl-[var(--container-padding)] gap-4 overflow-x-auto px-[var(--container-padding)] pb-3 [scrollbar-width:none] md:mx-0 md:grid md:snap-none md:gap-5 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden",
+                    "relative -mx-[var(--container-padding)] flex snap-x snap-mandatory scroll-pl-[var(--container-padding)] [scrollbar-width:none] gap-4 overflow-x-auto px-[var(--container-padding)] pb-3 md:mx-0 md:grid md:snap-none md:gap-5 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden",
                     PRODUCT_COLUMNS[columns]
                 )}
             >
@@ -306,13 +312,14 @@ export function BrandProductCards({
                                     alt={item.name}
                                     fill
                                     sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 78vw"
-                                    className="object-contain p-8 mix-blend-multiply transition-transform duration-200 ease-out motion-safe:group-hover:scale-[1.03]"
+                                    className="object-contain p-8 mix-blend-multiply transition-transform duration-200 ease-out motion-safe:group-hover:scale-[1.03] max-sm:p-3"
                                 />
                             </div>
+                            {/* On a phone a card is the photo, the name, a two-line hint and the cue: the small meta line is left out. */}
                             <div className="flex flex-1 flex-col px-3 pt-4 pb-3">
-                                <h3 className="text-[17px] font-semibold tracking-[-0.015em] text-neutral-900">{item.name}</h3>
-                                {item.meta && <p className="mt-1 text-[13px] text-neutral-500">{item.meta}</p>}
-                                {item.description && <p className="mt-1.5 text-[15px] leading-relaxed text-neutral-600">{item.description}</p>}
+                                <h3 className="text-lg font-bold tracking-[-0.015em] text-neutral-900">{item.name}</h3>
+                                {item.meta && <p className="mt-1 text-[13px] text-neutral-500 max-sm:hidden">{item.meta}</p>}
+                                {item.description && <p className="mt-1.5 text-[15px] leading-relaxed text-neutral-600 max-sm:line-clamp-2">{item.description}</p>}
                                 <span className="text-primary-700 mt-auto inline-flex items-center gap-1 pt-4 text-[15px] font-medium">
                                     {item.cta ?? "Explore"}
                                     <ChevronRight className="h-4 w-4 transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />

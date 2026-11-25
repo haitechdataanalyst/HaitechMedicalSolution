@@ -28,10 +28,11 @@ export default function TrendingProducts({ products }: TrendingProductsProps) {
                     <SectionHeader title="Trending Products" link={{ href: "/products", label: "See all" }} />
                 </ScrollReveal>
 
-                {/* Mobile: a snapping shelf that bleeds to the screen edge */}
-                <ul className="scrollbar-hide -mx-(--container-padding) flex snap-x snap-mandatory scroll-px-(--container-padding) gap-3 overflow-x-auto px-(--container-padding) pb-4 md:hidden">
+                {/* Mobile: a snapping shelf that bleeds to the screen edge. One large card at a time with the next one peeking in,
+                    so a high-ticket product gets a real photo; every card in the row is stretched to the same height. */}
+                <ul className="scrollbar-hide relative -mx-(--container-padding) flex snap-x snap-mandatory scroll-px-(--container-padding) items-stretch gap-4 overflow-x-auto px-(--container-padding) pb-4 md:hidden">
                     {items.map((product) => (
-                        <li key={product.slug} className="w-[46%] max-w-[200px] flex-none snap-start">
+                        <li key={product.slug} className="flex w-[78vw] max-w-[320px] flex-none snap-start [&>*]:w-full">
                             <ProductCard entity={product} href={product.path} image={productImage(product)} />
                         </li>
                     ))}

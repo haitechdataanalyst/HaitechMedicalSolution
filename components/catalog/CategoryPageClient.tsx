@@ -12,6 +12,7 @@ import { detectBrand } from "@/lib/brand";
 import { isCatalogueProductId } from "@/lib/headlight-products";
 import { CARD_HOVER_SHADOW, INTERACTIVE_CARD } from "@/components/ui/surfaces";
 import BalancedGrid from "./BalancedGrid";
+import MobilePriceFilter from "./MobilePriceFilter";
 
 interface CategoryPageClientProps {
     initialItems: CategoryWithPath[] | ProductWithPath[];
@@ -21,6 +22,8 @@ interface CategoryPageClientProps {
 type SortOption = "default" | "price-asc" | "price-desc" | "name-asc";
 
 const PAGE_SIZE = 16;
+// Below this many categories, a phone gets no search or sort row.
+const SEARCH_SORT_MIN_ITEMS = 8;
 const PLACEHOLDER = "/images/site/placeholder.svg";
 
 function SafeImage({ src, alt, ...props }: React.ComponentProps<typeof Image>) {
@@ -36,7 +39,7 @@ const CARD_SIZES = "(max-width: 1024px) 50vw, 360px";
 
 function CardLink({ label }: { label: string }) {
     return (
-        <span className="text-primary-700 mt-auto inline-flex items-center gap-1 pt-3 text-sm font-medium">
+        <span className="text-primary-700 mt-auto inline-flex items-center gap-1 pt-3 text-sm font-medium whitespace-nowrap">
             {label}
             <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
         </span>
@@ -49,11 +52,11 @@ function CategoryCard({ category }: { category: CategoryWithPath }) {
     return (
         <Link href={href} className={CARD_CLASS}>
             <span aria-hidden="true" className={CARD_HOVER_SHADOW} />
-            <div className={CARD_MEDIA}>
+            <div className={cn(CARD_MEDIA, "max-sm:aspect-[4/3]")}>
                 <SafeImage src={image} alt={category.name} fill className={CARD_IMAGE} sizes={CARD_SIZES} />
             </div>
             <div className="flex flex-1 flex-col px-2.5 pt-4 pb-2.5">
-                <h2 className="line-clamp-2 text-[15px] leading-snug font-semibold tracking-[-0.01em] text-neutral-900">{category.name}</h2>
+                <h2 className="line-clamp-2 text-base leading-snug font-bold tracking-[-0.01em] text-neutral-900">{category.name}</h2>
                 <CardLink label="View range" />
             </div>
         </Link>
@@ -98,18 +101,19 @@ function ProductCard({ product }: { product: ProductWithPath }) {
                 </button>
             )}
             <div className="flex flex-1 flex-col px-2.5 pt-4 pb-2.5">
-                <h2 className="line-clamp-2 text-[15px] leading-snug font-semibold tracking-[-0.01em] text-neutral-900">{product.name}</h2>
+                <h2 className="line-clamp-2 text-base leading-snug font-bold tracking-[-0.01em] text-neutral-900">{product.name}</h2>
                 {/* Fixed height (2 lines at leading-relaxed) so cards stay aligned in a row regardless of copy length */}
-                <p className="mt-1 line-clamp-2 h-[3.25em] text-[13px] leading-relaxed text-neutral-500">{product.description}</p>
+                <p className="mt-1 line-clamp-2 h-[3.25em] text-[13px] leading-relaxed text-neutral-500 max-sm:hidden">{product.description}</p>
                 {shouldShowPrice(brand.name) &&
                     (product.basePrice ? (
-                        <p className="mt-2 text-base font-semibold text-neutral-900 tabular-nums">{formatPrice(product.basePrice, product.currency ?? "INR")}</p>
+                        <p className="mt-2 text-lg font-bold text-neutral-900 tabular-nums">{formatPrice(product.basePrice, product.currency ?? "INR")}</p>
                     ) : (
                         <p className="mt-2 text-[13px] text-neutral-500">Price on request</p>
                     ))}
-                <div className="mt-auto flex items-end justify-between">
-                    <CardLink label="View" />
-                    <span className="pb-px text-xs font-medium text-emerald-700">Free Delivery</span>
+                {/* The whole card is the link, so phones drop this row and keep just the photo, name and price. */}
+                <div className="mt-auto flex flex-wrap items-end justify-between gap-x-2 gap-y-1 max-sm:hidden">
+                    <CardLink label="View details" />
+                    <span className="pb-px text-xs font-medium whitespace-nowrap text-emerald-700">Free Delivery</span>
                 </div>
             </div>
         </Link>
@@ -169,11 +173,14 @@ export function CategoryPageClient({ initialItems, initialType }: CategoryPageCl
     const products = initialType === "products" ? (initialItems as ProductWithPath[]) : [];
     const categories = initialType === "categories" ? (initialItems as CategoryWithPath[]) : [];
 
+    const pageShowsPrice = products.some((p) => shouldShowPrice(detectBrand(p.sku).name));
     const allPrices = products.filter((p) => p.basePrice).map((p) => p.basePrice!);
     const priceMin = allPrices.length > 0 ? Math.min(...allPrices) : 0;
     const priceMax = allPrices.length > 0 ? Math.max(...allPrices) : 0;
-    const hasPriceRange = priceMax > priceMin && allPrices.length > 1;
-    const pageShowsPrice = products.some((p) => shouldShowPrice(detectBrand(p.sku).name));
+    // The slider appears only when this page actually shows prices. Without that check, brands whose prices are hidden
+    // (Medesy, Strauss, Almadent; their data is in AUD) got a slider of numbers the visitor never sees, labelled in rupees.
+    // The brands that do show prices (Admetec, Salli, Bondent) are all priced in INR.
+    const hasPriceRange = pageShowsPrice && priceMax > priceMin && allPrices.length > 1;
 
     const displayItems = useMemo(() => {
         const q = searchQuery.toLowerCase().trim();
@@ -191,6 +198,12 @@ export function CategoryPageClient({ initialItems, initialType }: CategoryPageCl
         if (sortBy === "price-desc") items.sort((a, b) => (b.basePrice ?? 0) - (a.basePrice ?? 0));
         return items;
     }, [initialType, categories, products, sortBy, searchQuery, maxPrice]);
+
+    // How many products a price limit would list with the current search, so the sheet's Apply button tells the truth.
+    const countWithin = (limit: number | null) => {
+        const q = searchQuery.toLowerCase().trim();
+        return products.filter((p) => (!q || p.name.toLowerCase().includes(q)) && (limit === null || !p.basePrice || p.basePrice <= limit)).length;
+    };
 
     const hasMore = visibleCount < displayItems.length;
     const remaining = displayItems.length - visibleCount;
@@ -269,7 +282,8 @@ export function CategoryPageClient({ initialItems, initialType }: CategoryPageCl
 
             {/* ── Main content ── */}
             <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-3">
+                {/* A handful of categories needs no search or sort on a phone (the same rule the brand browser uses); products always do. */}
+                <div className={cn("flex flex-wrap items-center gap-3", initialType === "categories" && categories.length < SEARCH_SORT_MIN_ITEMS && "max-sm:hidden")}>
                     <div className="relative min-w-0 flex-1 basis-60">
                         <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-neutral-400" aria-hidden="true" />
                         <input
@@ -305,6 +319,21 @@ export function CategoryPageClient({ initialItems, initialType }: CategoryPageCl
                             resetCount();
                         }}
                     />
+
+                    {/* Phones and tablets: the price filter lives behind this button, since the sidebar is lg-only. Same maxPrice state. */}
+                    {hasPriceRange && (
+                        <MobilePriceFilter
+                            min={priceMin}
+                            max={priceMax}
+                            applied={maxPrice}
+                            countFor={countWithin}
+                            onApply={(limit) => {
+                                setMaxPrice(limit);
+                                resetCount();
+                            }}
+                            contentLabel={contentLabel}
+                        />
+                    )}
                 </div>
 
                 <p className="mt-5 mb-4 text-[13px] text-neutral-500 tabular-nums" aria-live="polite">
@@ -319,7 +348,7 @@ export function CategoryPageClient({ initialItems, initialType }: CategoryPageCl
 
                 {/* Every card is in the HTML so each product link is crawlable; "Load More" only reveals the rest. */}
                 {displayItems.length > 0 && (
-                    <BalancedGrid layout={hasPriceRange ? "dense" : "wide"} visibleCount={visibleCount}>
+                    <BalancedGrid layout={hasPriceRange ? "dense" : "wide"} visibleCount={visibleCount} phoneSwipe={initialType === "categories"}>
                         {displayItems.map((item) =>
                             initialType === "categories" ? <CategoryCard key={item.id} category={item as CategoryWithPath} /> : <ProductCard key={item.id} product={item as ProductWithPath} />
                         )}

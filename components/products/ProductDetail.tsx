@@ -98,10 +98,11 @@ export default function ProductDetail({ product, relatedProducts = [], accessori
                     {heroBlock && <ContentRenderer blocks={[heroBlock]} product={product} selectedVariantImage={selectedVariantImage} />}
                 </div>
 
-                {/* Right Column - All Product Info */}
-                <div className="space-y-8 lg:w-[45%]">
+                {/* Right Column - All Product Info. On a phone the choices (price, frame, colour, size) come straight after the title
+                    and badges, before the long description; from lg up the description stays first, as before. */}
+                <div className="flex flex-col gap-6 lg:w-[45%] lg:gap-8">
                     {/* Title */}
-                    <div className="space-y-4">
+                    <div className="order-1 space-y-4">
                         <div>
                             <h1 className="text-[2rem] leading-[1.08] font-semibold tracking-[-0.025em] text-balance text-neutral-900 lg:text-[2.75rem]">{product.name}</h1>
                         </div>
@@ -112,25 +113,34 @@ export default function ProductDetail({ product, relatedProducts = [], accessori
                     </div>
 
                     {/* Description — with presentation: short description, quick enquiry, then collapsible overview and features */}
-                    {descriptionBlock?.type === "description" &&
-                        (presentation ? (
-                            <DescriptionBlock data={descriptionBlock.data} presentation={presentation} afterPrimary={quickEnquiry} />
-                        ) : (
-                            <ContentRenderer blocks={[descriptionBlock]} product={product} />
-                        ))}
+                    {descriptionBlock?.type === "description" && (
+                        <div className="order-3 lg:order-2">
+                            {presentation ? (
+                                <DescriptionBlock data={descriptionBlock.data} presentation={presentation} afterPrimary={quickEnquiry} />
+                            ) : (
+                                <ContentRenderer blocks={[descriptionBlock]} product={product} />
+                            )}
+                        </div>
+                    )}
 
                     {/* Actions (Add to Cart) */}
-                    {actionsBlock && <ContentRenderer blocks={[actionsBlock]} product={product} onVariantSelect={handleVariantSelect} frames={frames} headlightCategories={headlightCategories} />}
+                    {actionsBlock && (
+                        <div className="order-2 lg:order-3">
+                            <ContentRenderer blocks={[actionsBlock]} product={product} onVariantSelect={handleVariantSelect} frames={frames} headlightCategories={headlightCategories} />
+                        </div>
+                    )}
 
                     {/* Technical Specs & Other Info - Now in right column */}
                     {otherBlocks.length > 0 && (
-                        <div className="pt-2">
+                        <div className="order-4 pt-2">
                             <ContentRenderer blocks={otherBlocks} product={product} presentation={presentation} />
                         </div>
                     )}
 
                     {/* Compare action — at the bottom of right column */}
-                    <CompareActionPanel product={product} />
+                    <div className="order-5">
+                        <CompareActionPanel product={product} />
+                    </div>
                 </div>
             </div>
 

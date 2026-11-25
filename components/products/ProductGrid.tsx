@@ -20,7 +20,7 @@ export default function ProductGrid({ items, emptyMessage = "No products found" 
     }
 
     return (
-        <BalancedGrid>
+        <BalancedGrid layout="swipe">
             {items.map((item) => (
                 <ProductCard key={item.id} entity={item} href={item.path} image={item.defaultImage} />
             ))}

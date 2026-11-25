@@ -382,7 +382,7 @@ export default function Carousel({
                         <button
                             key={index}
                             onClick={() => goToSlide(index)}
-                            className="group flex min-h-11 min-w-7 items-center justify-center px-1"
+                            className="group flex min-h-11 min-w-11 items-center justify-center px-1"
                             aria-label={`Go to slide ${index + 1}`}
                             aria-current={index === effectiveIndex ? "true" : "false"}
                         >

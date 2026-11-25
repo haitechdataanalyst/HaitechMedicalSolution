@@ -14,6 +14,10 @@ import { GlobalSearchDropdown, GlobalSearchMobile, HEADER_LIST_ID } from "@/comp
 import { useAuth } from "@/components/auth/AuthProvider";
 import { COMMERCE_ENABLED } from "@/lib/config";
 
+// On a phone the header tucks away after this much scrolling down, and only a scroll bigger than the noise counts as a direction.
+const HIDE_AFTER_PX = 120;
+const HIDE_NOISE_PX = 6;
+
 const MENU_ROW = "flex min-h-10 items-center gap-2.5 rounded-xl px-3 text-[15px] text-neutral-700 transition-colors hover:bg-neutral-900/[0.05] hover:text-neutral-900";
 const ICON_BUTTON = "flex h-11 w-11 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-neutral-900/[0.05]";
 
@@ -23,11 +27,30 @@ export default function Header() {
     const [searchOpen, setSearchOpen] = useState(false);
     const [query, setQuery] = useState("");
     const [scrolled, setScrolled] = useState(false);
+    const [hidden, setHidden] = useState(false);
     const [isMac, setIsMac] = useState(false);
     const [userMenuOpen, setUserMenuOpen] = useState(false);
     const navigation = useHeaderNavigation();
     const { user, isLoading, logout } = useAuth();
     const userMenuRef = useRef<HTMLDivElement>(null);
+    const headerRef = useRef<HTMLElement>(null);
+
+    // The header is 64px on phones and wide screens but 104px between md and xl (a second row holds the menu).
+    // Anything sticky under it (the About chapter bar) reads the live height from --header-h instead of guessing.
+    useEffect(() => {
+        const el = headerRef.current;
+        if (!el) return;
+        const root = document.documentElement;
+        // While the header is tucked away on a phone the bars under it (About chapters) move up to the very top.
+        const publish = () => root.style.setProperty("--header-h", hidden ? "0px" : `${el.offsetHeight}px`);
+        publish();
+        const observer = new ResizeObserver(publish);
+        observer.observe(el);
+        return () => {
+            observer.disconnect();
+            root.style.removeProperty("--header-h");
+        };
+    }, [hidden]);
 
     const searchContainerRef = useRef<HTMLDivElement>(null);
     const searchInputRef = useRef<HTMLInputElement>(null);
@@ -37,7 +60,17 @@ export default function Header() {
     }, []);
 
     useEffect(() => {
-        const handleScroll = () => setScrolled(window.scrollY > 10);
+        let lastY = window.scrollY;
+        const phone = window.matchMedia("(max-width: 767px)");
+        const handleScroll = () => {
+            const y = window.scrollY;
+            setScrolled(y > 10);
+            const delta = y - lastY;
+            if (Math.abs(delta) < HIDE_NOISE_PX) return;
+            lastY = y;
+            // Phones only: reading downward tucks the header away for more room; any scroll up (or the top) brings it back.
+            setHidden(phone.matches && delta > 0 && y > HIDE_AFTER_PX);
+        };
         window.addEventListener("scroll", handleScroll, { passive: true });
         handleScroll();
         return () => window.removeEventListener("scroll", handleScroll);
@@ -99,14 +132,29 @@ export default function Header() {
 
     return (
         <>
-            <header className={cn("material-bar sticky top-0 z-50 transition-shadow duration-200", scrolled ? "shadow-[0_1px_0_rgba(15,23,42,0.08)]" : "shadow-none")}>
+            <header
+                ref={headerRef}
+                className={cn(
+                    "material-bar sticky top-0 z-50 transition-[box-shadow,transform] duration-300 ease-out motion-reduce:transition-none",
+                    scrolled ? "shadow-[0_1px_0_rgba(15,23,42,0.08)]" : "shadow-none",
+                    // Stays put while the menu is open or anything inside it has keyboard focus.
+                    hidden && !mobileMenuOpen && "max-md:-translate-y-full max-md:focus-within:translate-y-0"
+                )}
+            >
                 {/* ── Primary bar ── */}
                 <div>
                     <div className="container">
                         <div className="flex h-16 items-center gap-4 md:gap-5">
                             {/* Logo */}
-                            <Link href="/" className="shrink-0">
-                                <Image width={180} height={36} src="https://res.cloudinary.com/gwnakzdo/image/upload/v1793162552/haitech/brand/haitech/logo.webp" alt="Haitech Medical" priority className="h-auto w-[140px] md:w-[175px]" />
+                            <Link href="/" className="flex min-h-11 shrink-0 items-center">
+                                <Image
+                                    width={180}
+                                    height={36}
+                                    src="https://res.cloudinary.com/gwnakzdo/image/upload/v1793162552/haitech/brand/haitech/logo.webp"
+                                    alt="Haitech Medical"
+                                    priority
+                                    className="h-auto w-[140px] md:w-[175px]"
+                                />
                             </Link>
 
                             {/* Desktop nav inline from 1280px — one 64px header row instead of two (106px) */}

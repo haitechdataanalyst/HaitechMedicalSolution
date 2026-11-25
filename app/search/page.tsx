@@ -104,7 +104,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
             {/* Search Header */}
             <header className="container pt-6 pb-8 md:pb-10">
                 <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[13px] text-neutral-500">
-                    <Link href="/" className="hover:text-primary-700 inline-flex min-h-11 items-center transition-colors">
+                    <Link href="/" className="hover:text-primary-700 inline-flex min-h-11 min-w-11 items-center transition-colors">
                         Home
                     </Link>
                     <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />

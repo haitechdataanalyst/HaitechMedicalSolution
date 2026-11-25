@@ -10,6 +10,7 @@ import { CARD_HOVER_SHADOW, INTERACTIVE_CARD, SURFACE_CARD } from "@/components/
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import { BRAND_LEAD, BrandChecklist, BrandCTA, BrandFeature, BrandSection, MediaTile } from "@/components/brand/BrandSections";
 import { HeadlightSeries } from "@/components/headlights/HeadlightSeries";
+import MobileCollapse from "@/components/products/blocks/MobileCollapse";
 import AdmetecBrandBadge from "@/components/brand/AdmetecBrandBadge";
 import { linkAdmetec } from "@/components/brand/AdmetecText";
 
@@ -23,6 +24,7 @@ export default async function OurHeadlightsPage() {
     // Each light has its own product page (quote, compare, specs); the cards link there by model id.
     const productPaths = Object.fromEntries((await getHeadlightProducts()).map((p) => [p.slug, p.path]));
     const totals = headlightFigures(categories);
+    const comparedLights = categories.reduce((sum, category) => sum + category.products.filter((product) => !product.isAccessory).length, 0);
     const figures = [
         { v: String(totals.models), l: "Light models" },
         { v: totals.maxIntensity, l: "Peak intensity" },
@@ -119,7 +121,37 @@ export default async function OurHeadlightsPage() {
                     </ScrollReveal>
                 )}
                 <h2 className="mb-5 text-xl font-semibold tracking-[-0.02em] text-neutral-900">Light comparison</h2>
-                <div className={`${SURFACE_CARD} overflow-x-auto`}>
+
+                {/* Phone and tablet: one short card per model, folded behind one tap, instead of a table dragged sideways. */}
+                <div className="lg:hidden">
+                    <MobileCollapse title="Compare all lights" summary={`${comparedLights} models side by side`}>
+                        <ul className="grid gap-3">
+                            {categories.flatMap((category) =>
+                                category.products
+                                    .filter((product) => !product.isAccessory)
+                                    .map((product) => (
+                                        <li key={product.id} className={`${SURFACE_CARD} p-5`}>
+                                            <div className="flex items-baseline justify-between gap-3">
+                                                <h3 className="text-[17px] font-semibold tracking-[-0.015em] text-neutral-900">{cleanText(product.name).replace(/ Headlight$/, "")}</h3>
+                                                <span className="shrink-0 text-[13px] text-neutral-500">{category.name}</span>
+                                            </div>
+                                            {product.bestFor && <p className="mt-1 text-[15px] leading-relaxed text-neutral-600">{product.bestFor}</p>}
+                                            <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-neutral-900/[0.06] pt-4">
+                                                {COMPARE_LABELS.map((label) => (
+                                                    <div key={label}>
+                                                        <dt className="text-[13px] text-neutral-500">{label}</dt>
+                                                        <dd className="mt-0.5 text-[15px] font-medium text-neutral-900">{specOf(product, label) ?? "—"}</dd>
+                                                    </div>
+                                                ))}
+                                            </dl>
+                                        </li>
+                                    ))
+                            )}
+                        </ul>
+                    </MobileCollapse>
+                </div>
+
+                <div className={`${SURFACE_CARD} hidden overflow-x-auto lg:block`}>
                     <table className="w-full min-w-[760px] border-collapse text-sm">
                         <caption className="sr-only">Admetec headlight models compared by intensity, weight, run time, charge time, batteries and yellow filter</caption>
                         <thead>

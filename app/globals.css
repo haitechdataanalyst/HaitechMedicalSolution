@@ -328,7 +328,8 @@
        renders no blur at all. var() values are left untouched. */
     .material-bar {
         --material-blur: saturate(180%) blur(20px);
-        background: rgb(255 255 255 / 0.78);
+        /* Opaque enough that page text and the footer never read through a sticky bar. */
+        background: rgb(255 255 255 / 0.94);
         backdrop-filter: var(--material-blur);
         -webkit-backdrop-filter: var(--material-blur);
     }
@@ -1220,6 +1221,38 @@
     .pd-has-section-nav .sticky.top-24,
     .pd-has-section-nav .pd-sticky-col {
         top: calc(var(--site-header-h) + var(--section-nav-h) + 1rem);
+    }
+}
+
+/* Body text on a phone is never smaller than 16px. The site sets reading text at 15px (`text-[15px]`); below sm that becomes 16px,
+   from sm up it stays 15px. Only the 15px step is lifted: 13px captions and labels are not body copy. */
+@media (max-width: 639px) {
+    [class*="text-[15px]"] {
+        font-size: 1rem;
+    }
+}
+
+/* Floating quote/WhatsApp buttons on a phone: content comes first. They slide off the right edge while the page is read
+   downward and return the moment the visitor scrolls up (or stops at the top). Opacity and transform only. */
+@media (max-width: 767px) {
+    .floating-actions {
+        transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease-out;
+    }
+    .floating-actions[data-away="true"] {
+        transform: translateX(calc(100% + 1.5rem));
+        opacity: 0;
+        pointer-events: none;
+    }
+    /* A keyboard user tabbing onto a button always gets it back. */
+    .floating-actions:focus-within {
+        transform: none;
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .floating-actions {
+        transition: none;
     }
 }
 

@@ -6,6 +6,7 @@ import { shouldShowPrice } from "@/lib/config";
 import { videoSchema } from "@/lib/structured-data";
 import { linkAdmetec } from "@/components/brand/AdmetecText";
 import JsonLd from "@/components/ui/JsonLd";
+import MobileCollapse from "@/components/products/blocks/MobileCollapse";
 import { PILL_PRIMARY, SURFACE_CARD } from "@/components/ui/surfaces";
 
 interface IndiaFact {
@@ -14,14 +15,14 @@ interface IndiaFact {
     body: string;
 }
 
-/** What a buyer in India needs next to a video. Each line restates something the site already says (product info blocks, loupe FAQ, fitting page). */
+/** What a buyer in India needs next to a video. Each line restates something the site already says (product info blocks, loupe FAQ, booking page). */
 function indiaFacts(): IndiaFact[] {
     const icon = "h-5 w-5";
     return [
         ...(shouldShowPrice("Admetec") ? [{ icon: <IndianRupee className={icon} />, title: "Priced in INR", body: "Loupe prices are listed including GST." }] : []),
         { icon: <ShieldCheck className={icon} />, title: "5-year warranty", body: "All-inclusive, through the Admetec Guarantee." },
         { icon: <Truck className={icon} />, title: "6 to 8 weeks", body: "To make and ship your loupes, with tracking." },
-        { icon: <CalendarCheck className={icon} />, title: "Fitting or demo", body: "Book with the Haitech team. We typically reply within 24 hours." },
+        { icon: <CalendarCheck className={icon} />, title: "Book a demo", body: "Book with the Haitech team. We typically reply within 24 hours." },
     ];
 }
 
@@ -30,12 +31,12 @@ function indiaFacts(): IndiaFact[] {
  * No autoplay and no custom controls: YouTube's own player, from the privacy-friendly domain, loaded only near the screen.
  * The caller supplies the band or container it sits in.
  */
-export function AdmetecVideo({ video, showIndiaFacts = true }: { video: AdmetecVideoData; showIndiaFacts?: boolean }) {
+export function AdmetecVideo({ video, showIndiaFacts = true, className = "" }: { video: AdmetecVideoData; showIndiaFacts?: boolean; className?: string }) {
     const headingId = `admetec-video-${video.id}`;
     const facts = indiaFacts();
 
     return (
-        <section aria-labelledby={headingId} className={`${SURFACE_CARD} overflow-hidden p-4 md:p-6 lg:p-8`}>
+        <section aria-labelledby={headingId} className={`${SURFACE_CARD} overflow-hidden p-4 md:p-6 lg:p-8 ${className}`}>
             <JsonLd data={videoSchema({ id: video.id, name: video.heading, description: video.summary, uploadDate: video.uploadDate, seconds: video.seconds })} />
 
             <div className="grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-10">
@@ -71,20 +72,25 @@ export function AdmetecVideo({ video, showIndiaFacts = true }: { video: AdmetecV
                         {video.heading}
                     </h2>
                     <p className="mt-4 text-base leading-relaxed text-neutral-600">{linkAdmetec(video.summary)}</p>
-                    <ul className="mt-5 space-y-2.5">
-                        {video.points.map((point) => (
-                            <li key={point} className="flex items-start gap-3 text-[15px] leading-relaxed text-neutral-700">
-                                <Check className="text-primary-700 mt-1 h-4 w-4 shrink-0" aria-hidden="true" strokeWidth={2.5} />
-                                <span>{linkAdmetec(point)}</span>
-                            </li>
-                        ))}
-                    </ul>
-                    {video.cta && (
-                        <Link href={video.cta.href} className={`${PILL_PRIMARY} mt-6`}>
-                            {video.cta.label}
-                            <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                        </Link>
-                    )}
+                    {/* On a phone the key points and the next step sit behind one tap; from lg up they are always shown. */}
+                    <div className="mt-5">
+                        <MobileCollapse title="What this film covers" summary={`${video.points.length} key points`}>
+                            <ul className="space-y-2.5">
+                                {video.points.map((point) => (
+                                    <li key={point} className="flex items-start gap-3 text-[15px] leading-relaxed text-neutral-700">
+                                        <Check className="text-primary-700 mt-1 h-4 w-4 shrink-0" aria-hidden="true" strokeWidth={2.5} />
+                                        <span>{linkAdmetec(point)}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                            {video.cta && (
+                                <Link href={video.cta.href} className={PILL_PRIMARY}>
+                                    {video.cta.label}
+                                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                                </Link>
+                            )}
+                        </MobileCollapse>
+                    </div>
                 </div>
             </div>
 

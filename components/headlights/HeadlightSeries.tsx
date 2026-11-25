@@ -5,6 +5,7 @@ import type { HeadlightCategory, HeadlightProduct } from "@/types";
 import { cn } from "@/lib/utils";
 import { SURFACE_CARD } from "@/components/ui/surfaces";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import MobileCollapse from "@/components/products/blocks/MobileCollapse";
 import Link from "next/link";
 import { cleanText, parseFeatures } from "@/lib/headlight-specs";
 import { headlightSku } from "@/lib/headlight-products";
@@ -125,9 +126,10 @@ export function HeadlightSeries({ category, tone, paths = {} }: { category: Head
                     </div>
                 </ScrollReveal>
 
-                <div className="mt-12 grid gap-5 md:mt-16 md:gap-6 lg:grid-cols-2">
+                {/* Phone: the models are a snapping row you swipe (the next one peeks in); from md up the grid is as before. */}
+                <div className="mt-12 grid gap-5 max-md:relative max-md:-mx-[var(--container-padding)] max-md:flex max-md:snap-x max-md:snap-mandatory max-md:scroll-pl-[var(--container-padding)] max-md:[scrollbar-width:none] max-md:items-stretch max-md:gap-4 max-md:overflow-x-auto max-md:px-[var(--container-padding)] max-md:pb-3 md:mt-16 md:gap-6 lg:grid-cols-2 max-md:[&::-webkit-scrollbar]:hidden">
                     {models.map((product, index) => (
-                        <ScrollReveal key={product.id} delay={(index % 2) * 90} className="h-full">
+                        <ScrollReveal key={product.id} delay={(index % 2) * 90} className="h-full max-md:w-[78vw] max-md:max-w-[340px] max-md:shrink-0 max-md:snap-start">
                             <ModelCard product={product} href={paths[product.id]} />
                         </ScrollReveal>
                     ))}
@@ -144,49 +146,53 @@ export function HeadlightSeries({ category, tone, paths = {} }: { category: Head
                 )}
 
                 {(category.benefits?.length || category.inTheBox) && (
-                    <div className="mt-12 grid gap-5 md:mt-16 md:gap-6 lg:grid-cols-[1.4fr_1fr]">
-                        {category.benefits && category.benefits.length > 0 && (
-                            <ScrollReveal className="h-full">
-                                <div className={cn(SURFACE_CARD, "h-full p-6 md:p-8")}>
-                                    <h3 className={cn(SERIES_H3, "mb-5")}>Benefits</h3>
-                                    <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
-                                        {category.benefits.map((benefit) => (
-                                            <li key={benefit.title} className="text-sm leading-relaxed text-neutral-600">
-                                                <span className="mb-0.5 block text-[15px] font-semibold text-neutral-900">{cleanText(benefit.title)}</span>
-                                                {linkAdmetec(cleanText(benefit.text))}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-                            </ScrollReveal>
-                        )}
-                        {category.inTheBox && (
-                            <ScrollReveal delay={90} className="h-full">
-                                <div className={cn(SURFACE_CARD, "h-full p-6 md:p-8")}>
-                                    <h3 className={cn(SERIES_H3, "mb-5")}>What&apos;s in the case</h3>
-                                    {category.inTheBox.image && (
-                                        <div className="relative mb-5 aspect-[4/3] w-full overflow-hidden rounded-xl bg-neutral-50">
-                                            <Image
-                                                src={category.inTheBox.image}
-                                                alt={`${category.name} headlight case contents`}
-                                                fill
-                                                sizes="(max-width: 1024px) 100vw, 33vw"
-                                                className="object-contain p-4 mix-blend-multiply"
-                                            />
+                    <div className="mt-12 md:mt-16">
+                        <MobileCollapse title="Benefits and what's in the case" summary="Why this series, and what comes with it">
+                            <div className="grid gap-5 md:gap-6 lg:grid-cols-[1.4fr_1fr]">
+                                {category.benefits && category.benefits.length > 0 && (
+                                    <ScrollReveal className="h-full">
+                                        <div className={cn(SURFACE_CARD, "h-full p-6 md:p-8")}>
+                                            <h3 className={cn(SERIES_H3, "mb-5")}>Benefits</h3>
+                                            <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+                                                {category.benefits.map((benefit) => (
+                                                    <li key={benefit.title} className="text-sm leading-relaxed text-neutral-600">
+                                                        <span className="mb-0.5 block text-[15px] font-semibold text-neutral-900">{cleanText(benefit.title)}</span>
+                                                        {linkAdmetec(cleanText(benefit.text))}
+                                                    </li>
+                                                ))}
+                                            </ul>
                                         </div>
-                                    )}
-                                    <ul className="space-y-2 text-sm leading-relaxed text-neutral-700">
-                                        {category.inTheBox.items.map((item) => (
-                                            <li key={item} className="flex gap-2.5">
-                                                <span className="bg-primary-600 mt-2 h-1.5 w-1.5 shrink-0 rounded-full" aria-hidden="true" />
-                                                {cleanText(item)}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                    {category.inTheBox.note && <p className="mt-4 text-[13px] leading-relaxed text-neutral-500">{cleanText(category.inTheBox.note)}</p>}
-                                </div>
-                            </ScrollReveal>
-                        )}
+                                    </ScrollReveal>
+                                )}
+                                {category.inTheBox && (
+                                    <ScrollReveal delay={90} className="h-full">
+                                        <div className={cn(SURFACE_CARD, "h-full p-6 md:p-8")}>
+                                            <h3 className={cn(SERIES_H3, "mb-5")}>What&apos;s in the case</h3>
+                                            {category.inTheBox.image && (
+                                                <div className="relative mb-5 aspect-[4/3] w-full overflow-hidden rounded-xl bg-neutral-50">
+                                                    <Image
+                                                        src={category.inTheBox.image}
+                                                        alt={`${category.name} headlight case contents`}
+                                                        fill
+                                                        sizes="(max-width: 1024px) 100vw, 33vw"
+                                                        className="object-contain p-4 mix-blend-multiply"
+                                                    />
+                                                </div>
+                                            )}
+                                            <ul className="space-y-2 text-sm leading-relaxed text-neutral-700">
+                                                {category.inTheBox.items.map((item) => (
+                                                    <li key={item} className="flex gap-2.5">
+                                                        <span className="bg-primary-600 mt-2 h-1.5 w-1.5 shrink-0 rounded-full" aria-hidden="true" />
+                                                        {cleanText(item)}
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                            {category.inTheBox.note && <p className="mt-4 text-[13px] leading-relaxed text-neutral-500">{cleanText(category.inTheBox.note)}</p>}
+                                        </div>
+                                    </ScrollReveal>
+                                )}
+                            </div>
+                        </MobileCollapse>
                     </div>
                 )}
             </div>

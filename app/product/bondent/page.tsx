@@ -4,7 +4,11 @@ import { BrandAbout } from "@/components/brand/BrandAbout";
 import { SURFACE_CARD } from "@/components/ui/surfaces";
 import { BrandChecklist, BrandCTA, BrandHero, BrandProductCards, BrandStatement } from "@/components/brand/BrandSections";
 
-export const metadata: Metadata = getDynamicMetadata("Bondent | German Dental Technology Group", "Bondent Group — German-registered dental technology group offering endodontic equipment and imaging systems built on over a decade of in-house R&D.", { path: "/product/bondent" });
+export const metadata: Metadata = getDynamicMetadata(
+    "Bondent | German Dental Technology Group",
+    "Bondent Group — German-registered dental technology group offering endodontic equipment and imaging systems built on over a decade of in-house R&D.",
+    { path: "/product/bondent" }
+);
 
 const pillars = [
     { title: "Compassion", description: "Patient-first product design focused on better clinical outcomes." },
@@ -27,7 +31,7 @@ const range = [
         name: "Imaging & optics",
         meta: "CBCT with metal-artifact reduction · Surgical loupes for precision work",
         description: "High-resolution CBCT systems with advanced metal-artifact reduction technology and surgical loupes built for enhanced clinical precision.",
-        image: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308057/haitech/images/products/bondent/cbct-1020ms.png",
+        image: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308054/haitech/images/products/bondent/bondent-cbct-1030-pro.png",
         href: "/product-category/bondent/imaging",
     },
 ];

@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { CARD_HOVER_SHADOW, INTERACTIVE_CARD } from "@/components/ui/surfaces";
+import { cn } from "@/lib/utils";
 
 export interface CarouselBrand {
     name: string;
@@ -14,6 +15,9 @@ export interface CarouselBrand {
     desc: string;
     href: string;
 }
+
+const AUTO_ADVANCE_MS = 4000;
+const AUTO_GAP_PX = 20; // the md:gap-5 between tiles
 
 const ARROW =
     "focus-visible:outline-primary-500 flex h-11 w-11 items-center justify-center rounded-full bg-neutral-900/[0.06] text-neutral-800 transition-[background-color,opacity,transform] duration-200 ease-out hover:bg-neutral-900/[0.1] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.94] disabled:pointer-events-none disabled:opacity-30";
@@ -27,6 +31,39 @@ export default function BrandCarousel({ brands }: { brands: CarouselBrand[] }) {
     const track = useRef<HTMLUListElement>(null);
     const [atStart, setAtStart] = useState(true);
     const [atEnd, setAtEnd] = useState(false);
+    const [autoPlay, setAutoPlay] = useState(true);
+    // Held in refs so hovering or scrolling never re-renders the carousel.
+    const interacting = useRef(false);
+    const onScreen = useRef(false);
+
+    // Desktop only: every few seconds move on by one tile, and wrap to the first after the last. It holds still while
+    // the pointer or keyboard focus is on the row, while it is off screen or the tab is hidden, when the visitor has
+    // paused it, and always under reduced motion. Phones and tablets keep the swipe-only row.
+    useEffect(() => {
+        const el = track.current;
+        if (!el || !autoPlay) return;
+        const desktop = window.matchMedia("(min-width: 1024px)");
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+        const observer = new IntersectionObserver(([entry]) => {
+            onScreen.current = entry.isIntersecting;
+        });
+        observer.observe(el);
+
+        const timer = window.setInterval(() => {
+            if (!desktop.matches || reduced.matches || interacting.current || !onScreen.current || document.hidden) return;
+            const tile = el.firstElementChild as HTMLElement | null;
+            if (!tile) return;
+            const finished = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+            if (finished) el.scrollTo({ left: 0, behavior: "smooth" });
+            else el.scrollBy({ left: tile.offsetWidth + AUTO_GAP_PX, behavior: "smooth" });
+        }, AUTO_ADVANCE_MS);
+
+        return () => {
+            window.clearInterval(timer);
+            observer.disconnect();
+        };
+    }, [autoPlay]);
 
     const sync = () => {
         const el = track.current;
@@ -43,8 +80,23 @@ export default function BrandCarousel({ brands }: { brands: CarouselBrand[] }) {
     };
 
     return (
-        <div>
+        <div
+            onMouseEnter={() => (interacting.current = true)}
+            onMouseLeave={() => (interacting.current = false)}
+            onFocus={() => (interacting.current = true)}
+            onBlur={() => (interacting.current = false)}
+        >
             <div className="mb-5 hidden justify-end gap-2 md:flex">
+                {/* Only meaningful where it auto-scrolls; lets anyone stop the movement (WCAG 2.2.2). */}
+                <button
+                    type="button"
+                    className={cn(ARROW, "hidden lg:flex")}
+                    onClick={() => setAutoPlay((on) => !on)}
+                    aria-pressed={!autoPlay}
+                    aria-label={autoPlay ? "Pause automatic scrolling" : "Resume automatic scrolling"}
+                >
+                    {autoPlay ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}
+                </button>
                 <button type="button" className={ARROW} onClick={() => step(-1)} disabled={atStart} aria-label="Previous brands">
                     <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                 </button>

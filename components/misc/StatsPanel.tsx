@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
-import { CountUp } from "@/components/about/motion";
+import { FigureReveal } from "@/components/about/motion";
 import SectionHeader from "./SectionHeader";
 
 export interface Stat {
@@ -27,7 +27,7 @@ export default function StatsPanel({ title, subtitle, stats, children, id }: { t
                                 <div key={stat.label} className="flex flex-col items-start">
                                     <dt className="text-navy-200 mt-3 max-w-[22ch] text-[15px] leading-snug md:text-base">{stat.label}</dt>
                                     <dd className="order-first text-[2rem] leading-none font-semibold tracking-[-0.035em] text-white tabular-nums min-[360px]:text-[2.5rem] sm:text-[3rem] md:text-[4.25rem]">
-                                        {stat.fixed ? stat.value : <CountUp value={stat.value} />}
+                                        {stat.fixed ? stat.value : <FigureReveal value={stat.value} />}
                                     </dd>
                                 </div>
                             ))}

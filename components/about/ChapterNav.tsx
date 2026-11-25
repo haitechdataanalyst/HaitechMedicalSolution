@@ -30,7 +30,7 @@ export default function ChapterNav({ chapters }: { chapters: Chapter[] }) {
     }, [chapters]);
 
     return (
-        <nav aria-label="On this page" className="material-bar sticky top-16 z-40">
+        <nav aria-label="On this page" className="material-bar sticky top-[var(--header-h,4rem)] z-40 transition-[top] duration-300 ease-out motion-reduce:transition-none">
             <div className="container">
                 <ul className="flex [scrollbar-width:none] gap-1.5 overflow-x-auto py-2 md:justify-center [&::-webkit-scrollbar]:hidden">
                     {chapters.map((chapter) => {

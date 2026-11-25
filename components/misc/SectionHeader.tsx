@@ -16,8 +16,9 @@ interface SectionHeaderProps {
 export default function SectionHeader({ title, subtitle, link, tone = "light", children }: SectionHeaderProps) {
     const isDark = tone === "dark";
     return (
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 md:mb-10">
-            <div className="max-w-2xl">
+        // On a phone a title and its "See all" stay on one row (title shrinks and wraps if it must) instead of dropping the link underneath.
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 max-sm:flex-nowrap max-sm:items-center max-sm:gap-x-3 md:mb-10">
+            <div className="max-w-2xl max-sm:min-w-0 max-sm:flex-1">
                 <h2 className={cn("text-[1.75rem] leading-[1.1] font-semibold tracking-[-0.022em] md:text-[2.5rem]", isDark ? "text-white" : "text-neutral-900")}>{title}</h2>
                 {subtitle && <p className={cn("mt-3 text-base leading-relaxed md:text-lg", isDark ? "text-navy-200" : "text-neutral-500")}>{subtitle}</p>}
                 {children}

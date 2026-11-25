@@ -69,7 +69,9 @@ export default function DescriptionBlock({ data, presentation, afterPrimary }: D
             <div className="space-y-4">
                 <p className="text-[17px] leading-relaxed text-neutral-700">{linkAdmetec(data.primary)}</p>
                 {afterPrimary}
-                {secondaryHtml && <div className="text-[15px] leading-relaxed text-neutral-600 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-5" dangerouslySetInnerHTML={{ __html: secondaryHtml }} />}
+                {secondaryHtml && (
+                    <div className="text-base leading-relaxed text-neutral-600 sm:text-[15px] [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-5" dangerouslySetInnerHTML={{ __html: secondaryHtml }} />
+                )}
             </div>
         );
     }
@@ -89,7 +91,7 @@ export default function DescriptionBlock({ data, presentation, afterPrimary }: D
                     textLength={introLength}
                     lines={presentation.overviewLines}
                     readMoreMinChars={presentation.overviewReadMoreMinChars}
-                    className="text-[15px] leading-relaxed text-neutral-600"
+                    className="text-base leading-relaxed text-neutral-600 sm:text-[15px]"
                 >
                     <span dangerouslySetInnerHTML={{ __html: linkAdmetecHtml(introHtml) }} />
                 </ExpandableText>
@@ -103,7 +105,7 @@ export default function DescriptionBlock({ data, presentation, afterPrimary }: D
                         <span key={html} dangerouslySetInnerHTML={{ __html: linkAdmetecHtml(html) }} />
                     ))}
                     visible={presentation.featuresVisible}
-                    listClassName="list-decimal space-y-2 pl-5 text-[15px] leading-relaxed text-neutral-600 marker:text-neutral-500"
+                    listClassName="list-decimal space-y-2 pl-5 text-base leading-relaxed text-neutral-600 sm:text-[15px] marker:text-neutral-500"
                     moreLabel={`Show all ${count} features`}
                     lessLabel="Show fewer features"
                 />

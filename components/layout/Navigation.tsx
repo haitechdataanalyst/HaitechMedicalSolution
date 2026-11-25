@@ -198,8 +198,15 @@ export default function Navigation({ standalone = false }: { standalone?: boolea
     );
 
     const scheduleClose = useCallback(() => {
+        cancelClose();
         timeoutRef.current = setTimeout(() => setOpenDropdown(null), CLOSE_DELAY_MS);
-    }, []);
+    }, [cancelClose]);
+
+    // Moving onto an item with no dropdown must close the open one at once, not after the grace delay.
+    const closeNow = useCallback(() => {
+        cancelClose();
+        setOpenDropdown(null);
+    }, [cancelClose]);
 
     const handleClose = useCallback(() => setOpenDropdown(null), []);
 
@@ -254,7 +261,7 @@ export default function Navigation({ standalone = false }: { standalone?: boolea
                 }
 
                 return (
-                    <Link key={item.href} href={item.href} aria-current={isActive ? "page" : undefined} className={linkClass}>
+                    <Link key={item.href} href={item.href} aria-current={isActive ? "page" : undefined} className={linkClass} onMouseEnter={closeNow} onFocus={closeNow}>
                         {item.label}
                     </Link>
                 );

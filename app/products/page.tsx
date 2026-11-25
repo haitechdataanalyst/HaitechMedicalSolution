@@ -44,7 +44,7 @@ export default async function ProductsPage() {
                         <span key={crumb.path} className="flex items-center gap-1.5">
                             {i > 0 && <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />}
                             {i < breadcrumbs.length - 1 ? (
-                                <Link href={crumb.path} className="hover:text-primary-700 inline-flex min-h-11 items-center transition-colors">
+                                <Link href={crumb.path} className="hover:text-primary-700 inline-flex min-h-11 min-w-11 items-center transition-colors">
                                     {crumb.name}
                                 </Link>
                             ) : (
@@ -56,7 +56,7 @@ export default async function ProductsPage() {
                     ))}
                 </nav>
             </div>
-            <PageIntro title="All Products" subtitle={<>Premium dental &amp; medical equipment · 6 global brands · 130+ products</>} className="pt-8 pb-6 md:pt-12 md:pb-8" />
+            <PageIntro title="All Products" subtitle={<>Premium dental &amp; medical equipment · 6 global brands · 130+ products</>} />
 
             {/* ── Shop by equipment type ── */}
             <section id="equipment" aria-labelledby="equipment-heading" className="scroll-mt-28 pb-12 md:pb-16">
@@ -66,11 +66,12 @@ export default async function ProductsPage() {
                     </h2>
                     <p className={SECTION_HINT}>Know what you need? Start here.</p>
 
-                    <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
+                    {/* Phone: a snapping row of large cards with the next one peeking in (a product photo needs room); from sm up the grid. */}
+                    <ul className="mt-6 grid grid-cols-2 gap-3 max-sm:relative max-sm:-mx-[var(--container-padding)] max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-pl-[var(--container-padding)] max-sm:[scrollbar-width:none] max-sm:items-stretch max-sm:gap-4 max-sm:overflow-x-auto max-sm:px-[var(--container-padding)] max-sm:pb-3 sm:gap-4 lg:grid-cols-4 lg:gap-5 max-sm:[&::-webkit-scrollbar]:hidden">
                         {equipmentLinks.map((link) => {
                             const image = EQUIPMENT_IMAGE[link.href];
                             return (
-                                <li key={link.href} className="flex">
+                                <li key={link.href} className="flex max-sm:w-[78vw] max-sm:max-w-[320px] max-sm:flex-none max-sm:snap-start">
                                     <Link href={link.href} className={`${INTERACTIVE_CARD} w-full p-2`}>
                                         <span aria-hidden="true" className={CARD_HOVER_SHADOW} />
                                         <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-neutral-50">
@@ -98,7 +99,7 @@ export default async function ProductsPage() {
                         })}
 
                         {/* Fills the last grid slot and answers "I'm not sure what I need" */}
-                        <li className="flex">
+                        <li className="flex max-sm:w-[78vw] max-sm:max-w-[320px] max-sm:flex-none max-sm:snap-start">
                             <Link
                                 href="/support/contact"
                                 className="bg-primary-50 hover:bg-primary-100 focus-visible:outline-primary-500 group flex w-full flex-col justify-center rounded-2xl p-5 transition-colors duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:active:scale-[0.985]"

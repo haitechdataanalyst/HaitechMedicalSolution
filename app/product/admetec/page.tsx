@@ -82,9 +82,15 @@ export default async function AboutAdmetecPage() {
             {/* Admetec's films sit right after the loupes they explain, before the lights; the India facts close the set */}
             <BrandSection tone="gray" id="watch">
                 <SectionHeader title="Watch before you choose" subtitle="Five short films from Admetec on its loupes, posture and getting fitted." />
-                <div className="space-y-6 md:space-y-8">
+                {/* Phone: the five films are a snapping row you swipe (the next one peeks in); from sm up they stack as before. */}
+                <div className="space-y-6 max-sm:relative max-sm:-mx-[var(--container-padding)] max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-pl-[var(--container-padding)] max-sm:[scrollbar-width:none] max-sm:items-start max-sm:gap-4 max-sm:space-y-0 max-sm:overflow-x-auto max-sm:px-[var(--container-padding)] max-sm:pb-3 md:space-y-8 max-sm:[&::-webkit-scrollbar]:hidden">
                     {ADMETEC_VIDEOS.map((video, index) => (
-                        <AdmetecVideo key={video.id} video={video} showIndiaFacts={index === ADMETEC_VIDEOS.length - 1} />
+                        <AdmetecVideo
+                            key={video.id}
+                            video={video}
+                            showIndiaFacts={index === ADMETEC_VIDEOS.length - 1}
+                            className="max-sm:w-[86vw] max-sm:max-w-[360px] max-sm:shrink-0 max-sm:snap-start"
+                        />
                     ))}
                 </div>
             </BrandSection>
@@ -120,9 +126,9 @@ export default async function AboutAdmetecPage() {
 
             <BrandCTA
                 title="Try Before You Order"
-                description="Book a fitting call — our team measures your working distance and interpupillary distance so your loupes are dialed in before they ship."
+                description="Book a demo — see the loupes in person, and our team takes your working distance and interpupillary distance so your loupes are dialed in before they ship."
                 primary={{ href: "/product-category/admetec", label: "Browse Products" }}
-                secondary={{ href: "/support/contact", label: "Book a Fitting Call" }}
+                secondary={{ href: "/book-demo", label: "Book a Demo" }}
             />
         </>
     );

@@ -32,12 +32,12 @@ export function chipClass(isActive: boolean): string {
     );
 }
 
-/** Consistent page header: H1 + optional subtitle, generous top spacing. */
+/** Compact listing header: H1 + one line of subtitle, so the products start above the fold. */
 export function PageIntro({ title, subtitle, children, className }: { title: ReactNode; subtitle?: ReactNode; children?: ReactNode; className?: string }) {
     return (
-        <header className={cn("container pt-10 pb-8 md:pt-16 md:pb-10", className)}>
-            <h1 className={PAGE_TITLE}>{title}</h1>
-            {subtitle && <p className={PAGE_SUBTITLE}>{subtitle}</p>}
+        <header className={cn("container pt-4 pb-4 md:pt-6 md:pb-5", className)}>
+            <h1 className="max-w-3xl text-[1.75rem] leading-[1.1] font-bold tracking-[-0.025em] text-balance text-neutral-900 md:text-4xl">{title}</h1>
+            {subtitle && <p className="mt-1.5 line-clamp-1 max-w-2xl text-base leading-relaxed text-neutral-600">{subtitle}</p>}
             {children}
         </header>
     );

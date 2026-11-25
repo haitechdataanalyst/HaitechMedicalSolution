@@ -16,7 +16,7 @@ export default function Breadcrumbs({ items, className }: BreadcrumbsProps) {
     const mobileItems = isMobileCollapsed ? [{ name: "…", path: "" }, ...items.slice(-2)] : items;
 
     return (
-        <nav aria-label="Breadcrumb" className={cn("pt-5 pb-1 md:pt-6", className)}>
+        <nav aria-label="Breadcrumb" className={cn("pt-1 pb-0 md:pt-3", className)}>
             {/* The visible trail and its BreadcrumbList always come from the same items */}
             <JsonLd data={breadcrumbSchema(items)} />
             <div className="container">
@@ -29,11 +29,15 @@ export default function Breadcrumbs({ items, className }: BreadcrumbsProps) {
                             <li key={`m-${item.path}-${index}`} className="flex items-center">
                                 {index > 0 && <ChevronRightIcon size={12} className="mx-1.5 shrink-0 text-neutral-400" aria-hidden="true" />}
                                 {isEllipsis ? (
-                                    <span className="select-none" aria-hidden="true">…</span>
+                                    <span className="select-none" aria-hidden="true">
+                                        …
+                                    </span>
                                 ) : isLast ? (
-                                    <span className="max-w-44 truncate text-neutral-900" aria-current="page">{item.name}</span>
+                                    <span className="max-w-44 truncate text-neutral-900" aria-current="page">
+                                        {item.name}
+                                    </span>
                                 ) : (
-                                    <Link href={item.path} className="hover:text-primary-700 inline-flex min-h-11 max-w-32 items-center truncate transition-colors duration-200">
+                                    <Link href={item.path} className="hover:text-primary-700 inline-flex min-h-11 max-w-32 min-w-11 items-center truncate transition-colors duration-200">
                                         {item.name}
                                     </Link>
                                 )}
@@ -50,7 +54,9 @@ export default function Breadcrumbs({ items, className }: BreadcrumbsProps) {
                             <li key={item.path} className="flex items-center">
                                 {index > 0 && <ChevronRightIcon size={12} className="mx-2 shrink-0 text-neutral-400" aria-hidden="true" />}
                                 {isLast ? (
-                                    <span className="text-neutral-900" aria-current="page">{item.name}</span>
+                                    <span className="text-neutral-900" aria-current="page">
+                                        {item.name}
+                                    </span>
                                 ) : (
                                     <Link href={item.path} className="hover:text-primary-700 transition-colors duration-200">
                                         {item.name}

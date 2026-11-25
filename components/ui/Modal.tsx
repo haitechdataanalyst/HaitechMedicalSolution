@@ -12,6 +12,9 @@ interface ModalProps {
     size?: "sm" | "md" | "lg" | "xl";
 }
 
+// What Tab can land on inside the dialog.
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 const SIZE_CLASSES = {
     sm: "max-w-md",
     md: "max-w-2xl",
@@ -25,20 +28,40 @@ export default function Modal({ isOpen, onClose, title, children, size = "md" }:
     const titleId = useId();
 
     useEffect(() => {
-        const handleEscape = (e: KeyboardEvent) => {
+        if (!isOpen) return;
+
+        // Escape closes; Tab and Shift+Tab cycle inside the dialog so focus never lands on the page behind it.
+        const handleKeyDown = (e: KeyboardEvent) => {
             if (e.key === "Escape") {
                 onClose();
+                return;
+            }
+            if (e.key !== "Tab") return;
+            const dialog = modalRef.current;
+            if (!dialog) return;
+            const focusable = dialog.querySelectorAll<HTMLElement>(FOCUSABLE);
+            if (focusable.length === 0) return;
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            const active = document.activeElement;
+            const outside = !dialog.contains(active);
+            if (e.shiftKey && (active === first || outside)) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && (active === last || outside)) {
+                e.preventDefault();
+                first.focus();
             }
         };
 
-        if (isOpen) {
-            document.addEventListener("keydown", handleEscape);
-            document.body.style.overflow = "hidden";
-        }
+        // Lock the page's own scroll while open, and put back exactly what was there (not a blanket "unset").
+        const previousOverflow = document.body.style.overflow;
+        document.addEventListener("keydown", handleKeyDown);
+        document.body.style.overflow = "hidden";
 
         return () => {
-            document.removeEventListener("keydown", handleEscape);
-            document.body.style.overflow = "unset";
+            document.removeEventListener("keydown", handleKeyDown);
+            document.body.style.overflow = previousOverflow;
         };
     }, [isOpen, onClose]);
 

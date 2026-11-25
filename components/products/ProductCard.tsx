@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Heart, ArrowRight, FileText, GitCompareArrows, Plus } from "lucide-react";
+import { Heart, ArrowRight, GitCompareArrows, Plus } from "lucide-react";
 import { Product, Category } from "@/types";
 import { specRows } from "@/lib/product-blocks";
 import { cn, formatPrice } from "@/lib/utils";
@@ -30,12 +30,12 @@ function isProduct(entity: Product | Category): entity is Product {
 const HIT_AREA = "flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary-500";
 const CHIP_SHADOW = "shadow-[0_1px_3px_rgba(15,23,42,0.12)]";
 
-function CardCta({ needsQuote }: { needsQuote: boolean }) {
-    const Icon = needsQuote ? FileText : ArrowRight;
+// One label on every product card. Whether a product is quoted or sold is shown on its own page, not by a different button here.
+function CardCta() {
     return (
-        <span className="text-primary-700 ml-auto inline-flex shrink-0 items-center gap-1 text-sm font-medium whitespace-nowrap">
-            {needsQuote ? "Get Quote" : "View"}
-            <Icon className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
+        <span className="text-primary-700 ml-auto inline-flex shrink-0 items-center gap-1 text-sm font-medium whitespace-nowrap max-sm:hidden">
+            View details
+            <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
         </span>
     );
 }
@@ -133,18 +133,19 @@ export default function ProductCard({ entity, href, image }: ProductCardProps) {
 
             {/* Info */}
             <div className="@container flex flex-1 flex-col px-2.5 pt-4 pb-1">
-                {brand && <p className="text-[13px] font-medium text-neutral-500">{brand.name}</p>}
-                <h3 className="mt-0.5 line-clamp-2 text-[15px] leading-snug font-semibold tracking-[-0.01em] text-neutral-900">{entity.name}</h3>
+                {brand && <p className="text-xs text-neutral-500">{brand.name}</p>}
+                <h3 className="mt-0.5 line-clamp-2 text-base leading-snug font-bold tracking-[-0.01em] text-neutral-900">{entity.name}</h3>
 
                 {/* Fixed height (2 lines at leading-relaxed) so cards stay aligned in a row regardless of copy length */}
-                {entityIsProduct && <p className="mt-1 line-clamp-2 h-[3.25em] text-[13px] leading-relaxed text-neutral-500">{product?.description}</p>}
+                {/* Phones show the photo, name and price only; the description is on the product page. */}
+                {entityIsProduct && <p className="mt-1 line-clamp-2 h-[3.25em] text-[13px] leading-relaxed text-neutral-500 max-sm:hidden">{product?.description}</p>}
 
                 {shouldShowPrice(brand?.name) && entityIsProduct && (
-                    <p className="mt-2">
+                    <p className="mt-2 flex flex-wrap items-baseline gap-x-1.5">
                         {product?.basePrice ? (
                             <>
-                                <span className="text-base font-semibold text-neutral-900 tabular-nums">{formatPrice(product.basePrice, product.currency ?? "INR")}</span>
-                                <span className="ml-1.5 text-xs text-neutral-500">incl. GST</span>
+                                <span className="text-lg font-bold whitespace-nowrap text-neutral-900 tabular-nums">{formatPrice(product.basePrice, product.currency ?? "INR")}</span>
+                                <span className="text-xs whitespace-nowrap text-neutral-500">incl. GST</span>
                             </>
                         ) : (
                             <span className="text-[13px] text-neutral-500">Price on request</span>
@@ -154,10 +155,10 @@ export default function ProductCard({ entity, href, image }: ProductCardProps) {
 
                 {entityIsProduct ? (
                     <div className="mt-auto pt-2">
-                        <p className="truncate text-xs font-medium text-emerald-700">
+                        <p className="truncate text-xs font-medium text-emerald-700 max-sm:hidden">
                             Free Delivery<span className="hidden @[13rem]:inline"> · Authorized</span>
                         </p>
-                        <div className="-ml-2 flex min-h-11 items-center">
+                        <div className="-ml-2 flex min-h-11 items-center max-sm:min-h-0">
                             {/* Compare toggle — Admetec and Salli only */}
                             {compareAllowed && (
                                 <button
@@ -204,7 +205,7 @@ export default function ProductCard({ entity, href, image }: ProductCardProps) {
                                     </span>
                                 </button>
                             )}
-                            <CardCta needsQuote={needsQuote} />
+                            <CardCta />
                         </div>
                     </div>
                 ) : (

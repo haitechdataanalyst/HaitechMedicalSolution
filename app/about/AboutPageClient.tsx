@@ -25,12 +25,54 @@ const TIMELINE = [
 ];
 
 const BRANDS = [
-    { name: "Admetec", photo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308413/haitech/images/products/admetec/loupes-ergo-5-0x/blues-frame/blues-black-ergo-5.jpg", logo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308664/haitech/brandlogo/admeteclogo.jpg", cat: "Loupes & Optics", desc: "Surgical loupes & LED headlights built for precision.", href: "/product/admetec" },
-    { name: "Bondent", photo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308052/haitech/images/products/bondent/actor-i-pro.png", logo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308665/haitech/brandlogo/bondentgrouplogo.jpg", cat: "Endo & Imaging", desc: "German-registered endodontics, imaging & digital implant systems.", href: "/product/bondent" },
-    { name: "Medesy", photo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308213/haitech/images/products/medesy/elevator/700slash8.jpg", logo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308666/haitech/brandlogo/medesylogo.jpg", cat: "Instruments", desc: "Italian-crafted dental instruments of unmatched quality.", href: "/product/medesy" },
-    { name: "Salli", photo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308128/haitech/images/products/salli/triple-fit-black.jpg", logo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308667/haitech/brandlogo/sallilogo.jpg", cat: "Ergonomic Seating", desc: "Saddle chairs that protect posture over long procedures.", href: "/product/salli" },
-    { name: "Almadent", photo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308202/haitech/images/products/almadent/chairs/ay-6000-1.jpg", logo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308664/haitech/brandlogo/almadentlogo.jpg", cat: "Dental Chairs", desc: "Feature-rich treatment chairs for the modern clinic.", href: "/product/almadent" },
-    { name: "Strauss", photo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308257/haitech/images/products/strauss/a-series/a1c.jpg", logo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308668/haitech/brandlogo/strausslogo.jpg", cat: "Burs & Rotary", desc: "High-performance diamond burs & rotary instruments.", href: "/product/strauss" },
+    {
+        name: "Admetec",
+        photo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308413/haitech/images/products/admetec/loupes-ergo-5-0x/blues-frame/blues-black-ergo-5.jpg",
+        logo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308664/haitech/brandlogo/admeteclogo.jpg",
+        cat: "Loupes & Optics",
+        desc: "Surgical loupes & LED headlights built for precision.",
+        href: "/product/admetec",
+    },
+    {
+        name: "Bondent",
+        photo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308052/haitech/images/products/bondent/actor-i-pro.png",
+        logo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308665/haitech/brandlogo/bondentgrouplogo.jpg",
+        cat: "Endo & Imaging",
+        desc: "German-registered endodontics, imaging & digital implant systems.",
+        href: "/product/bondent",
+    },
+    {
+        name: "Medesy",
+        photo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308213/haitech/images/products/medesy/elevator/700slash8.jpg",
+        logo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308666/haitech/brandlogo/medesylogo.jpg",
+        cat: "Instruments",
+        desc: "Italian-crafted dental instruments of unmatched quality.",
+        href: "/product/medesy",
+    },
+    {
+        name: "Salli",
+        photo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308128/haitech/images/products/salli/triple-fit-black.jpg",
+        logo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308667/haitech/brandlogo/sallilogo.jpg",
+        cat: "Ergonomic Seating",
+        desc: "Saddle chairs that protect posture over long procedures.",
+        href: "/product/salli",
+    },
+    {
+        name: "Almadent",
+        photo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308202/haitech/images/products/almadent/chairs/ay-6000-1.jpg",
+        logo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308664/haitech/brandlogo/almadentlogo.jpg",
+        cat: "Dental Chairs",
+        desc: "Feature-rich treatment chairs for the modern clinic.",
+        href: "/product/almadent",
+    },
+    {
+        name: "Strauss",
+        photo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308257/haitech/images/products/strauss/a-series/a1c.jpg",
+        logo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308668/haitech/brandlogo/strausslogo.jpg",
+        cat: "Burs & Rotary",
+        desc: "High-performance diamond burs & rotary instruments.",
+        href: "/product/strauss",
+    },
 ];
 
 const STATS = [
@@ -60,13 +102,12 @@ const CHAPTERS = [
     { id: "team", label: "Team" },
 ];
 
-
-
-
 // ── Sections ───────────────────────────────────────────────────────────────
 
-const MISSION = "To enhance the lives of dental and medical professionals — dentists, hygienists, surgeons, and veterinarians — by equipping them with cutting-edge tools to deliver exceptional care and healthier outcomes.";
-const VISION = "To be the most trusted partner in advancing dental and medical excellence — providing innovative, ergonomic, and precision-driven solutions that empower professionals to deliver the highest standard of care.";
+const MISSION =
+    "To enhance the lives of dental and medical professionals — dentists, hygienists, surgeons, and veterinarians — by equipping them with cutting-edge tools to deliver exceptional care and healthier outcomes.";
+const VISION =
+    "To be the most trusted partner in advancing dental and medical excellence — providing innovative, ergonomic, and precision-driven solutions that empower professionals to deliver the highest standard of care.";
 
 function Hero() {
     return (
@@ -125,7 +166,7 @@ function Hero() {
 
 function Story() {
     return (
-        <section id="story" className="scroll-mt-32 bg-white">
+        <section id="story" className="scroll-mt-44 bg-white">
             <div className="section container">
                 <Reveal className="max-w-3xl">
                     <p className="text-primary-700 text-[15px] font-medium">Our story</p>
@@ -134,13 +175,19 @@ function Story() {
                         At <strong className="font-semibold text-neutral-900">Haitech Medical Solutions Pvt. Ltd.</strong>, we import and market top-tier dental solutions across India. Founded in
                         Mumbai in 2011, we&apos;ve grown from a vision into a trusted network connecting 27+ dealers and thousands of dental professionals nationwide.
                     </p>
-                    <p className="mt-5 text-[17px] leading-relaxed text-neutral-600 md:text-lg">Every product we carry is chosen with one goal: helping clinicians deliver the highest standard of care to their patients.</p>
+                    <p className="mt-5 text-[17px] leading-relaxed text-neutral-600 md:text-lg">
+                        Every product we carry is chosen with one goal: helping clinicians deliver the highest standard of care to their patients.
+                    </p>
                 </Reveal>
 
                 {/* Four moments, each led by its year */}
-                <ol aria-label="Company timeline" className="mt-12 grid gap-4 sm:grid-cols-2 md:mt-16 md:gap-5 lg:grid-cols-4">
+                {/* On a phone the four moments are a row you swipe (the next one peeks in); from sm up they are a grid. */}
+                <ol
+                    aria-label="Company timeline"
+                    className="mt-12 grid gap-4 max-sm:relative max-sm:-mx-[var(--container-padding)] max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-pl-[var(--container-padding)] max-sm:[scrollbar-width:none] max-sm:overflow-x-auto max-sm:px-[var(--container-padding)] max-sm:pb-3 sm:grid-cols-2 md:mt-16 md:gap-5 lg:grid-cols-4 max-sm:[&::-webkit-scrollbar]:hidden"
+                >
                     {TIMELINE.map((item, i) => (
-                        <Reveal as="li" key={item.year} variant="scale" delay={i * 90} className="flex">
+                        <Reveal as="li" key={item.year} variant="scale" delay={i * 90} className="flex max-sm:w-[78%] max-sm:shrink-0 max-sm:snap-start">
                             <div className="flex w-full flex-col rounded-3xl bg-neutral-50 p-6 md:p-7">
                                 <span className="text-primary-700 text-[2.5rem] leading-none font-semibold tracking-[-0.03em] tabular-nums md:text-5xl">{item.year}</span>
                                 <h3 className="mt-6 text-[17px] font-semibold tracking-[-0.01em] text-neutral-900">{item.title}</h3>
@@ -156,7 +203,7 @@ function Story() {
 
 function Brands() {
     return (
-        <section id="brands" className="scroll-mt-32 bg-neutral-50">
+        <section id="brands" className="scroll-mt-44 bg-neutral-50">
             <div className="section container">
                 <Reveal>
                     <SectionHeader title="6 world-class brands, one partner" subtitle="Every brand is selected for clinical precision and proven outcomes." />
@@ -173,7 +220,7 @@ function Mission() {
         { label: "Vision", text: VISION },
     ];
     return (
-        <section id="mission" className="scroll-mt-32 bg-neutral-50">
+        <section id="mission" className="scroll-mt-44 bg-neutral-50">
             <div className="section container">
                 <Reveal>
                     <SectionHeader title="What drives us forward" />
@@ -193,21 +240,34 @@ function Mission() {
     );
 }
 
+// A phone shows this many people first; the rest are one tap away. From sm up everyone is shown.
+const TEAM_ON_PHONE = 6;
+
 function Team({ members, onSelect }: { members: TeamMemberData[]; onSelect: (member: TeamMemberData) => void }) {
+    const [showAll, setShowAll] = useState(false);
+    const hiddenOnPhone = Math.max(0, members.length - TEAM_ON_PHONE);
+
     return (
-        <section id="team" className="scroll-mt-32 bg-white">
+        <section id="team" className="scroll-mt-44 bg-white">
             <div className="section container">
                 <Reveal>
                     <SectionHeader title="Meet our team" subtitle="Select any portrait to learn more." />
                 </Reveal>
                 {/* An unfinished last row is centred, so the grid never ends with one tile alone at the left. */}
-                <BalancedGrid layout="team" list className="gap-y-8 md:gap-y-10">
+                <BalancedGrid layout="team" list phoneVisibleCount={showAll ? Infinity : TEAM_ON_PHONE} className="gap-y-8 md:gap-y-10">
                     {members.map((member, i) => (
                         <Reveal key={member.id} variant="scale" delay={(i % 5) * 70}>
                             <TeamMember member={member} onClick={() => onSelect(member)} />
                         </Reveal>
                     ))}
                 </BalancedGrid>
+                {hiddenOnPhone > 0 && !showAll && (
+                    <div className="mt-8 flex justify-center sm:hidden">
+                        <button type="button" onClick={() => setShowAll(true)} className={`${PILL_PRIMARY} min-h-12`}>
+                            Show all {members.length} people
+                        </button>
+                    </div>
+                )}
             </div>
         </section>
     );
@@ -252,7 +312,12 @@ export default function AboutPageClient({ teamMembers }: { teamMembers: TeamMemb
                 <ChapterNav chapters={CHAPTERS} />
                 <Story />
                 <Brands />
-                <StatsPanel id="numbers" title="By the numbers" subtitle="Over a decade building the infrastructure that connects India's dental professionals to the world's finest instruments." stats={STATS} />
+                <StatsPanel
+                    id="numbers"
+                    title="By the numbers"
+                    subtitle="Over a decade building the infrastructure that connects India's dental professionals to the world's finest instruments."
+                    stats={STATS}
+                />
                 <Mission />
                 <Team members={teamMembers} onSelect={setActiveMember} />
             </div>

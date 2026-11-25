@@ -268,36 +268,29 @@ export function ScrollRail({ children, className }: { children: ReactNode; class
     );
 }
 
-// ── Numbers count up once, when they scroll into view ───────────────────────────────────────
+// ── Figures fade in once, when they scroll into view ────────────────────────────────────────
+// They used to count up from 0, which showed wrong numbers on the way (a "6 brands" figure read 4 first). The text is
+// always the real value now; only its entrance is animated.
 
-const COUNT_MS = 1600;
-
-export function CountUp({ value, className }: { value: string; className?: string }) {
+export function FigureReveal({ value, className }: { value: string; className?: string }) {
     const ref = useRef<HTMLSpanElement>(null);
     const reduced = useReducedMotion();
 
     useEffect(() => {
         const el = ref.current;
-        const match = /^(\d+)(.*)$/.exec(value);
-        if (!el || !match || reduced) return;
+        if (!el || reduced) return;
 
-        const target = Number(match[1]);
-        const suffix = match[2];
-        let frame = 0;
-        el.textContent = `0${suffix}`;
+        el.style.display = "inline-block";
+        el.style.opacity = "0";
+        el.style.transform = "translateY(8px)";
+        el.style.transition = "opacity 600ms ease-out, transform 600ms ease-out";
 
         const observer = new IntersectionObserver(
             ([entry]) => {
                 if (!entry.isIntersecting) return;
                 observer.disconnect();
-                const startedAt = performance.now();
-                const tick = (now: number) => {
-                    const t = clamp01((now - startedAt) / COUNT_MS);
-                    const eased = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
-                    el.textContent = `${Math.round(target * eased)}${suffix}`;
-                    if (t < 1) frame = requestAnimationFrame(tick);
-                };
-                frame = requestAnimationFrame(tick);
+                el.style.opacity = "1";
+                el.style.transform = "none";
             },
             { threshold: 0.6 }
         );
@@ -305,10 +298,9 @@ export function CountUp({ value, className }: { value: string; className?: strin
 
         return () => {
             observer.disconnect();
-            if (frame) cancelAnimationFrame(frame);
-            el.textContent = value;
+            el.removeAttribute("style");
         };
-    }, [value, reduced]);
+    }, [reduced]);
 
     return (
         <span ref={ref} className={className}>

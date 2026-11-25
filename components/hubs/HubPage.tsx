@@ -1,20 +1,21 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CalendarCheck, Glasses, MessageSquare, Phone } from "lucide-react";
+import { ArrowRight, CalendarCheck, MessageSquare, Phone } from "lucide-react";
 import { Product } from "@/types";
 import { specRows } from "@/lib/product-blocks";
 import { getHubProductGroups, HubProductGroup } from "@/lib/catalog";
 import { getHub, hubPath, HUBS, PRODUCT_TYPE_LINKS, HubComparisonRow } from "@/lib/hubs";
 import { faqSchema } from "@/lib/structured-data";
-import { productImageAlt, productNameWithBrand } from "@/lib/product-seo";
+import { productNameWithBrand } from "@/lib/product-seo";
 import { Breadcrumbs, JsonLd } from "@/components/ui";
 import { CARD_HOVER_SHADOW, INTERACTIVE_CARD, PILL_GHOST_ON_DARK, PILL_ON_DARK, SURFACE_CARD } from "@/components/ui/surfaces";
-import { PAGE_TITLE, chipClass } from "@/components/catalog/listing";
+import { chipClass } from "@/components/catalog/listing";
 import { ProductGrid } from "@/components/products";
 import { FAQ, FAQGroup } from "@/components/misc/FAQ";
 import AdmetecBrandBadge from "@/components/brand/AdmetecBrandBadge";
 import { linkAdmetec } from "@/components/brand/AdmetecText";
 import { articles } from "@/components/articles";
+import MobileCollapse from "@/components/products/blocks/MobileCollapse";
+import { ExpandableText } from "@/components/ui/Expandable";
 import faqData from "@/data/faq.json";
 import siteConfig from "@/data/site-config.json";
 
@@ -106,8 +107,8 @@ export default async function HubPage({ slug }: { slug: string }) {
     const otherHubs = [...HUBS.filter((h) => h.slug !== hub.slug).map((h) => ({ label: h.name, href: hubPath(h) })), ...PRODUCT_TYPE_LINKS];
     const phone = siteConfig.company.phone;
 
-    // The hero shows the first catalogue product that has a photo — real data only.
-    const heroProduct = groups.flatMap((g) => g.products).find((p) => p.defaultImage);
+    // One line of text for the "About" section: the intro paragraphs, joined (the Read more toggle clamps it on a phone).
+    const introText = hub.intro.join(" ");
 
     const sectionLinks: SectionLink[] = [
         ...(groups.length > 1 ? groups.map((g) => ({ id: g.category.slug, label: g.category.name, count: g.products.length })) : []),
@@ -121,66 +122,31 @@ export default async function HubPage({ slug }: { slug: string }) {
             <Breadcrumbs
                 items={[
                     { name: "Home", path: "/" },
+                    { name: "Products", path: "/products" },
                     { name: hub.name, path: hubPath(hub) },
                 ]}
             />
 
-            {/* ── Header ── */}
+            {/* ── Header: compact, so the products start above the fold. The long intro and the CTAs follow the products (see "About"). ── */}
             <header className="bg-white">
-                <div className={`container grid items-center gap-10 pt-10 pb-12 md:pt-16 md:pb-16 ${heroProduct ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-16" : ""}`}>
-                    <div>
-                        <span className="label-tag label-tag-primary mb-5 inline-flex">
-                            {productCount} {productCount === 1 ? "product" : "products"} · Supplied in India
+                <div className="container pt-4 pb-4 md:pt-6 md:pb-5">
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                        <h1 className="max-w-3xl text-[1.75rem] leading-[1.1] font-bold tracking-[-0.025em] text-neutral-900 md:text-4xl">{hub.name}</h1>
+                        <span className="text-[13px] text-neutral-500 tabular-nums">
+                            {productCount} {productCount === 1 ? "product" : "products"}
                         </span>
-                        <h1 className={`${PAGE_TITLE} max-w-3xl`}>{hub.name}</h1>
-                        {hub.showsAdmetecLogo && <AdmetecBrandBadge size="category" className="mt-2" />}
-                        <div className="mt-5 max-w-3xl space-y-3 text-base leading-relaxed text-neutral-600 md:text-lg">
-                            {hub.intro.map((paragraph) => (
-                                <p key={paragraph}>{linkAdmetec(paragraph)}</p>
-                            ))}
-                        </div>
-                        <div className="mt-8 flex flex-wrap gap-3">
-                            {hub.offerLoupeFitting && (
-                                <Link href="/book-loupe-fitting" className="btn btn-lg btn-primary gap-2 rounded-full px-7">
-                                    <Glasses className="h-4 w-4" aria-hidden="true" />
-                                    Book a loupe fitting
-                                </Link>
-                            )}
-                            <Link href="/book-demo" className={`btn btn-lg gap-2 rounded-full px-7 ${hub.offerLoupeFitting ? "btn-outline" : "btn-primary"}`}>
-                                <CalendarCheck className="h-4 w-4" aria-hidden="true" />
-                                Book a demo
-                            </Link>
-                            <Link href="/support/contact" className="btn btn-lg btn-outline gap-2 rounded-full px-7">
-                                <MessageSquare className="h-4 w-4" aria-hidden="true" />
-                                Request a quote
-                            </Link>
-                        </div>
                     </div>
-
-                    {heroProduct?.defaultImage && (
-                        <Link
-                            href={heroProduct.path}
-                            className="group focus-visible:outline-primary-500 relative hidden aspect-square overflow-hidden rounded-3xl bg-neutral-50 ring-1 ring-neutral-900/[0.05] focus-visible:outline-2 focus-visible:outline-offset-2 lg:block"
-                        >
-                            <Image
-                                src={heroProduct.defaultImage}
-                                alt={productImageAlt(heroProduct)}
-                                fill
-                                sizes="416px"
-                                className="object-contain px-10 pt-10 pb-20 mix-blend-multiply transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.03]"
-                            />
-                            <span className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-full bg-white/90 py-2 pr-3 pl-4 text-[13px] font-medium text-neutral-800 ring-1 ring-neutral-900/[0.06]">
-                                <span className="truncate">{productNameWithBrand(heroProduct)}</span>
-                                <ArrowRight className="h-4 w-4 shrink-0 text-neutral-500" aria-hidden="true" />
-                            </span>
-                        </Link>
-                    )}
+                    {hub.showsAdmetecLogo && <AdmetecBrandBadge size="category" className="mt-2" />}
+                    <p className="mt-1.5 line-clamp-1 max-w-3xl text-base text-neutral-600">{hub.summary}</p>
                 </div>
             </header>
 
             {/* ── Section bar: jump around long pages ── */}
-            {sectionLinks.length >= 3 && (
-                <nav aria-label={`${hub.name} sections`} className="material-bar sticky top-16 z-40 border-b border-neutral-900/[0.06]">
+            {sectionLinks.length >= 2 && (
+                <nav
+                    aria-label={`${hub.name} sections`}
+                    className="material-bar sticky top-[var(--header-h,4rem)] z-40 border-b border-neutral-900/[0.06] transition-[top] duration-300 ease-out motion-reduce:transition-none"
+                >
                     <div className="container">
                         <ul className="-mx-1 flex [scrollbar-width:none] gap-2 overflow-x-auto px-1 py-2 [&::-webkit-scrollbar]:hidden">
                             {sectionLinks.map((link) => (
@@ -198,7 +164,7 @@ export default async function HubPage({ slug }: { slug: string }) {
 
             <div className="bg-neutral-50/50">
                 {/* ── Product groups ── */}
-                <div className="container space-y-16 py-12 md:space-y-20 md:py-16">
+                <div className="container space-y-12 py-6 md:space-y-16 md:py-10">
                     {groups.map((group) => {
                         const description = usefulDescription(group.category.name, group.category.description);
                         const count = group.products.length;
@@ -227,6 +193,32 @@ export default async function HubPage({ slug }: { slug: string }) {
                     )}
                 </div>
 
+                {/* ── About: the intro and the CTAs, after the products. On a phone the intro is a few lines with Read more. ── */}
+                <section id="about" aria-labelledby="about-heading" className={`bg-white ${SECTION_SCROLL_MARGIN}`}>
+                    <div className="container grid gap-6 py-10 md:py-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-16">
+                        <div className="max-w-3xl">
+                            <h2 id="about-heading" className="heading-3 text-neutral-900">
+                                About {hub.name}
+                            </h2>
+                            <div className="mt-3 text-base leading-relaxed text-neutral-600 md:text-lg">
+                                <ExpandableText id="hub-intro" textLength={introText.length} lines={{ base: 4, sm: 4, lg: 40 }} readMoreMinChars={{ base: 260, sm: 260, lg: 100000 }}>
+                                    {linkAdmetec(introText)}
+                                </ExpandableText>
+                            </div>
+                        </div>
+                        <div className="flex flex-wrap gap-3">
+                            <Link href="/book-demo" className="btn btn-lg btn-primary gap-2 rounded-full px-7">
+                                <CalendarCheck className="h-4 w-4" aria-hidden="true" />
+                                Book a demo
+                            </Link>
+                            <Link href="/support/contact" className="btn btn-lg btn-outline gap-2 rounded-full px-7">
+                                <MessageSquare className="h-4 w-4" aria-hidden="true" />
+                                Request a quote
+                            </Link>
+                        </div>
+                    </div>
+                </section>
+
                 {/* ── Comparison ── */}
                 {comparison && (
                     <section id="compare" aria-labelledby="compare-heading" className={`bg-white ${SECTION_SCROLL_MARGIN}`}>
@@ -235,7 +227,31 @@ export default async function HubPage({ slug }: { slug: string }) {
                                 Compare {hub.name}
                             </h2>
                             <p className="mt-2 mb-6 text-[15px] leading-relaxed text-neutral-500">From the published specifications. A dash means the specification is not listed for that model.</p>
-                            <div className={`${SURFACE_CARD} overflow-x-auto`}>
+                            {/* Phone and tablet: one card per model, folded behind one tap, instead of a table dragged sideways. */}
+                            <div className="lg:hidden">
+                                <MobileCollapse title={`Compare ${hub.name}`} summary={`${comparison.products.length} models side by side`}>
+                                    <ul className="grid gap-3">
+                                        {comparison.products.map((p, productIndex) => (
+                                            <li key={p.id} className={`${SURFACE_CARD} p-5`}>
+                                                <h3 className="text-[17px] font-semibold tracking-[-0.015em] text-neutral-900">
+                                                    <Link href={p.path} className="hover:text-primary-700 hover:underline">
+                                                        {productNameWithBrand(p)}
+                                                    </Link>
+                                                </h3>
+                                                <dl className="mt-3 divide-y divide-neutral-900/[0.06] border-t border-neutral-900/[0.06]">
+                                                    {comparison.rows.map((row) => (
+                                                        <div key={row.label} className="grid grid-cols-[minmax(0,5.5rem)_minmax(0,1fr)] gap-x-4 py-2.5">
+                                                            <dt className="text-[13px] text-neutral-500">{row.label}</dt>
+                                                            <dd className="text-[15px] text-neutral-800">{row.values[productIndex]}</dd>
+                                                        </div>
+                                                    ))}
+                                                </dl>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </MobileCollapse>
+                            </div>
+                            <div className={`${SURFACE_CARD} hidden overflow-x-auto lg:block`}>
                                 <table className="w-full min-w-[640px] border-collapse text-sm">
                                     <caption className="sr-only">{hub.name} specifications, one column per model</caption>
                                     <thead>

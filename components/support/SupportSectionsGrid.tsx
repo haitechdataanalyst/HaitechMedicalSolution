@@ -13,12 +13,22 @@ export default function SupportSectionsGrid() {
 
                     return (
                         <li key={section.id} className="flex">
-                            <Link href={section.path} className={`${INTERACTIVE_CARD} w-full p-7 md:p-8`}>
+                            {/* The link is named by the section title; the description is read after it, and "Learn more" is only the visual cue. */}
+                            <Link
+                                href={section.path}
+                                aria-labelledby={`support-section-${section.id}-title`}
+                                aria-describedby={`support-section-${section.id}-desc`}
+                                className={`${INTERACTIVE_CARD} w-full p-7 md:p-8`}
+                            >
                                 <span aria-hidden="true" className={CARD_HOVER_SHADOW} />
-                                <Icon className="h-7 w-7 text-primary-700" strokeWidth={1.6} aria-hidden="true" />
-                                <h2 className="mt-6 text-lg font-semibold tracking-[-0.015em] text-neutral-900">{section.title}</h2>
-                                <p className="mt-2 flex-1 text-[15px] leading-relaxed text-neutral-600">{section.description}</p>
-                                <span className="mt-6 inline-flex items-center gap-1 text-[15px] font-medium text-primary-700" aria-hidden="true">
+                                <Icon className="text-primary-700 h-7 w-7" strokeWidth={1.6} aria-hidden="true" />
+                                <h2 id={`support-section-${section.id}-title`} className="mt-6 text-lg font-semibold tracking-[-0.015em] text-neutral-900">
+                                    {section.title}
+                                </h2>
+                                <p id={`support-section-${section.id}-desc`} className="mt-2 flex-1 text-[15px] leading-relaxed text-neutral-600">
+                                    {section.description}
+                                </p>
+                                <span className="text-primary-700 mt-6 inline-flex items-center gap-1 text-[15px] font-medium" aria-hidden="true">
                                     Learn more
                                     <ChevronRight className="h-4 w-4 transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-0.5" />
                                 </span>
