@@ -351,8 +351,13 @@
   },
   {
     "from": "/product-category/bondent/imaging/cbct-systems/cbct-1020ms",
-    "to": "/product-category/bondent/imaging/cbct-1020ms",
-    "reason": "product 2057 moved or renamed (seen in 785d3aa)"
+    "to": "/product-category/bondent/imaging",
+    "reason": "product 2057 (Bondent CBCT 1020MS) was removed from the catalogue"
+  },
+  {
+    "from": "/product-category/bondent/imaging/cbct-1020ms",
+    "to": "/product-category/bondent/imaging",
+    "reason": "product 2057 (Bondent CBCT 1020MS) was removed from the catalogue"
   },
   {
     "from": "/product-category/medesy/elevators/700-8",

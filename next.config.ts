@@ -120,6 +120,12 @@ const nextConfig: NextConfig = {
                 destination: "/register",
                 permanent: true,
             },
+            // The separate loupe-fitting booking page is gone; old links, bookmarks and search results land on Book a Demo.
+            {
+                source: "/book-loupe-fitting",
+                destination: "/book-demo",
+                permanent: true,
+            },
             {
                 source: "/our-instruments",
                 destination: "/product-category/medesy",

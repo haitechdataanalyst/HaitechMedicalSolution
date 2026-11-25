@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useState, useEffect, useRef } from "react";
+import { useActionState, useState, useEffect, useRef, type ReactNode } from "react";
+import { FormErrorsContext } from "./FormErrorsContext";
 import { submitContactForm, ContactFormState } from "@/app/actions/contact";
 import { Input, Textarea, Button, CountrySelect, Select } from "@/components/ui";
 import { CheckIcon } from "@/components/icons";
@@ -25,6 +26,12 @@ interface ContactFormProps {
     successMessage?: string;
     /** Reported to GA4 as generate_lead { form }. */
     formName?: string;
+    /** Extra fields shown at the top of the form (the Book a Demo questions). They submit with the rest and can read this form's errors. */
+    children?: ReactNode;
+    /** The subject is set from the extra fields on the server, so the visitor is not asked for one. */
+    hideSubject?: boolean;
+    /** The message is optional when the extra fields already say what is needed. */
+    messageRequired?: boolean;
 }
 
 export default function ContactForm({
@@ -35,6 +42,9 @@ export default function ContactForm({
     successTitle = "Message Sent!",
     successMessage = "Thank you for reaching out. We'll get back to you as soon as possible.",
     formName = "contact",
+    children,
+    hideSubject = false,
+    messageRequired = true,
 }: ContactFormProps = {}) {
     const [state, formAction, isPending] = useActionState(submitContactForm, initialState);
     const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
@@ -77,8 +87,8 @@ export default function ContactForm({
 
     if (state.success) {
         return (
-            <div role="status" className="rounded-2xl bg-primary-50/60 px-6 py-12 text-center md:px-10 md:py-14">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary-800 text-white">
+            <div role="status" className="bg-primary-50/60 rounded-2xl px-6 py-12 text-center md:px-10 md:py-14">
+                <div className="bg-primary-800 mx-auto flex h-12 w-12 items-center justify-center rounded-full text-white">
                     <CheckIcon size={24} aria-hidden="true" />
                 </div>
                 <h3 className="mt-5 text-xl font-semibold tracking-[-0.015em] text-neutral-900">{successTitle}</h3>
@@ -103,6 +113,8 @@ export default function ContactForm({
                     {state.error}
                 </div>
             )}
+
+            {children && <FormErrorsContext.Provider value={state.fieldErrors}>{children}</FormErrorsContext.Provider>}
 
             {/* Name & Email Row */}
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -151,13 +163,17 @@ export default function ContactForm({
                 <Input label="Postcode" name="postcode" type="text" placeholder="Optional" error={state.fieldErrors?.postcode} maxLength={15} />
             </div>
 
-            <Input label="Subject" name="subject" type="text" required placeholder="How can we help?" defaultValue={defaultSubject} error={state.fieldErrors?.subject} maxLength={200} />
+            {hideSubject ? (
+                <input type="hidden" name="subject" value={defaultSubject ?? "Website enquiry"} />
+            ) : (
+                <Input label="Subject" name="subject" type="text" required placeholder="How can we help?" defaultValue={defaultSubject} error={state.fieldErrors?.subject} maxLength={200} />
+            )}
 
             <div>
                 <Textarea
                     label={messageLabel}
                     name="message"
-                    required
+                    required={messageRequired}
                     placeholder={messagePlaceholder}
                     rows={6}
                     error={state.fieldErrors?.message}

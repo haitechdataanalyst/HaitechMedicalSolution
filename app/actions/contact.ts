@@ -4,6 +4,7 @@ import { z } from "zod";
 import { isValidPhoneNumber } from "libphonenumber-js";
 import type { CountryCode } from "libphonenumber-js";
 import { sendContactEmail } from "@/lib/email";
+import { DEMO_SUBJECT, composeDemoMessage } from "@/lib/booking-request";
 import { createLead, markLeadEmailSent } from "@/lib/api/leads";
 import { getTrustedClientIp, getClientUserAgent } from "@/lib/client-ip";
 
@@ -56,7 +57,13 @@ const contactSchema = z
             .length(2, "Please select a country")
             .transform((val) => val.toUpperCase()),
         subject: z.string().min(5, "Subject must be at least 5 characters").max(200, "Subject must be less than 200 characters").transform(sanitizeString),
-        message: z.string().min(10, "Message must be at least 10 characters").max(5000, "Message must be less than 5000 characters").transform(sanitizeString),
+        // The 10-character minimum applies to the contact form only (see superRefine): a booking's answers are its message.
+        message: z.string().max(5000, "Message must be less than 5000 characters").transform(sanitizeString),
+        // Book a Demo form only (bookingForm = "1"): where the clinic is, when suits, and what to see.
+        bookingForm: z.string().optional(),
+        city: z.string().max(100, "City is too long").transform(sanitizeString),
+        preferredTiming: z.string().max(200, "Please keep this under 200 characters").transform(sanitizeString),
+        products: z.string().max(200, "Please keep this under 200 characters").transform(sanitizeString),
         // Honeypot field - must stay empty; non-semantic name prevents browser auto-fill
         _h_check: z.string().max(0, "Bot detected").optional(),
         // Timestamp validation - form should take at least 1.5 seconds to fill
@@ -87,6 +94,14 @@ const contactSchema = z
                 message: "Please enter a valid phone number for the selected country",
             });
         }
+
+        if (data.bookingForm === "1") {
+            if (data.products.length < 3) ctx.addIssue({ code: "custom", path: ["products"], message: "Tell us which equipment you would like to see" });
+            if (data.city.length < 2) ctx.addIssue({ code: "custom", path: ["city"], message: "Enter the city your clinic is in" });
+            if (data.preferredTiming.length < 3) ctx.addIssue({ code: "custom", path: ["preferredTiming"], message: "Tell us which days and times suit you" });
+        } else if (data.message.length < 10) {
+            ctx.addIssue({ code: "custom", path: ["message"], message: "Message must be at least 10 characters" });
+        }
     });
 
 export type ContactFormState = {
@@ -109,6 +124,10 @@ export async function submitContactForm(prevState: ContactFormState, formData: F
             message: formData.get("message"),
             _h_check: formData.get("_h_check"), // Honeypot
             formTimestamp: formData.get("formTimestamp"),
+            bookingForm: formData.get("bookingForm") ?? undefined,
+            city: formData.get("city") ?? "",
+            preferredTiming: formData.get("preferredTiming") ?? "",
+            products: formData.get("products") ?? "",
         };
 
         // Validate and sanitize
@@ -140,6 +159,11 @@ export async function submitContactForm(prevState: ContactFormState, formData: F
 
         const data = validatedFields.data;
 
+        // A Book a Demo request: the subject is fixed and the answers become the message the team reads.
+        const isBooking = data.bookingForm === "1";
+        const subject = isBooking ? DEMO_SUBJECT : data.subject;
+        const message = isBooking ? composeDemoMessage({ city: data.city, preferredTiming: data.preferredTiming, products: data.products }, data.message) : data.message;
+
         // DB-backed rate limit + durable persistence (replaces the old
         // in-memory Map, which reset on every redeploy).
         const clientIp = await getTrustedClientIp();
@@ -154,8 +178,8 @@ export async function submitContactForm(prevState: ContactFormState, formData: F
                 state: data.state || undefined,
                 postcode: data.postcode || undefined,
                 country: data.country,
-                subject: data.subject,
-                message: data.message,
+                subject,
+                message,
                 userAgent,
             },
             clientIp
@@ -181,8 +205,8 @@ export async function submitContactForm(prevState: ContactFormState, formData: F
                 state: data.state,
                 postcode: data.postcode,
                 country: data.country,
-                subject: data.subject,
-                message: data.message,
+                subject,
+                message,
             });
             if (lead) await markLeadEmailSent(lead.id).catch((err) => console.error("Failed to mark lead email as sent:", err));
         } catch (emailError) {
