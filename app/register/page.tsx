@@ -24,7 +24,7 @@ export default async function RegisterPage({ searchParams }: RegisterPageProps) 
             subtitle="Sign up to manage orders and quote requests"
             footer={
                 <p className="mt-6 flex items-center justify-center gap-2 px-2 text-center text-[13px] text-neutral-500">
-                    <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+                    <ShieldCheck className="h-4 w-4 shrink-0 text-primary-700" aria-hidden="true" />
                     Session verified on every request — never stored in the browser
                 </p>
             }

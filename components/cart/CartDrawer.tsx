@@ -197,7 +197,7 @@ export default function CartDrawer() {
                                 </ul>
 
                                 {/* Free delivery note */}
-                                <p className="mx-6 mt-1 mb-5 flex items-center gap-2 rounded-xl bg-emerald-50 px-4 py-3 text-[13px] font-medium text-emerald-800">
+                                <p className="mx-6 mt-1 mb-5 flex items-center gap-2 rounded-xl bg-success-soft px-4 py-3 text-[13px] font-medium text-success">
                                     <Truck className="h-4 w-4 shrink-0" aria-hidden="true" />
                                     Free delivery on this order
                                 </p>

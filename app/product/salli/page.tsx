@@ -77,7 +77,7 @@ const comparisons = [
     },
     {
         title: "Salli Saddle Sitting",
-        tone: "text-emerald-700",
+        tone: "text-success",
         images: [
             { src: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308122/haitech/images/products/salli/benefits-good-posture.jpg", alt: "Woman sitting in an upright, balanced position on a Salli saddle chair", width: 500, height: 898 },
             { src: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308121/haitech/images/products/salli/benefits-good-pelvis-angle.jpg", alt: "Diagram showing the ergonomic 135-degree hip angle achieved on a Salli saddle chair", width: 500, height: 709 },

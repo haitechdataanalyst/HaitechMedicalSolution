@@ -50,8 +50,8 @@ export default function QuoteForm({ onBack, onSuccess }: QuoteFormProps) {
     if (showSuccess) {
         return (
             <div className="px-6 py-12 text-center md:px-8" role="status">
-                <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50">
-                    <CheckIcon size={30} className="text-emerald-600" aria-hidden="true" />
+                <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-success-soft">
+                    <CheckIcon size={30} className="text-success" aria-hidden="true" />
                 </div>
                 <h3 className="text-xl font-semibold tracking-[-0.015em] text-neutral-900">Order Placed!</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-neutral-500">We&apos;ve received your order and will confirm via email shortly.</p>

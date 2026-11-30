@@ -164,7 +164,7 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
                             <h2 className="text-[17px] font-semibold tracking-[-0.015em] text-neutral-900">Payment Summary</h2>
                             <span className={cn(
                                 "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium",
-                                order.paymentStatus === "paid" ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-800"
+                                order.paymentStatus === "paid" ? "bg-success-soft text-success" : "bg-amber-50 text-amber-800"
                             )}>
                                 {order.paymentStatus === "paid" ? <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" /> : <Clock className="h-3.5 w-3.5" aria-hidden="true" />}
                                 {order.paymentStatus === "paid" ? "Paid" : "Unpaid"}

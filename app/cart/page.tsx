@@ -160,7 +160,7 @@ export default function CartPage() {
                         </ul>
 
                         {/* Free delivery note */}
-                        <p className="mt-4 flex items-center gap-2.5 rounded-2xl bg-emerald-50 px-5 py-3.5 text-sm font-medium text-emerald-800">
+                        <p className="mt-4 flex items-center gap-2.5 rounded-2xl bg-success-soft px-5 py-3.5 text-sm font-medium text-success">
                             <Truck className="h-4 w-4 shrink-0" aria-hidden="true" />
                             Free delivery on this order
                         </p>
@@ -180,11 +180,11 @@ export default function CartPage() {
                                 </div>
                                 <div className="flex items-center justify-between">
                                     <dt className="text-neutral-600">Discount</dt>
-                                    <dd className="font-medium text-emerald-700 tabular-nums">₹0</dd>
+                                    <dd className="font-medium text-success tabular-nums">₹0</dd>
                                 </div>
                                 <div className="flex items-center justify-between">
                                     <dt className="text-neutral-600">Delivery Charges</dt>
-                                    <dd className="font-medium text-emerald-700">Free</dd>
+                                    <dd className="font-medium text-success">Free</dd>
                                 </div>
 
                                 <div className="flex items-baseline justify-between border-t border-neutral-900/[0.06] pt-4">

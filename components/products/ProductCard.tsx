@@ -124,7 +124,7 @@ export default function ProductCard({ entity, href, image }: ProductCardProps) {
                     )}
                 >
                     <span
-                        className={cn("flex h-8 w-8 items-center justify-center rounded-full", CHIP_SHADOW, wished ? "bg-rose-50 text-rose-500" : "bg-white/90 text-neutral-500 hover:text-rose-500")}
+                        className={cn("flex h-8 w-8 items-center justify-center rounded-full", CHIP_SHADOW, wished ? "bg-primary-50 text-primary-700" : "bg-white/90 text-neutral-500 hover:text-primary-700")}
                     >
                         <Heart className={cn("h-4 w-4", wished && "fill-current")} aria-hidden="true" />
                     </span>
@@ -155,7 +155,7 @@ export default function ProductCard({ entity, href, image }: ProductCardProps) {
 
                 {entityIsProduct ? (
                     <div className="mt-auto pt-2">
-                        <p className="truncate text-xs font-medium text-emerald-700 max-sm:hidden">
+                        <p className="truncate text-xs font-medium text-primary-700 max-sm:hidden">
                             Free Delivery<span className="hidden @[13rem]:inline"> · Authorized</span>
                         </p>
                         <div className="-ml-2 flex min-h-11 items-center max-sm:min-h-0">

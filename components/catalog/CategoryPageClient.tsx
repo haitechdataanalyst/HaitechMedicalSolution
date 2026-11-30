@@ -93,7 +93,7 @@ function ProductCard({ product }: { product: ProductWithPath }) {
                     <span
                         className={cn(
                             "flex h-8 w-8 items-center justify-center rounded-full shadow-[0_1px_3px_rgba(15,23,42,0.12)]",
-                            wished ? "bg-rose-50 text-rose-500" : "bg-white/90 text-neutral-400 hover:text-rose-500"
+                            wished ? "bg-primary-50 text-primary-700" : "bg-white/90 text-neutral-400 hover:text-primary-700"
                         )}
                     >
                         <Heart className={cn("h-4 w-4", wished && "fill-current")} />
@@ -113,7 +113,7 @@ function ProductCard({ product }: { product: ProductWithPath }) {
                 {/* The whole card is the link, so phones drop this row and keep just the photo, name and price. */}
                 <div className="mt-auto flex flex-wrap items-end justify-between gap-x-2 gap-y-1 max-sm:hidden">
                     <CardLink label="View details" />
-                    <span className="pb-px text-xs font-medium whitespace-nowrap text-emerald-700">Free Delivery</span>
+                    <span className="pb-px text-xs font-medium whitespace-nowrap text-primary-700">Free Delivery</span>
                 </div>
             </div>
         </Link>

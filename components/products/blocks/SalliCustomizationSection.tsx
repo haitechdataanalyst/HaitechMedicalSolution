@@ -30,7 +30,7 @@ export default function SalliCustomizationSection({ config, selection, onChange,
 
     return (
         <div className="space-y-7">
-            {config.warrantyText && <p className="text-[13px] font-medium text-emerald-700">{config.warrantyText}</p>}
+            {config.warrantyText && <p className="text-[13px] font-medium text-primary-700">{config.warrantyText}</p>}
 
             {/* Piston / cylinder height */}
             {config.pistons && config.pistons.length > 0 && (

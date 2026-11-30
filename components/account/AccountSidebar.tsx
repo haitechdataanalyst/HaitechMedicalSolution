@@ -52,7 +52,7 @@ export default function AccountSidebar() {
                 {(user?.phone || user?.emailVerified) && (
                     <div className="mt-4 flex flex-wrap items-center gap-2 text-[13px] text-neutral-500">
                         {user?.emailVerified && (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-success-soft px-2.5 py-1 text-xs font-medium text-success">
                                 <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
                                 Email verified
                             </span>

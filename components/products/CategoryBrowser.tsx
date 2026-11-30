@@ -98,7 +98,7 @@ function ProductCard({ product }: { product: ProductWithPath }) {
                 {/* The whole card is the link, so phones drop this row and keep just the photo, name and price. */}
                 <div className="mt-auto flex flex-wrap items-end justify-between gap-x-2 gap-y-1 max-sm:hidden">
                     <CardLink label="View details" />
-                    <span className="pb-px text-xs font-medium whitespace-nowrap text-emerald-700">Free Delivery</span>
+                    <span className="pb-px text-xs font-medium whitespace-nowrap text-primary-700">Free Delivery</span>
                 </div>
             </div>
         </Link>

@@ -413,7 +413,7 @@ export default function ActionsBlock({ data, product, onVariantSelect, frames = 
                             type="button"
                             aria-pressed={wished}
                             onClick={() => toggleWishlist(String(product.id))}
-                            className={cn(QUIET_ACTION, "hover:bg-neutral-100 hover:text-neutral-900", wished && "text-rose-600")}
+                            className={cn(QUIET_ACTION, "hover:bg-neutral-100 hover:text-neutral-900", wished && "text-primary-700")}
                         >
                             <Heart className={wished ? "h-4 w-4 fill-current" : "h-4 w-4"} aria-hidden="true" />
                             {wished ? "Saved" : "Save"}

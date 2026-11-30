@@ -23,7 +23,7 @@ function PasswordStrengthBar({ password }: { password: string }) {
     if (/[A-Z]/.test(password)) score++;
     if (/[0-9]/.test(password)) score++;
     if (/[^A-Za-z0-9]/.test(password)) score++;
-    const colors = ["", "bg-red-400", "bg-amber-400", "bg-yellow-400", "bg-emerald-400", "bg-emerald-500"];
+    const colors = ["", "bg-red-400", "bg-amber-400", "bg-yellow-400", "bg-success/70", "bg-success"];
     const labels = ["", "Weak", "Fair", "Good", "Strong", "Very Strong"];
     if (!password) return null;
     return (
@@ -185,11 +185,11 @@ export default function SettingsPage() {
             {/* ── Change Password ── */}
             <SectionCard icon={Lock} title="Change Password" iconBg="bg-amber-50" iconColor="text-amber-700">
                 {isGoogleOnly ? (
-                    <div className="flex items-start gap-3 rounded-xl bg-blue-50 px-4 py-3.5">
-                        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-blue-700" aria-hidden="true" />
+                    <div className="flex items-start gap-3 rounded-xl bg-navy-50 px-4 py-3.5">
+                        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-navy-700" aria-hidden="true" />
                         <div>
-                            <p className="text-sm font-semibold text-blue-900">Google Account</p>
-                            <p className="mt-0.5 text-[13px] text-blue-800">
+                            <p className="text-sm font-semibold text-navy-900">Google Account</p>
+                            <p className="mt-0.5 text-[13px] text-navy-800">
                                 You signed in with Google. Password management is handled by your Google account.
                             </p>
                         </div>
@@ -293,7 +293,7 @@ export default function SettingsPage() {
             </SectionCard>
 
             {/* ── Notification Preferences ── */}
-            <SectionCard icon={Bell} title="Notification Preferences" iconBg="bg-rose-50" iconColor="text-rose-600">
+            <SectionCard icon={Bell} title="Notification Preferences" iconBg="bg-primary-50" iconColor="text-primary-700">
                 <div className="-mx-2 divide-y divide-neutral-900/[0.06]">
                     {[
                         { key: "orderUpdates", label: "Order Updates",      sub: "Shipping, delivery and tracking notifications" },
