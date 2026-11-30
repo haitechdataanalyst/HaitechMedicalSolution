@@ -1,161 +1,264 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { TeamMember } from "@/components/about/TeamMember";
-import type { TeamMemberData } from "@/components/about/TeamMember";
+import siteConfig from "@/data/site-config.json";
 import { TeamMemberDialog } from "@/components/about/TeamMemberDialog";
-import { MaskReveal, Reveal } from "@/components/about/motion";
+import type { TeamMemberData } from "@/components/about/TeamMember";
+import { MaskReveal, Reveal, useReducedMotion } from "@/components/about/motion";
+import Operatory from "@/components/about/Operatory";
 import { linkAdmetec } from "@/components/brand/AdmetecText";
-import ChapterNav from "@/components/about/ChapterNav";
-import BrandCarousel from "@/components/about/BrandCarousel";
-import SectionHeader from "@/components/misc/SectionHeader";
-import StatsPanel from "@/components/misc/StatsPanel";
-import BalancedGrid from "@/components/catalog/BalancedGrid";
-import { CARD_HOVER_SHADOW, INTERACTIVE_CARD, PILL_GHOST_ON_DARK, PILL_ON_DARK, PILL_PRIMARY } from "@/components/ui/surfaces";
+import { enquiryHref } from "@/lib/about-operatory";
+import { cn } from "@/lib/utils";
 
-// ── Static data ────────────────────────────────────────────────────────────
+// The page is a row of flat colour chapters: navy name, white board, white operatory, teal figure, white years,
+// pale people, and a dark-teal band that is one link. Each chapter holds one thing.
 
-const TIMELINE = [
-    { year: "2011", title: "Founded in Mumbai", body: "Haitech Medical Solutions incorporated with a focus on importing precision dental instruments." },
-    { year: "2015", title: "First Brand Partnership", body: "Became the authorised distributor for Admetec surgical loupes across India." },
-    { year: "2018", title: "Network Expansion", body: "Grew to 15+ dealer partners spanning major metros — Delhi, Bangalore, Chennai, Pune." },
-    { year: "2026", title: "6 Brands · 27+ Dealers", body: "Now India's most trusted partner for six world-class global dental brands." },
-];
+const CDN = "https://res.cloudinary.com/gwnakzdo";
 
-const BRANDS = [
-    {
-        name: "Admetec",
-        photo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308413/haitech/images/products/admetec/loupes-ergo-5-0x/blues-frame/blues-black-ergo-5.jpg",
-        logo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308664/haitech/brandlogo/admeteclogo.jpg",
-        cat: "Loupes & Optics",
-        desc: "Surgical loupes & LED headlights built for precision.",
-        href: "/product/admetec",
-    },
-    {
-        name: "Bondent",
-        photo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308052/haitech/images/products/bondent/actor-i-pro.png",
-        logo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308665/haitech/brandlogo/bondentgrouplogo.jpg",
-        cat: "Endo & Imaging",
-        desc: "German-registered endodontics, imaging & digital implant systems.",
-        href: "/product/bondent",
-    },
-    {
-        name: "Medesy",
-        photo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308213/haitech/images/products/medesy/elevator/700slash8.jpg",
-        logo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308666/haitech/brandlogo/medesylogo.jpg",
-        cat: "Instruments",
-        desc: "Italian-crafted dental instruments of unmatched quality.",
-        href: "/product/medesy",
-    },
-    {
-        name: "Salli",
-        photo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308128/haitech/images/products/salli/triple-fit-black.jpg",
-        logo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308667/haitech/brandlogo/sallilogo.jpg",
-        cat: "Ergonomic Seating",
-        desc: "Saddle chairs that protect posture over long procedures.",
-        href: "/product/salli",
-    },
-    {
-        name: "Almadent",
-        photo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308202/haitech/images/products/almadent/chairs/ay-6000-1.jpg",
-        logo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308664/haitech/brandlogo/almadentlogo.jpg",
-        cat: "Dental Chairs",
-        desc: "Feature-rich treatment chairs for the modern clinic.",
-        href: "/product/almadent",
-    },
-    {
-        name: "Strauss",
-        photo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308257/haitech/images/products/strauss/a-series/a1c.jpg",
-        logo: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308668/haitech/brandlogo/strausslogo.jpg",
-        cat: "Burs & Rotary",
-        desc: "High-performance diamond burs & rotary instruments.",
-        href: "/product/strauss",
-    },
-];
+const ADMETEC_CLIP = {
+    poster: `${CDN}/image/upload/v1793162560/haitech/videos/home-hero/hero-1-poster.jpg`,
+    src: `${CDN}/video/upload/v1793162559/haitech/videos/home-hero/hero-1-540.mp4`,
+};
 
-const STATS = [
-    { value: "2011", label: "Year we were founded", fixed: true },
-    { value: "27+", label: "Dealer partners" },
-    { value: "6", label: "Global brands" },
-    { value: "1000+", label: "Professionals served" },
-];
-
-const brandPhoto = (name: string) => BRANDS.find((b) => b.name === name)?.photo ?? "";
-
-// Three of the six brands, as the first look at what Haitech supplies. Each tile goes to that brand's page.
-const LINEUP = [
-    { brand: "Admetec", src: brandPhoto("Admetec"), alt: "Admetec Ergo loupes" },
-    { brand: "Almadent", src: brandPhoto("Almadent"), alt: "Almadent dental treatment chair" },
-    { brand: "Bondent", src: "https://res.cloudinary.com/gwnakzdo/image/upload/v1785308054/haitech/images/products/bondent/bondent-cbct-1030-pro.png", alt: "Bondent CBCT-1030 Pro imaging system" },
-].map((item) => {
-    const brand = BRANDS.find((b) => b.name === item.brand)!;
-    return { ...item, cat: brand.cat, href: brand.href };
-});
-
-const CHAPTERS = [
-    { id: "story", label: "Our story" },
-    { id: "brands", label: "Brands" },
-    { id: "numbers", label: "Numbers" },
-    { id: "mission", label: "Mission" },
-    { id: "team", label: "Team" },
-];
-
-// ── Sections ───────────────────────────────────────────────────────────────
-
-const MISSION =
-    "To enhance the lives of dental and medical professionals — dentists, hygienists, surgeons, and veterinarians — by equipping them with cutting-edge tools to deliver exceptional care and healthier outcomes.";
-const VISION =
-    "To be the most trusted partner in advancing dental and medical excellence — providing innovative, ergonomic, and precision-driven solutions that empower professionals to deliver the highest standard of care.";
+const STORY =
+    "Haitech Medical Solutions Pvt. Ltd. imports and markets dental equipment across India. We started in Mumbai in 2011 with precision instruments, became Admetec's authorised distributor in 2015, and now carry six makers: chairs, saddle stools, loupes and lights, imaging, instruments and burs. A clinic can furnish its whole operatory through one team and one enquiry, directly or through more than 27 dealer partners. The aim is the one we started with: to give dentists, hygienists, surgeons and veterinarians the tools to deliver exceptional care.";
 
 function Hero() {
     return (
-        <section className="bg-white">
-            <div className="container pt-12 pb-10 text-center md:pt-20 md:pb-14">
-                <Reveal>
-                    <p className="text-primary-700 text-[15px] font-medium">Est. 2011 · Mumbai, India</p>
+        <section aria-labelledby="about-title" className="bg-navy-900 relative flex min-h-[88svh] flex-col text-white">
+            <h1 id="about-title" className="mt-[14svh] px-4 text-[21vw] leading-[0.84] font-bold tracking-[-0.045em] md:px-10 lg:text-[clamp(110px,15vw,230px)]">
+                <MaskReveal>Haitech</MaskReveal>
+                <MaskReveal delay={110}>
+                    <span className="text-primary-400">Medical</span>
+                </MaskReveal>
+            </h1>
+            <Reveal delay={500} className="mt-auto pt-12 pr-20 pb-6 pl-4 md:ml-auto md:max-w-[calc(40ch+9rem)] md:pr-36 md:pb-10 md:pl-10 md:text-right">
+                <p className="text-navy-100 text-[17px] leading-relaxed md:text-[20px]">
+                    A Mumbai importer since 2011. We furnish the dental operatory with six of the world&apos;s makers, and answer for all of them.
+                </p>
+                <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 md:justify-end">
+                    <a
+                        href="#operatory"
+                        className="text-navy-900 hover:bg-primary-100 inline-flex min-h-12 items-center rounded-full bg-white px-6 text-[17px] font-semibold transition-[background-color,transform] duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-safe:active:scale-[0.97]"
+                    >
+                        Equip a clinic
+                    </a>
+                    <a href="#team" className="inline-flex min-h-11 items-center text-[17px] font-medium underline underline-offset-4 hover:no-underline">
+                        Meet the team
+                    </a>
+                </div>
+            </Reveal>
+        </section>
+    );
+}
+
+/** The Admetec film as a muted loop; it holds on its poster for visitors who asked for less motion. */
+function LoopingClip({ className }: { className?: string }) {
+    const ref = useRef<HTMLVideoElement>(null);
+    const reduced = useReducedMotion();
+    useEffect(() => {
+        const video = ref.current;
+        if (!video) return;
+        if (reduced) video.pause();
+        else video.play().catch(() => undefined); // a blocked autoplay leaves the poster, which is fine
+    }, [reduced]);
+    return <video ref={ref} className={className} poster={ADMETEC_CLIP.poster} src={ADMETEC_CLIP.src} muted loop playsInline preload="metadata" aria-label="Admetec loupes, close up" />;
+}
+
+function Board() {
+    return (
+        <section aria-labelledby="board-heading" className="bg-white p-1.5 md:p-2">
+            <div className="grid grid-cols-2 gap-1.5 md:grid-cols-12 md:grid-rows-[38svh_38svh] md:gap-2">
+                <Reveal className="bg-primary-800 col-span-2 flex h-[46svh] items-end p-5 md:col-span-8 md:row-span-2 md:h-auto">
+                    <h2 id="board-heading" className="text-[11vw] leading-[0.88] font-bold tracking-[-0.04em] text-white uppercase md:text-[clamp(56px,7.4vw,120px)]">
+                        Six makers.
+                        <br />
+                        One partner.
+                    </h2>
                 </Reveal>
-                <h1 className="mx-auto mt-4 max-w-4xl text-[2.75rem] leading-[1.04] font-semibold tracking-[-0.035em] text-balance text-neutral-900 md:text-7xl">
-                    <MaskReveal delay={120}>Haitech Medical</MaskReveal>
-                </h1>
-                <Reveal delay={320}>
-                    <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-balance text-neutral-600 md:text-[1.375rem] md:leading-[1.5]">
-                        India&apos;s most trusted partner for premium dental &amp; medical equipment — empowering professionals since 2011.
+                <Reveal delay={80} className="bg-primary-100 text-navy-900 flex aspect-square items-end overflow-hidden p-5 md:col-span-4 md:aspect-auto">
+                    <p className="text-[17vw] leading-[0.82] font-bold tracking-[-0.045em] tabular-nums md:text-[clamp(56px,7.4vw,120px)]">
+                        2011
+                        <span className="sr-only">, the year Haitech was founded</span>
                     </p>
                 </Reveal>
-                <Reveal delay={460} className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                    <Link href="/products" className={PILL_PRIMARY}>
-                        Explore products
-                    </Link>
-                    <Link href="/support/contact" className="btn btn-secondary btn-lg">
-                        Contact us
-                    </Link>
+                <Reveal delay={160} className="bg-navy-900 relative aspect-square overflow-hidden md:col-span-4 md:aspect-auto">
+                    <LoopingClip className="absolute inset-0 size-full object-cover" />
                 </Reveal>
+                <div className="col-span-2 grid bg-white px-3 py-10 md:col-span-12 md:grid-cols-12 md:px-8 md:py-16">
+                    <Reveal className="md:col-span-6 md:col-start-7">
+                        <p className="text-[17px] leading-[1.5] text-neutral-900 md:text-[22px] md:leading-[1.4]">{linkAdmetec(STORY)}</p>
+                    </Reveal>
+                </div>
             </div>
+        </section>
+    );
+}
 
-            {/* A first look at the range: three equal tiles, each a way into that brand */}
-            <div className="container pb-12 md:pb-16">
-                <ul className="grid gap-4 sm:grid-cols-3 md:gap-5">
-                    {LINEUP.map((item, i) => (
-                        <Reveal as="li" key={item.brand} variant="scale" delay={i * 100} className="flex">
-                            <Link href={item.href} className={`${INTERACTIVE_CARD} w-full`}>
-                                <span aria-hidden="true" className={CARD_HOVER_SHADOW} />
-                                <div className="relative aspect-[4/3] overflow-hidden rounded-t-2xl bg-neutral-50 sm:aspect-[4/5]">
-                                    <Image
-                                        src={item.src}
-                                        alt={item.alt}
-                                        fill
-                                        priority={i === 0}
-                                        sizes="(min-width: 640px) 33vw, 100vw"
-                                        className="object-contain p-8 mix-blend-multiply transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04]"
-                                    />
-                                </div>
-                                <div className="p-5 md:p-6">
-                                    <p className="text-xl font-semibold tracking-[-0.015em] text-neutral-900">{item.brand}</p>
-                                    <p className="mt-1 text-[15px] text-neutral-500">{item.cat}</p>
-                                </div>
-                            </Link>
+function Dealers() {
+    return (
+        <section aria-labelledby="dealers-heading" className="bg-primary-500 text-navy-900">
+            <div className="container flex min-h-[80svh] flex-col py-14 md:min-h-[92svh] md:py-20">
+                <Reveal>
+                    <h2 id="dealers-heading" className="text-[28px] leading-[1.1] font-semibold tracking-[-0.02em] md:text-[clamp(36px,3vw,44px)]">
+                        Dealers across India
+                    </h2>
+                </Reveal>
+                <div className="mt-auto pt-[18vh]">
+                    <Reveal delay={90}>
+                        <p className="text-[46vw] leading-[0.8] font-bold tracking-[-0.05em] tabular-nums md:text-[clamp(180px,22vw,380px)]">
+                            27<sup className="ml-[0.04em] align-top text-[0.33em] leading-none">+</sup>
+                        </p>
+                    </Reveal>
+                    <Reveal delay={180}>
+                        <p className="mt-6 max-w-[32ch] text-[16px] leading-relaxed md:text-[17px]">
+                            Dealer partners who sell and service our six brands, from Mumbai to Delhi, Bangalore, Chennai and Pune. Counted in 2026.
+                        </p>
+                    </Reveal>
+                </div>
+            </div>
+        </section>
+    );
+}
+
+interface Moment {
+    year: string;
+    title: string;
+    body: string;
+    /** Where the tile sits in the staggered grid; some cells stay empty on purpose. */
+    place: string;
+    /** The picture's frame: its proportion and the flat ground behind it. */
+    frame: string;
+    media: ReactNode;
+}
+
+const MOMENTS: Moment[] = [
+    {
+        year: "2011",
+        title: "Founded in Mumbai",
+        body: "Incorporated to import precision dental instruments, in the port city where every shipment still lands.",
+        place: "col-span-2 lg:col-start-1 lg:row-start-1",
+        frame: "aspect-[3/2] bg-navy-900",
+        media: (
+            <Image
+                src="/images/site/about/bombay-harbour-sache.webp"
+                alt="Bombay Harbour in the 1870s, sailing ships at anchor beyond the stone quay"
+                fill
+                sizes="(min-width: 1024px) 46vw, 100vw"
+                className="object-cover"
+            />
+        ),
+    },
+    {
+        year: "2015",
+        title: "Admetec partnership",
+        body: "Became the authorised distributor of Admetec loupes and headlights across India.",
+        place: "col-start-2 lg:col-start-4 lg:row-start-1",
+        frame: "aspect-[4/5] bg-navy-50",
+        media: (
+            <Image
+                src={`${CDN}/image/upload/v1785308171/haitech/images/products/admetec/galilean/galilean-2-7x-blues-bronze.jpg`}
+                alt="Admetec Galilean 2.7x loupes on a bronze Blues frame"
+                fill
+                sizes="(min-width: 1024px) 23vw, 50vw"
+                className="object-contain p-[12%] mix-blend-multiply"
+            />
+        ),
+    },
+    {
+        year: "2018",
+        title: "A national network",
+        body: "Grew to 15 dealer partners across the major metros: Delhi, Bangalore, Chennai and Pune.",
+        place: "col-start-1",
+        frame: "aspect-[4/5] bg-navy-900",
+        media: (
+            <p aria-hidden="true" className="text-primary-400 absolute inset-0 flex items-end p-5 text-[24vw] leading-[0.8] font-bold tracking-[-0.05em] lg:text-[clamp(56px,7.4vw,120px)]">
+                15+
+            </p>
+        ),
+    },
+    {
+        year: "2026",
+        title: "Six brands, 27+ dealers",
+        body: "Six makers from Israel, Italy, Finland and beyond, supplied to clinics across India by one team.",
+        place: "col-start-2 lg:col-start-3",
+        frame: "aspect-[4/5] bg-primary-50",
+        media: (
+            <Image
+                src={`${CDN}/image/upload/v1785308052/haitech/images/products/almadent/almadent-primary.jpg`}
+                alt="Almadent dental treatment chair"
+                fill
+                sizes="(min-width: 1024px) 23vw, 50vw"
+                className="object-contain p-[12%] mix-blend-multiply"
+            />
+        ),
+    },
+];
+
+function Years() {
+    return (
+        <section aria-labelledby="years-heading" className="bg-white">
+            <div className="grid grid-cols-2 gap-x-2.5 gap-y-10 px-[5vw] py-20 lg:grid-cols-4 lg:gap-x-4 lg:gap-y-16 lg:py-32">
+                <Reveal className="col-span-2 lg:col-span-1 lg:col-start-3 lg:row-start-1 lg:self-end">
+                    <h2 id="years-heading" className="text-navy-900 text-[10vw] leading-[0.95] font-bold tracking-[-0.035em] lg:text-[clamp(40px,4.5vw,68px)]">
+                        Fifteen
+                        <br />
+                        years
+                    </h2>
+                </Reveal>
+                {MOMENTS.map((moment, i) => (
+                    <Reveal as="figure" key={moment.year} delay={(i % 2) * 90} className={moment.place}>
+                        <div className={cn("relative overflow-hidden", moment.frame)}>{moment.media}</div>
+                        <figcaption className="mt-3">
+                            <span className="flex items-baseline justify-between gap-3 text-[17px] font-semibold text-neutral-900">
+                                <span>{moment.title}</span>
+                                <span className="tabular-nums">{moment.year}</span>
+                            </span>
+                            <span className="mt-1 block text-[17px] leading-relaxed text-neutral-700">{linkAdmetec(moment.body)}</span>
+                        </figcaption>
+                    </Reveal>
+                ))}
+            </div>
+        </section>
+    );
+}
+
+// Four palette tints, in a fixed order, so mixed headshots read as one set.
+const TINTS = ["bg-primary-200", "bg-navy-200", "bg-primary-100", "bg-navy-100"];
+
+function Team({ members, onSelect }: { members: TeamMemberData[]; onSelect: (member: TeamMemberData) => void }) {
+    return (
+        <section id="team" aria-labelledby="team-heading" className="bg-navy-50 scroll-mt-24">
+            <div className="container py-20 md:py-28">
+                <Reveal>
+                    <h2 id="team-heading" className="text-navy-900 text-[28px] leading-tight font-semibold tracking-[-0.02em] md:text-[clamp(36px,3vw,44px)]">
+                        The {members.length} of us
+                    </h2>
+                </Reveal>
+                <ul className="mt-10 grid grid-cols-3 gap-x-2 gap-y-6 sm:grid-cols-4 md:gap-x-3 md:gap-y-9 lg:grid-cols-6">
+                    {members.map((member, i) => (
+                        <Reveal as="li" key={member.id} delay={(i % 6) * 60}>
+                            <button
+                                type="button"
+                                onClick={() => onSelect(member)}
+                                className="group focus-visible:outline-primary-500 block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-4"
+                            >
+                                <span className={cn("relative block aspect-[4/5] overflow-hidden", TINTS[i % TINTS.length])}>
+                                    {member.image && (
+                                        <Image
+                                            src={member.image}
+                                            alt=""
+                                            fill
+                                            sizes="(min-width: 1024px) 16vw, (min-width: 640px) 25vw, 33vw"
+                                            className="object-cover mix-blend-multiply contrast-[1.15] grayscale transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04]"
+                                        />
+                                    )}
+                                </span>
+                                <span className="mt-2.5 block text-[15px] leading-snug font-semibold text-neutral-900 group-hover:underline">{member.name}</span>
+                                <span className="mt-0.5 hidden text-[13px] leading-snug text-neutral-700 sm:block">{member.designation}</span>
+                            </button>
                         </Reveal>
                     ))}
                 </ul>
@@ -164,165 +267,50 @@ function Hero() {
     );
 }
 
-function Story() {
+function EnquireBand({ href, count }: { href: string; count: number }) {
+    const next =
+        count > 0
+            ? `Send one enquiry for the ${count} ${count === 1 ? "item" : "items"} on your list. The sales team usually replies within 24 hours.`
+            : "Tell us what your clinic needs. The sales team usually replies within 24 hours.";
     return (
-        <section id="story" className="scroll-mt-44 bg-white">
-            <div className="section container">
-                <Reveal className="max-w-3xl">
-                    <p className="text-primary-700 text-[15px] font-medium">Our story</p>
-                    <h2 className="mt-3 text-[1.75rem] leading-[1.1] font-semibold tracking-[-0.022em] text-neutral-900 md:text-[2.5rem]">A company built on clinical excellence</h2>
-                    <p className="mt-6 text-[17px] leading-relaxed text-neutral-600 md:text-lg">
-                        At <strong className="font-semibold text-neutral-900">Haitech Medical Solutions Pvt. Ltd.</strong>, we import and market top-tier dental solutions across India. Founded in
-                        Mumbai in 2011, we&apos;ve grown from a vision into a trusted network connecting 27+ dealers and thousands of dental professionals nationwide.
-                    </p>
-                    <p className="mt-5 text-[17px] leading-relaxed text-neutral-600 md:text-lg">
-                        Every product we carry is chosen with one goal: helping clinicians deliver the highest standard of care to their patients.
-                    </p>
-                </Reveal>
-
-                {/* Four moments, each led by its year */}
-                {/* On a phone the four moments are a row you swipe (the next one peeks in); from sm up they are a grid. */}
-                <ol
-                    aria-label="Company timeline"
-                    className="mt-12 grid gap-4 max-sm:relative max-sm:-mx-[var(--container-padding)] max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-pl-[var(--container-padding)] max-sm:[scrollbar-width:none] max-sm:overflow-x-auto max-sm:px-[var(--container-padding)] max-sm:pb-3 sm:grid-cols-2 md:mt-16 md:gap-5 lg:grid-cols-4 max-sm:[&::-webkit-scrollbar]:hidden"
+        <a
+            href={href}
+            className="group bg-primary-800 hover:text-primary-800 focus-visible:text-primary-800 relative flex min-h-[46svh] flex-col justify-between overflow-hidden px-4 pt-5 pb-6 text-white outline-none hover:bg-white focus-visible:bg-white md:min-h-[60svh] md:px-10 md:pt-8"
+        >
+            <span className="flex items-start justify-between gap-6">
+                <span className="max-w-[36ch] text-[17px] leading-snug md:text-[20px]">{next}</span>
+                <svg
+                    aria-hidden="true"
+                    viewBox="0 0 48 48"
+                    className="size-8 shrink-0 transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1 md:size-12"
                 >
-                    {TIMELINE.map((item, i) => (
-                        <Reveal as="li" key={item.year} variant="scale" delay={i * 90} className="flex max-sm:w-[78%] max-sm:shrink-0 max-sm:snap-start">
-                            <div className="flex w-full flex-col rounded-3xl bg-neutral-50 p-6 md:p-7">
-                                <span className="text-primary-700 text-[2.5rem] leading-none font-semibold tracking-[-0.03em] tabular-nums md:text-5xl">{item.year}</span>
-                                <h3 className="mt-6 text-[17px] font-semibold tracking-[-0.01em] text-neutral-900">{item.title}</h3>
-                                <p className="mt-1.5 text-[15px] leading-relaxed text-neutral-600">{linkAdmetec(item.body)}</p>
-                            </div>
-                        </Reveal>
-                    ))}
-                </ol>
-            </div>
-        </section>
+                    <path d="M12 36 36 12M16 12h20v20" fill="none" stroke="currentColor" strokeWidth="3.5" />
+                </svg>
+            </span>
+            <span className="block text-[22vw] leading-[0.8] font-bold tracking-[-0.05em] motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-active:scale-[0.99]">
+                Enquire
+            </span>
+        </a>
     );
 }
-
-function Brands() {
-    return (
-        <section id="brands" className="scroll-mt-44 bg-neutral-50">
-            <div className="section container">
-                <Reveal>
-                    <SectionHeader title="6 world-class brands, one partner" subtitle="Every brand is selected for clinical precision and proven outcomes." />
-                </Reveal>
-                <BrandCarousel brands={BRANDS} />
-            </div>
-        </section>
-    );
-}
-
-function Mission() {
-    const items = [
-        { label: "Mission", text: MISSION },
-        { label: "Vision", text: VISION },
-    ];
-    return (
-        <section id="mission" className="scroll-mt-44 bg-neutral-50">
-            <div className="section container">
-                <Reveal>
-                    <SectionHeader title="What drives us forward" />
-                </Reveal>
-                <div className="grid gap-5 md:grid-cols-2 md:gap-6">
-                    {items.map((item, i) => (
-                        <Reveal key={item.label} delay={i * 120} variant="scale" className="flex">
-                            <div className="flex w-full flex-col rounded-3xl bg-white p-8 ring-1 ring-neutral-900/[0.04] md:p-11">
-                                <h3 className="text-primary-700 text-[15px] font-semibold">{item.label}</h3>
-                                <p className="mt-5 text-[1.375rem] leading-[1.35] font-semibold tracking-[-0.018em] text-neutral-900 md:text-[1.75rem]">{item.text}</p>
-                            </div>
-                        </Reveal>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
-}
-
-// A phone shows this many people first; the rest are one tap away. From sm up everyone is shown.
-const TEAM_ON_PHONE = 6;
-
-function Team({ members, onSelect }: { members: TeamMemberData[]; onSelect: (member: TeamMemberData) => void }) {
-    const [showAll, setShowAll] = useState(false);
-    const hiddenOnPhone = Math.max(0, members.length - TEAM_ON_PHONE);
-
-    return (
-        <section id="team" className="scroll-mt-44 bg-white">
-            <div className="section container">
-                <Reveal>
-                    <SectionHeader title="Meet our team" subtitle="Select any portrait to learn more." />
-                </Reveal>
-                {/* An unfinished last row is centred, so the grid never ends with one tile alone at the left. */}
-                <BalancedGrid layout="team" list phoneVisibleCount={showAll ? Infinity : TEAM_ON_PHONE} className="gap-y-8 md:gap-y-10">
-                    {members.map((member, i) => (
-                        <Reveal key={member.id} variant="scale" delay={(i % 5) * 70}>
-                            <TeamMember member={member} onClick={() => onSelect(member)} />
-                        </Reveal>
-                    ))}
-                </BalancedGrid>
-                {hiddenOnPhone > 0 && !showAll && (
-                    <div className="mt-8 flex justify-center sm:hidden">
-                        <button type="button" onClick={() => setShowAll(true)} className={`${PILL_PRIMARY} min-h-12`}>
-                            Show all {members.length} people
-                        </button>
-                    </div>
-                )}
-            </div>
-        </section>
-    );
-}
-
-function ClosingCta() {
-    return (
-        <section className="bg-white">
-            <div className="container pb-16 md:pb-24">
-                <Reveal variant="scale">
-                    <div className="bg-navy-gradient rounded-3xl px-6 py-14 text-center md:px-16 md:py-20">
-                        <h2 className="mx-auto max-w-2xl text-[1.75rem] leading-[1.1] font-semibold tracking-[-0.022em] text-balance text-white md:text-[2.5rem]">
-                            Join India&apos;s growing dental professional network
-                        </h2>
-                        <p className="text-navy-200 mx-auto mt-4 max-w-xl text-base leading-relaxed md:text-lg">Tell us what your clinic needs and our team will get back to you.</p>
-                        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                            <Link href="/support/contact" className={PILL_ON_DARK}>
-                                Contact us
-                            </Link>
-                            <Link href="/products" className={PILL_GHOST_ON_DARK}>
-                                Explore products
-                            </Link>
-                        </div>
-                    </div>
-                </Reveal>
-            </div>
-        </section>
-    );
-}
-
-// ── Page ──────────────────────────────────────────────────────────────────
 
 export default function AboutPageClient({ teamMembers }: { teamMembers: TeamMemberData[] }) {
     const [activeMember, setActiveMember] = useState<TeamMemberData | null>(null);
+    const [picked, setPicked] = useState<string[]>([]);
     const closeDialog = useCallback(() => setActiveMember(null), []);
+    const toggle = useCallback((id: string) => setPicked((list) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id])), []);
+    const href = enquiryHref(siteConfig.company.email, picked);
 
     return (
         <>
             <Hero />
-            {/* The chapters share one parent, so the navigation stays in view from the story to the team. */}
-            <div>
-                <ChapterNav chapters={CHAPTERS} />
-                <Story />
-                <Brands />
-                <StatsPanel
-                    id="numbers"
-                    title="By the numbers"
-                    subtitle="Over a decade building the infrastructure that connects India's dental professionals to the world's finest instruments."
-                    stats={STATS}
-                />
-                <Mission />
-                <Team members={teamMembers} onSelect={setActiveMember} />
-            </div>
+            <Board />
+            <Operatory picked={picked} onToggle={toggle} enquiryHref={href} />
+            <Dealers />
+            <Years />
+            <Team members={teamMembers} onSelect={setActiveMember} />
+            <EnquireBand href={href} count={picked.length} />
             <TeamMemberDialog member={activeMember} onClose={closeDialog} />
-            <ClosingCta />
         </>
     );
 }
