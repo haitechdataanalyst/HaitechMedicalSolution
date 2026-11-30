@@ -21,7 +21,7 @@ const PER_PAGE = 24;
 // ── Stock badge ───────────────────────────────────────────────────────────────
 function StockBadge({ qty }: { qty: number }) {
     if (qty > 10) return (
-        <span className="inline-flex items-center gap-1 text-[13px] font-medium text-success">
+        <span className="inline-flex items-center gap-1 text-[13px] font-medium text-emerald-700">
             <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" /> In Stock ({qty})
         </span>
     );

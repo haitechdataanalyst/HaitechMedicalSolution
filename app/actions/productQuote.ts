@@ -183,8 +183,8 @@ export async function submitProductQuote(prevState: ProductQuoteFormState, formD
             emailSection(
                 "Customer",
                 emailRow("Name", data.name || "&mdash;") +
-                    emailRow("Email", `<a href="mailto:${data.email}" style="color:#14708A;text-decoration:none;">${data.email}</a>`) +
-                    emailRow("Phone", `<a href="tel:${data.phone}" style="color:#14708A;text-decoration:none;">${data.phone}</a>`) +
+                    emailRow("Email", `<a href="mailto:${data.email}" style="color:#1980a6;text-decoration:none;">${data.email}</a>`) +
+                    emailRow("Phone", `<a href="tel:${data.phone}" style="color:#1980a6;text-decoration:none;">${data.phone}</a>`) +
                     emailRow("State", data.state || "&mdash;") +
                     emailRow("Postcode", data.postcode || "&mdash;") +
                     emailRow("Country", data.country || "&mdash;")

@@ -122,7 +122,7 @@ export function FAQ({ groups, title = "Frequently Asked Questions", subtitle = "
             <div className="container mx-auto px-4">
                 <div className="mx-auto max-w-3xl">
                     <div className="mb-8 text-center md:mb-10">
-                        <h2 className="text-[2rem] leading-[1.1] font-semibold tracking-[-0.022em] text-neutral-900 md:text-[2.5rem]">{title}</h2>
+                        <h2 className="text-[1.75rem] leading-[1.1] font-semibold tracking-[-0.022em] text-neutral-900 md:text-[2.5rem]">{title}</h2>
                         <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-neutral-500 md:text-lg">{subtitle}</p>
                     </div>
 

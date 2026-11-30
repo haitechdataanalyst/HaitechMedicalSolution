@@ -39,7 +39,7 @@ export default function AccountDashboard() {
     const stats = [
         { label: "Total Orders",  value: isLoading ? "—" : totalOrders,       sub: "All time",               icon: ShoppingBag, iconBg: "bg-primary-50", iconColor: "text-primary-600" },
         { label: "In Progress",   value: isLoading ? "—" : inProgressCount,   sub: "Confirmed & shipped",    icon: Truck,       iconBg: "bg-amber-50",   iconColor: "text-amber-600"   },
-        { label: "Wishlist",      value: wishlistCount,                         sub: "Saved products",         icon: Heart,       iconBg: "bg-primary-50",    iconColor: "text-primary-700"    },
+        { label: "Wishlist",      value: wishlistCount,                         sub: "Saved products",         icon: Heart,       iconBg: "bg-rose-50",    iconColor: "text-rose-500"    },
     ];
 
     return (
@@ -157,7 +157,7 @@ export default function AccountDashboard() {
                     {[
                         { href: "/products",        icon: Package,    label: "Browse Products",  sub: "Explore full catalogue",  iconBg: "bg-primary-50", iconColor: "text-primary-700" },
                         { href: "/account/orders",  icon: RotateCcw,  label: "Reorder Previous", sub: "Quick repeat purchases",  iconBg: "bg-amber-50",   iconColor: "text-amber-700"   },
-                        { href: "/support/contact", icon: Headset,    label: "Contact Support",   sub: "Get expert help",         iconBg: "bg-primary-50", iconColor: "text-primary-700" },
+                        { href: "/support/contact", icon: Headset,    label: "Contact Support",   sub: "Get expert help",         iconBg: "bg-emerald-50", iconColor: "text-emerald-700" },
                     ].map((a) => (
                         <Link key={a.href} href={a.href} className={cn(INTERACTIVE_CARD, "flex-row items-center gap-4 p-5")}>
                             <span aria-hidden="true" className={CARD_HOVER_SHADOW} />

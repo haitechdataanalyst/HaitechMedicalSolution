@@ -36,7 +36,7 @@ export function chipClass(isActive: boolean): string {
 export function PageIntro({ title, subtitle, children, className }: { title: ReactNode; subtitle?: ReactNode; children?: ReactNode; className?: string }) {
     return (
         <header className={cn("container pt-4 pb-4 md:pt-6 md:pb-5", className)}>
-            <h1 className="max-w-3xl text-[2rem] leading-[1.1] font-bold tracking-[-0.025em] text-balance text-neutral-900 md:text-4xl">{title}</h1>
+            <h1 className="max-w-3xl text-[1.75rem] leading-[1.1] font-bold tracking-[-0.025em] text-balance text-neutral-900 md:text-4xl">{title}</h1>
             {subtitle && <p className="mt-1.5 line-clamp-1 max-w-2xl text-base leading-relaxed text-neutral-600">{subtitle}</p>}
             {children}
         </header>

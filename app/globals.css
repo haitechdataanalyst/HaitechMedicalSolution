@@ -42,89 +42,55 @@
     /* WhatsApp floating button pulse */
     --animate-whatsapp-ping: whatsapp-ping 2.2s ease-out infinite;
 
-    /* Brand tokens from the logo → bg-brand-500, text-brand-700, bg-aqua-400, bg-soft */
-    --color-brand-500: var(--brand-500);
-    --color-brand-700: var(--brand-700);
-    --color-aqua-400: var(--aqua-400);
-    --color-soft: var(--bg-soft);
-
-    /* The one success colour → text-success, bg-success-soft (status only: paid, confirmed, free, in stock) */
-    --color-success: var(--success);
-    --color-success-soft: var(--success-soft);
-
-    /* Editorial tokens → bg-ivory, text-ink, bg-navy-band */
-    --color-ivory: var(--ivory);
-    --color-ink: var(--ink);
-    --color-navy-band: var(--navy-band);
-
-    /* WhatsApp is the only other green on the site */
+    /* Brand-specific colours */
     --color-whatsapp: var(--color-whatsapp);
-    --color-whatsapp-hover: var(--color-whatsapp-hover);
-    --color-whatsapp-active: var(--color-whatsapp-active);
+    --color-accent-teal: var(--color-accent-teal);
 }
 
 :root {
-    /* ── Brand palette, from the logo (DESIGN_PRINCIPLES.md → Premium Clinical Refresh). Change colours here only. ── */
-    --navy-900: #0A2540;      /* headers, footer, dark sections, headings */
-    --brand-500: #1A8FA8;     /* Haitech teal: primary buttons, large headings, icons */
-    --brand-700: #14708A;     /* links and small teal text (AA on white) */
-    --aqua-400: #2BB3C0;      /* highlights, hover states */
-    /* Signature accent only: primary CTAs, stat numbers, hero glow, thin dividers */
-    --gradient-brand: linear-gradient(135deg, #2BB3C0 0%, #1A7FB0 100%);
-    /* Editorial additions (premium refresh): added next to the navy/teal tokens, none removed */
-    --ivory: #F7F5F0;         /* page ground */
-    --ink: #0F1B24;           /* text */
-    --navy-band: #0E2A3B;     /* stats and closing-CTA bands */
-    --bg: var(--ivory);
-    --bg-soft: #F1EEE7;       /* alternating sections: a warm step, no pale blue */
-    --text: var(--ink);
-    --text-muted: #5B6B7B;
-    --border: #E3EBEF;
-    --success: #15803D;       /* status only: paid, confirmed, free, in stock */
-    --success-soft: #EAF6EE;
+    /* Primary Colors - Teal */
+    --color-primary-50: #e6f9fb;
+    --color-primary-100: #ccf2f6;
+    --color-primary-200: #99e5ed;
+    --color-primary-300: #66d8e4;
+    --color-primary-400: #33cbdb;
+    --color-primary-500: #1fb6cd;
+    --color-primary-600: #1ca3b8;
+    --color-primary-700: #1980a6;
+    --color-primary-800: #156b8a;
+    --color-primary-900: #115970;
 
-    /* Teal scale built around the brand: 400 = aqua, 500 = brand, 700 = brand-700 */
-    --color-primary-50: #EAF6F8;
-    --color-primary-100: #D2EDF1;
-    --color-primary-200: #A6DBE3;
-    --color-primary-300: #6CC7D2;
-    --color-primary-400: var(--aqua-400);
-    --color-primary-500: var(--brand-500);
-    --color-primary-600: #177F96;
-    --color-primary-700: var(--brand-700);
-    --color-primary-800: #115C72;
-    --color-primary-900: #0C4759;
+    /* Navy Colors - Premium Dark */
+    --color-navy-50: #f0f5fa;
+    --color-navy-100: #dce8f3;
+    --color-navy-200: #b0cce6;
+    --color-navy-300: #7dacd3;
+    --color-navy-400: #4d8ab8;
+    --color-navy-500: #2d6b99;
+    --color-navy-600: #1f537a;
+    --color-navy-700: #153e5e;
+    --color-navy-800: #0e2d45;
+    --color-navy-900: #091c2e;
 
-    /* Navy scale ending in the brand navy */
-    --color-navy-50: #F0F5FA;
-    --color-navy-100: #DCE7F2;
-    --color-navy-200: #B3CAE0;
-    --color-navy-300: #81A6C9;
-    --color-navy-400: #4F80AE;
-    --color-navy-500: #2E6394;
-    --color-navy-600: #1F4D79;
-    --color-navy-700: #163C61;
-    --color-navy-800: #0F2F4F;
-    --color-navy-900: var(--navy-900);
+    /* Neutral Colors */
+    --color-neutral-50: #f9fafb;
+    --color-neutral-100: #f3f4f6;
+    --color-neutral-200: #e5e7eb;
+    --color-neutral-300: #d1d5db;
+    --color-neutral-400: #9ca3af;
+    --color-neutral-500: #6b7280;
+    --color-neutral-600: #4b5563;
+    --color-neutral-700: #374151;
+    --color-neutral-800: #1f2937;
+    --color-neutral-900: #111827;
 
-    /* Cool neutrals tuned to the text tokens: 50 = bg-soft, 200 = border, 500 = text-muted, 900 = text */
-    --color-neutral-50: var(--bg-soft);   /* image and tile backdrops: warm, not pale blue */
-    --color-neutral-100: #EBF1F4;
-    --color-neutral-200: var(--border);
-    --color-neutral-300: #CBD6DD;
-    --color-neutral-400: #94A3AF;
-    --color-neutral-500: var(--text-muted);
-    --color-neutral-600: #4A5A69;
-    --color-neutral-700: #364554;
-    --color-neutral-800: #283645;
-    --color-neutral-900: var(--text);
-
-    /* WhatsApp */
+    /* Brand-specific */
     --color-whatsapp: #25D366;
-    --color-whatsapp-hover: #20BD5A;
-    --color-whatsapp-active: #1DA851;
+    --color-accent-teal: #4cd8ef;
 
     /* Semantic Colors */
+    --color-success: #22c55e;
+    --color-success-light: #dcfce7;
     --color-error: #ef4444;
     --color-error-light: #fef2f2;
     --color-warning: #f59e0b;
@@ -133,15 +99,16 @@
     --color-info-light: #eff6ff;
 
     /* Background & Foreground */
-    --background: var(--bg);
-    --foreground: var(--text);
+    --background: #ffffff;
+    --foreground: var(--color-neutral-900);
     --background-secondary: var(--color-neutral-50);
     --background-tertiary: var(--color-neutral-100);
     --background-cream: #faf9f7;
 
     /* Component-specific */
-    --border-color: var(--border);
+    --border-color: var(--color-neutral-200);
     --border-color-light: var(--color-neutral-100);
+    --text-muted: var(--color-neutral-500);
     --text-subtle: var(--color-neutral-400);
 
     /* Premium Shadows */
@@ -154,17 +121,15 @@
     /* Reserved for the single primary call-to-action on a screen — restrained
        on purpose, so it reads as "the one thing to do here," not as a
        decorative glow repeated on every button. */
-    --shadow-brand: 0 4px 16px -4px rgb(43 179 192 / 0.28);
-    --shadow-brand-lg: 0 8px 28px -6px rgb(43 179 192 / 0.32);
-    /* Cards lift on hover only, with a soft navy-tinted shadow */
-    --shadow-card-hover: 0 14px 32px -14px rgb(14 42 59 / 0.22);
+    --shadow-brand: 0 4px 16px -4px rgb(31 182 205 / 0.28);
+    --shadow-brand-lg: 0 8px 28px -6px rgb(31 182 205 / 0.32);
     --shadow-float: 0 16px 48px -8px rgb(0 0 0 / 0.18), 0 4px 16px -4px rgb(0 0 0 / 0.08);
 
     /* Spacing — responsive via clamp so mobile sections aren't huge */
     --container-padding: 1.125rem;
     /* Scales with the smaller of width and height: a 1366x657 laptop gets
        ~59px instead of the full 80px, while tall desktop screens keep 5rem. */
-    --section-spacing: clamp(3.5rem, 2rem + 5vw, 7rem);   /* 56px phones, about 104px at 1440 */
+    --section-spacing: clamp(3.5rem, min(10vw, 11vh), 7rem);
 
     /* Motion — one curve for everything the user touches (ease-out, 200ms) */
     --ease-out-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -175,9 +140,9 @@
     --radius-sm: 0.375rem;
     --radius-md: 0.5rem;
     --radius-lg: 0.75rem;
-    --radius-xl: 0.75rem;
-    --radius-2xl: 1rem;
-    --radius-3xl: 1.25rem;
+    --radius-xl: 1rem;
+    --radius-2xl: 1.25rem;
+    --radius-3xl: 1.75rem;
     --radius-full: 9999px;
 
     /* Transitions */
@@ -289,8 +254,8 @@
     .card {
         background: var(--background);
         border-radius: var(--radius-2xl);
-        box-shadow: 0 1px 2px rgb(10 37 64 / 0.04);
-        border: 1px solid rgb(10 37 64 / 0.06);
+        box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+        border: 1px solid rgb(15 23 42 / 0.06);
         overflow: hidden;
     }
 
@@ -299,7 +264,7 @@
     }
 
     .card-hover:hover {
-        box-shadow: 0 12px 32px -12px rgb(10 37 64 / 0.18);
+        box-shadow: 0 12px 32px -12px rgb(15 23 42 / 0.18);
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -317,7 +282,7 @@
     }
 
     .card-dark.card-hover:hover {
-        border-color: rgb(43 179 192 / 0.35);
+        border-color: rgb(51 203 219 / 0.35);
     }
 
     /* ---------- Label Tag ----------
@@ -345,14 +310,14 @@
     }
 
     .label-tag-navy {
-        background: rgb(10 37 64 / 0.06);
+        background: rgba(9, 28, 46, 0.06);
         color: var(--color-navy-700);
     }
 
     /* Informational metadata (trust badges, specs) — not a decorative
        accent, so it stays neutral rather than borrowing the brand color. */
     .label-tag-neutral {
-        background: rgb(10 37 64 / 0.05);
+        background: rgb(15 23 42 / 0.05);
         color: var(--color-neutral-700);
     }
 
@@ -375,19 +340,19 @@
         backdrop-filter: var(--material-blur);
         -webkit-backdrop-filter: var(--material-blur);
         border-radius: var(--radius-2xl);
-        box-shadow: 0 0 0 1px rgb(10 37 64 / 0.06), 0 18px 48px -16px rgb(10 37 64 / 0.28);
+        box-shadow: 0 0 0 1px rgb(15 23 42 / 0.06), 0 18px 48px -16px rgb(15 23 42 / 0.28);
     }
 
     @media (prefers-reduced-transparency: reduce) {
         .material-bar, .material-popover {
             --material-blur: none;
-            background: var(--bg);
+            background: #fff;
         }
     }
 
     @media (prefers-contrast: more) {
-        .material-bar { background: var(--bg); border-bottom: 1px solid var(--color-neutral-500); }
-        .material-popover { background: var(--bg); box-shadow: 0 0 0 1px var(--color-neutral-600), 0 18px 48px -16px rgb(10 37 64 / 0.28); }
+        .material-bar { background: #fff; border-bottom: 1px solid var(--color-neutral-500); }
+        .material-popover { background: #fff; box-shadow: 0 0 0 1px var(--color-neutral-600), 0 18px 48px -16px rgb(15 23 42 / 0.28); }
     }
 
     /* ---------- Glass ---------- */
@@ -419,7 +384,7 @@
         width: 100%;
         min-height: 3rem;
         padding: 0.75rem 1rem;
-        border: 1px solid rgb(10 37 64 / 0.14);
+        border: 1px solid rgb(15 23 42 / 0.14);
         border-radius: var(--radius-xl);
         background: var(--background);
         color: var(--foreground);
@@ -432,7 +397,7 @@
     }
 
     .form-input:hover {
-        border-color: rgb(10 37 64 / 0.24);
+        border-color: rgb(15 23 42 / 0.24);
     }
 
     .form-input:focus {
@@ -518,8 +483,8 @@
     }
 
     .btn-primary {
-        /* White text on primary-500 (brand teal) is 3.9:1, large text only —
-           primary-800 clears WCAG AA (7:1) while staying recognizably teal. */
+        /* primary-500 (#1fb6cd) only reaches 2.4:1 contrast against white text —
+           primary-800 clears WCAG AA (6.0:1) while staying recognizably teal. */
         background: var(--color-primary-800);
         color: white;
     }
@@ -529,17 +494,17 @@
     }
 
     .btn-secondary {
-        background: rgb(10 37 64 / 0.06);
+        background: rgb(15 23 42 / 0.06);
         color: var(--foreground);
     }
 
     .btn-secondary:hover:not(:disabled) {
-        background: rgb(10 37 64 / 0.1);
+        background: rgb(15 23 42 / 0.1);
     }
 
     .btn-outline {
         background: transparent;
-        border: 1px solid rgb(17 92 114 / 0.4);
+        border: 1px solid rgb(21 107 138 / 0.4);
         color: var(--color-primary-800);
     }
 
@@ -554,19 +519,19 @@
     }
 
     .btn-ghost:hover:not(:disabled) {
-        background: rgb(10 37 64 / 0.05);
+        background: rgb(15 23 42 / 0.05);
         color: var(--foreground);
     }
 
     .btn-solid {
         background: white;
         color: var(--color-navy-900);
-        border: 1px solid rgb(10 37 64 / 0.12);
+        border: 1px solid rgb(15 23 42 / 0.12);
     }
 
     .btn-solid:hover:not(:disabled) {
         background: var(--color-neutral-50);
-        border-color: rgb(10 37 64 / 0.2);
+        border-color: rgb(15 23 42 / 0.2);
     }
 
     /* ---------- Icon Button ---------- */
@@ -701,9 +666,12 @@
         max-width: 1024px;
     }
 
-    /* 1200px of content between 32px gutters */
     @media (min-width: 1280px) {
-        max-width: 1264px;
+        max-width: 1280px;
+    }
+
+    @media (min-width: 1536px) {
+        max-width: 1400px;
     }
 }
 
@@ -726,26 +694,17 @@
    screens (650–800px tall) get proportionally smaller display type while
    tall desktops keep the full size. Phones are unchanged (vw is smaller). */
 @utility heading-1 {
-    font-size: clamp(2.5rem, 5.4vw, 4.5rem);
-    font-weight: 600;
-    line-height: 1.06;
-    letter-spacing: -0.03em;
-}
-
-@utility heading-2 {
-    font-size: clamp(2rem, 3.6vw, 3rem);
+    font-size: clamp(2rem, min(5vw, 6.5vh), 3.5rem);
     font-weight: 600;
     line-height: 1.1;
     letter-spacing: -0.025em;
 }
 
-/* Small uppercase label above a section title ("OPTICAL · ADMETEC"). The colour comes from the page; brand-700 on ivory is 5:1. */
-@utility eyebrow {
-    font-size: 0.8125rem;
-    font-weight: 500;
-    line-height: 1.4;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+@utility heading-2 {
+    font-size: clamp(1.75rem, min(4vw, 5vh), 2.5rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.022em;
 }
 
 @utility heading-3 {
@@ -835,20 +794,6 @@
        (as low as 1.7:1) — primary-800 keeps a comfortable AA margin (6:1+)
        across the whole gradient while staying recognizably teal. */
     background: linear-gradient(135deg, var(--color-primary-800) 0%, var(--color-primary-900) 100%);
-}
-
-/* The brand gradient, for primary CTAs, the hero glow and thin dividers only. */
-@utility bg-gradient-brand {
-    background-image: var(--gradient-brand);
-}
-
-/* Stat numbers in the brand gradient. The solid colour is the fallback where background-clip text is unsupported. */
-@utility text-gradient-brand {
-    color: var(--brand-500);
-    background-image: var(--gradient-brand);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
 }
 
 @utility bg-navy-gradient {

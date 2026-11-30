@@ -53,7 +53,7 @@ const WhatsAppButton = forwardRef<HTMLButtonElement, WhatsAppButtonProps>(({ pho
             onClick={handleClick}
             className={cn(
                 "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-[background-color,transform] duration-200 ease-out motion-safe:active:scale-[0.97]",
-                "bg-whatsapp text-white hover:bg-whatsapp-hover active:bg-whatsapp-active",
+                "bg-whatsapp text-white hover:bg-[#20BD5A] active:bg-[#1DA851]",
                 "focus-visible:outline-whatsapp focus-visible:outline-2 focus-visible:outline-offset-2",
                 "disabled:cursor-not-allowed disabled:opacity-50",
                 sizes[size],

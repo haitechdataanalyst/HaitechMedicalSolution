@@ -89,7 +89,7 @@ export default function HelpCenterPage() {
             {/* Articles / Knowledge Base */}
             <section id="articles" aria-labelledby="articles-heading">
                 <div className="mb-8 md:mb-10">
-                    <h2 id="articles-heading" className="text-[2rem] leading-[1.1] font-semibold tracking-[-0.022em] text-neutral-900 md:text-[2.5rem]">
+                    <h2 id="articles-heading" className="text-[1.75rem] leading-[1.1] font-semibold tracking-[-0.022em] text-neutral-900 md:text-[2.5rem]">
                         Helpful Articles
                     </h2>
                     <p className="mt-3 text-base leading-relaxed text-neutral-500 md:text-lg">Guides, tips, and resources about our products and services</p>

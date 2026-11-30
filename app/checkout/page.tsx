@@ -197,10 +197,10 @@ export default function CheckoutPage() {
         return (
             <div className="min-h-[70vh] bg-neutral-50">
                 <div className="section container flex flex-col items-center text-center">
-                    <div className="mb-8 flex h-20 w-20 items-center justify-center rounded-full bg-success-soft">
-                        <CheckCircle2 className="h-10 w-10 text-success" aria-hidden="true" />
+                    <div className="mb-8 flex h-20 w-20 items-center justify-center rounded-full bg-emerald-50">
+                        <CheckCircle2 className="h-10 w-10 text-emerald-600" aria-hidden="true" />
                     </div>
-                    <p className="text-[15px] font-medium text-success">Order Confirmed</p>
+                    <p className="text-[15px] font-medium text-emerald-700">Order Confirmed</p>
                     <h1 className="mt-2 text-[2rem] leading-[1.08] font-semibold tracking-[-0.025em] text-neutral-900 md:text-5xl">Order Placed Successfully!</h1>
                     <p className="mt-4 max-w-xl text-base leading-relaxed text-neutral-600 md:text-lg">
                         {hasPricedItems ? "Payment received. We'll process and ship your order shortly." : "Thank you! We've received your order and will confirm shortly."}
@@ -418,7 +418,7 @@ export default function CheckoutPage() {
                                 </div>
                                 <div className="flex items-center justify-between">
                                     <dt className="text-neutral-600">Delivery Charges</dt>
-                                    <dd className="font-medium text-success">Free</dd>
+                                    <dd className="font-medium text-emerald-700">Free</dd>
                                 </div>
                                 <div className="flex items-baseline justify-between pt-3">
                                     <dt className="text-[17px] font-semibold text-neutral-900">Total Amount</dt>

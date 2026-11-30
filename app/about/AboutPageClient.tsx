@@ -170,7 +170,7 @@ function Story() {
             <div className="section container">
                 <Reveal className="max-w-3xl">
                     <p className="text-primary-700 text-[15px] font-medium">Our story</p>
-                    <h2 className="mt-3 text-[2rem] leading-[1.1] font-semibold tracking-[-0.022em] text-neutral-900 md:text-[2.5rem]">A company built on clinical excellence</h2>
+                    <h2 className="mt-3 text-[1.75rem] leading-[1.1] font-semibold tracking-[-0.022em] text-neutral-900 md:text-[2.5rem]">A company built on clinical excellence</h2>
                     <p className="mt-6 text-[17px] leading-relaxed text-neutral-600 md:text-lg">
                         At <strong className="font-semibold text-neutral-900">Haitech Medical Solutions Pvt. Ltd.</strong>, we import and market top-tier dental solutions across India. Founded in
                         Mumbai in 2011, we&apos;ve grown from a vision into a trusted network connecting 27+ dealers and thousands of dental professionals nationwide.
@@ -279,7 +279,7 @@ function ClosingCta() {
             <div className="container pb-16 md:pb-24">
                 <Reveal variant="scale">
                     <div className="bg-navy-gradient rounded-3xl px-6 py-14 text-center md:px-16 md:py-20">
-                        <h2 className="mx-auto max-w-2xl text-[2rem] leading-[1.1] font-semibold tracking-[-0.022em] text-balance text-white md:text-[2.5rem]">
+                        <h2 className="mx-auto max-w-2xl text-[1.75rem] leading-[1.1] font-semibold tracking-[-0.022em] text-balance text-white md:text-[2.5rem]">
                             Join India&apos;s growing dental professional network
                         </h2>
                         <p className="text-navy-200 mx-auto mt-4 max-w-xl text-base leading-relaxed md:text-lg">Tell us what your clinic needs and our team will get back to you.</p>

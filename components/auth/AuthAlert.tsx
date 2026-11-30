@@ -7,7 +7,7 @@ type Tone = "error" | "info" | "success";
 const TONES: Record<Tone, { className: string; icon: typeof Info; role: "alert" | "status" }> = {
     error: { className: "bg-red-50 text-red-700", icon: AlertCircle, role: "alert" },
     info: { className: "bg-primary-50 text-primary-800", icon: Info, role: "status" },
-    success: { className: "bg-success-soft text-success", icon: CheckCircle2, role: "status" },
+    success: { className: "bg-emerald-50 text-emerald-800", icon: CheckCircle2, role: "status" },
 };
 
 /** Quiet tinted message used across the auth flows. */

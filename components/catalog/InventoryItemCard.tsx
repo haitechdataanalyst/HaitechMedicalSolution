@@ -5,9 +5,9 @@ import { cn } from "@/lib/utils";
 import { SURFACE_CARD } from "@/components/ui/surfaces";
 
 const ITEM_TYPE_STYLES: Record<string, string> = {
-    Sale: "bg-primary-50 text-primary-800",
+    Sale: "bg-emerald-50 text-emerald-800",
     Demo: "bg-amber-50 text-amber-800",
-    Spare: "bg-navy-50 text-navy-800",
+    Spare: "bg-blue-50 text-blue-800",
 };
 
 // One restrained, neutral treatment for every brand — see lib/brand.ts for the
@@ -46,7 +46,7 @@ export default function InventoryItemCard({ item }: { item: InventoryItem }) {
                     <p className="text-[13px] text-neutral-500">Price on request</p>
                 )}
 
-                <p className={cn("flex items-center gap-1 text-[13px] font-medium", inStock ? "text-success" : "text-neutral-500")}>
+                <p className={cn("flex items-center gap-1 text-[13px] font-medium", inStock ? "text-emerald-700" : "text-neutral-500")}>
                     {inStock ? (
                         <>
                             <Package2 className="h-3.5 w-3.5" aria-hidden="true" />

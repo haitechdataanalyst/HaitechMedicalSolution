@@ -60,7 +60,7 @@ function FloatingButtons() {
             </Link>
 
             {/* WhatsApp */}
-            <button type="button" onClick={handleWhatsApp} className={`${ACTION} bg-whatsapp hover:bg-whatsapp-hover active:bg-whatsapp-active`} aria-label="Chat with us on WhatsApp">
+            <button type="button" onClick={handleWhatsApp} className={`${ACTION} bg-whatsapp hover:bg-[#20BD5A] active:bg-[#1DA851]`} aria-label="Chat with us on WhatsApp">
                 <WhatsAppIcon size={20} aria-hidden="true" />
                 <span className={LABEL}>WhatsApp</span>
             </button>

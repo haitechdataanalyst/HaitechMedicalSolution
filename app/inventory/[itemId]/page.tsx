@@ -20,7 +20,7 @@ const SECTION_TITLE = "text-[15px] font-semibold tracking-[-0.01em] text-neutral
 // ── Stock badge ───────────────────────────────────────────────────────────────
 function StockBadge({ qty }: { qty: number }) {
     if (qty > 10) return (
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-success-soft px-3 py-1.5 text-sm font-medium text-success">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 text-sm font-medium text-emerald-800">
             <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> In Stock ({qty} available)
         </span>
     );
@@ -180,7 +180,7 @@ export default function InventoryItemPage() {
                                 </div>
 
                                 {/* Name */}
-                                <h1 className="text-[2rem] leading-[1.15] font-semibold tracking-[-0.02em] text-neutral-900 md:text-[2rem]">{item.name}</h1>
+                                <h1 className="text-[1.75rem] leading-[1.15] font-semibold tracking-[-0.02em] text-neutral-900 md:text-[2rem]">{item.name}</h1>
 
                                 {/* Stock badge */}
                                 <div className="mt-4">
