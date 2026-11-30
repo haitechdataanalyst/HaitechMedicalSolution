@@ -77,6 +77,8 @@ const nextConfig: NextConfig = {
                             "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.lordicon.com https://accounts.google.com https://checkout.razorpay.com https://cdn.razorpay.com https://www.googletagmanager.com https://challenges.cloudflare.com",
                             "style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.googleapis.com",
                             "img-src 'self' data: blob: https:",
+                            // Video is served from Cloudinary (home page hero, About page clip)
+                            "media-src 'self' https://res.cloudinary.com",
                             // fonts.gstatic.com serves the actual font files referenced by the
                             // Google Fonts stylesheet the Google Identity Services widget injects
                             "font-src 'self' data: https://fonts.gstatic.com",
