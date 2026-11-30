@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Cormorant_Garamond } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import Providers from "./providers";
 import { NavigationProvider } from "@/components/layout";
@@ -16,15 +16,6 @@ import { SITE_URL, SITE_NAME } from "@/lib/metadata";
 const inter = Inter({
     subsets: ["latin"],
     variable: "--font-inter",
-    display: "swap",
-});
-
-// Cormorant Garamond sets H1 and H2 only, at 32px and up (see the display-heading rule in globals.css). Never body or UI text.
-// next/font self-hosts it and sizes the fallback to match, so swapping in causes no layout shift.
-const cormorant = Cormorant_Garamond({
-    subsets: ["latin"],
-    weight: ["500"],
-    variable: "--font-cormorant",
     display: "swap",
 });
 
@@ -55,7 +46,7 @@ export default function RootLayout({
                     without a layout shift, and stay fully open when JS is unavailable. */}
                 <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
             </head>
-            <body className={`${inter.variable} ${cormorant.variable} bg-surface font-sans antialiased`}>
+            <body className={`${inter.variable} bg-surface font-sans antialiased`}>
                 <GoogleAnalytics />
                 <AnalyticsEvents />
                 <SplashScreen />
