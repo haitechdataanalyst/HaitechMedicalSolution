@@ -100,6 +100,24 @@ Every visual decision must reinforce competence before beauty.
 
 ---
 
+# Premium Clinical Refresh (November 2026)
+
+The site moves from the look of an online store to that of a premium clinical brand, for dentists, specialists and clinic owners making high-value purchases. These decisions extend the principles below; where they meet principle 5, this section is the exception and its limits are the rule.
+
+**Colour.** The palette comes from the logo and is defined once, as tokens in `app/globals.css`: navy `#0A2540` for headings, dark sections and the footer; Haitech teal `#1A8FA8` for primary actions and large headings; a darker teal `#14708A` for links and small teal text (AA on white); aqua `#2BB3C0` for highlights and hover. No component hard-codes a colour.
+
+**The brand gradient is a signature accent, never a background.** `linear-gradient(135deg, #2BB3C0, #1A7FB0)` appears in exactly four places: primary call-to-action buttons, stat numbers, the hero glow, and thin section dividers. Nowhere else, and never behind body text.
+
+**Green means status.** One success token covers paid, confirmed and free states. The only other green on the site is the WhatsApp button. Green is never decoration or marketing emphasis.
+
+**Serif for the voice, sans for the work.** Playfair Display (500–600) sets H1, H2 and brand names. Everything else, including H3 and below, navigation, forms, prices and specifications, stays in Inter.
+
+**Eyebrows come from one place.** A small uppercase label above a section title is set only through `SectionHeader`, so its size, tracking and colour never drift.
+
+**Surfaces stay quiet.** Cards are white with a 1px border and a 16px radius. A soft navy-tinted shadow appears only on hover, with a 4px lift. Motion is a short fade or rise on scroll and is removed under reduced motion.
+
+---
+
 # The Twelve Principles
 
 ## 1. Trust Over Decoration
@@ -182,6 +200,8 @@ Avoid decorative UI trends including:
 - oversized shadows
 
 Design exists to communicate—not decorate.
+
+The one sanctioned exception is the brand gradient and the hero glow, limited to the places listed under "Premium Clinical Refresh".
 
 ---
 
