@@ -125,7 +125,7 @@ export default async function CategoryPage({ params }: PageProps) {
                 <div className="container py-4 md:py-8">
                     {/* Compact header: title, one line, quick-jump pills. The products start straight after it. */}
                     <div className="mb-4 md:mb-6">
-                        <h1 className="text-[1.75rem] leading-[1.1] font-bold tracking-[-0.025em] text-neutral-900 sm:text-4xl">{await getCategoryHeading(category)}</h1>
+                        <h1 className="text-[2rem] leading-[1.1] font-bold tracking-[-0.025em] text-neutral-900 sm:text-4xl">{await getCategoryHeading(category)}</h1>
                         {/* Admetec requires its logo, linked to admetec.com, under the heading of its category pages: the Admetec category and the ones inside it */}
                         {(await getCategoryPath(category)).split("/")[2] === "admetec" && <AdmetecBrandBadge size="category" className="mt-2" />}
                         {category.description && <p className="mt-2 line-clamp-1 max-w-2xl text-base leading-relaxed text-neutral-600 sm:line-clamp-2">{linkAdmetec(category.description)}</p>}

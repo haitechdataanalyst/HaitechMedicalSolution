@@ -52,6 +52,12 @@
     --color-success: var(--success);
     --color-success-soft: var(--success-soft);
 
+    /* Editorial tokens → bg-ivory, text-ink, bg-navy-band */
+    --color-ivory: var(--ivory);
+    --color-ink: var(--ink);
+    --color-navy-band: var(--navy-band);
+    --font-display: var(--font-cormorant, "Cormorant Garamond"), Georgia, "Times New Roman", serif;
+
     /* WhatsApp is the only other green on the site */
     --color-whatsapp: var(--color-whatsapp);
     --color-whatsapp-hover: var(--color-whatsapp-hover);
@@ -66,9 +72,13 @@
     --aqua-400: #2BB3C0;      /* highlights, hover states */
     /* Signature accent only: primary CTAs, stat numbers, hero glow, thin dividers */
     --gradient-brand: linear-gradient(135deg, #2BB3C0 0%, #1A7FB0 100%);
-    --bg: #FFFFFF;
-    --bg-soft: #F3F8FA;       /* alternating sections */
-    --text: #1E2A38;
+    /* Editorial additions (premium refresh): added next to the navy/teal tokens, none removed */
+    --ivory: #F7F5F0;         /* page ground */
+    --ink: #0F1B24;           /* text */
+    --navy-band: #0E2A3B;     /* stats and closing-CTA bands */
+    --bg: var(--ivory);
+    --bg-soft: #F1EEE7;       /* alternating sections: a warm step, no pale blue */
+    --text: var(--ink);
     --text-muted: #5B6B7B;
     --border: #E3EBEF;
     --success: #15803D;       /* status only: paid, confirmed, free, in stock */
@@ -99,7 +109,7 @@
     --color-navy-900: var(--navy-900);
 
     /* Cool neutrals tuned to the text tokens: 50 = bg-soft, 200 = border, 500 = text-muted, 900 = text */
-    --color-neutral-50: var(--bg-soft);
+    --color-neutral-50: var(--bg-soft);   /* image and tile backdrops: warm, not pale blue */
     --color-neutral-100: #EBF1F4;
     --color-neutral-200: var(--border);
     --color-neutral-300: #CBD6DD;
@@ -148,14 +158,14 @@
     --shadow-brand: 0 4px 16px -4px rgb(43 179 192 / 0.28);
     --shadow-brand-lg: 0 8px 28px -6px rgb(43 179 192 / 0.32);
     /* Cards lift on hover only, with a soft navy-tinted shadow */
-    --shadow-card-hover: 0 14px 32px -14px rgb(10 37 64 / 0.22);
+    --shadow-card-hover: 0 14px 32px -14px rgb(14 42 59 / 0.22);
     --shadow-float: 0 16px 48px -8px rgb(0 0 0 / 0.18), 0 4px 16px -4px rgb(0 0 0 / 0.08);
 
     /* Spacing — responsive via clamp so mobile sections aren't huge */
     --container-padding: 1.125rem;
     /* Scales with the smaller of width and height: a 1366x657 laptop gets
        ~59px instead of the full 80px, while tall desktop screens keep 5rem. */
-    --section-spacing: clamp(3.5rem, min(10vw, 11vh), 7rem);
+    --section-spacing: clamp(3.5rem, 2rem + 5vw, 7rem);   /* 56px phones, about 104px at 1440 */
 
     /* Motion — one curve for everything the user touches (ease-out, 200ms) */
     --ease-out-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -166,9 +176,9 @@
     --radius-sm: 0.375rem;
     --radius-md: 0.5rem;
     --radius-lg: 0.75rem;
-    --radius-xl: 1rem;
-    --radius-2xl: 1.25rem;
-    --radius-3xl: 1.75rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+    --radius-3xl: 1.25rem;
     --radius-full: 9999px;
 
     /* Transitions */
@@ -692,16 +702,22 @@
         max-width: 1024px;
     }
 
+    /* 1200px of content between 32px gutters */
     @media (min-width: 1280px) {
-        max-width: 1280px;
-    }
-
-    @media (min-width: 1536px) {
-        max-width: 1400px;
+        max-width: 1264px;
     }
 }
 
 /* ---------- Typography ---------- */
+/* Serif voice for page and section titles: H1 and H2 only, weight 500, never body or UI text. Cormorant is small on the
+   body, so it is only used from 32px up: any h1/h2 sized text-sm to text-2xl (drawers, modals, card titles) or marked
+   font-sans stays in the sans. Unlayered on purpose, so it wins over the weight and tracking utilities tuned for Inter. */
+:where(h1, h2):not(.font-sans, .font-mono, .sr-only, .text-sm, .text-base, .text-lg, .text-xl, .text-2xl) {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.005em;
+}
+
 @utility display-1 {
     font-size: clamp(2.75rem, 6vw, 5rem);
     font-weight: 600;
@@ -720,17 +736,22 @@
    screens (650–800px tall) get proportionally smaller display type while
    tall desktops keep the full size. Phones are unchanged (vw is smaller). */
 @utility heading-1 {
-    font-size: clamp(2rem, min(5vw, 6.5vh), 3.5rem);
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -0.025em;
+    font-size: clamp(2.5rem, 5.4vw, 4.5rem);
+    line-height: 1.06;
 }
 
 @utility heading-2 {
-    font-size: clamp(1.75rem, min(4vw, 5vh), 2.5rem);
-    font-weight: 600;
+    font-size: clamp(2rem, 3.6vw, 3rem);
     line-height: 1.1;
-    letter-spacing: -0.022em;
+}
+
+/* Small uppercase label above a section title ("OPTICAL · ADMETEC"). The colour comes from the page; brand-700 on ivory is 5:1. */
+@utility eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
 }
 
 @utility heading-3 {

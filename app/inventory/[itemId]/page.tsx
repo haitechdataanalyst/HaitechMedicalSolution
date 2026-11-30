@@ -180,7 +180,7 @@ export default function InventoryItemPage() {
                                 </div>
 
                                 {/* Name */}
-                                <h1 className="text-[1.75rem] leading-[1.15] font-semibold tracking-[-0.02em] text-neutral-900 md:text-[2rem]">{item.name}</h1>
+                                <h1 className="text-[2rem] leading-[1.15] font-semibold tracking-[-0.02em] text-neutral-900 md:text-[2rem]">{item.name}</h1>
 
                                 {/* Stock badge */}
                                 <div className="mt-4">

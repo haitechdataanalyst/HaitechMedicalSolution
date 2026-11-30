@@ -44,7 +44,7 @@ export default function AuthLayout({ title, subtitle, children, footer, icon, sh
                 <div className="w-full max-w-md">
                     <div className={`${SURFACE_CARD} px-6 py-8 sm:px-10 sm:py-10`}>
                         {icon && <div className="mb-5">{icon}</div>}
-                        <h1 className="text-[1.75rem] leading-[1.12] font-semibold tracking-[-0.025em] text-neutral-900 sm:text-[2rem]">{title}</h1>
+                        <h1 className="text-[2rem] leading-[1.12] font-semibold tracking-[-0.025em] text-neutral-900 sm:text-[2rem]">{title}</h1>
                         <p className="mt-2 text-[15px] leading-relaxed text-neutral-500">{subtitle}</p>
                         <div className="mt-8">{children}</div>
                     </div>

@@ -114,7 +114,7 @@ export default function AboutSalliPage() {
                 <div className="grid gap-5 md:grid-cols-2 md:gap-6">
                     <div className="rounded-3xl bg-white p-8 ring-1 ring-neutral-900/[0.04] md:p-10">
                         <p className="text-primary-700 text-[15px] font-medium">The problem</p>
-                        <h2 className="mt-2 text-[1.75rem] leading-[1.1] font-semibold tracking-[-0.022em] text-neutral-900 md:text-[2rem]">Traditional Sitting Is Hurting You.</h2>
+                        <h2 className="mt-2 text-[2rem] leading-[1.1] font-semibold tracking-[-0.022em] text-neutral-900 md:text-[2rem]">Traditional Sitting Is Hurting You.</h2>
                         <p className={`mt-4 ${BRAND_LEAD}`}>
                             Salli has demonstrated through research that traditional sitting is closely linked to numerous health issues. Hours in a conventional chair create compounding problems for dental
                             professionals.
@@ -130,7 +130,7 @@ export default function AboutSalliPage() {
                     </div>
                     <div className="rounded-3xl bg-white p-8 ring-1 ring-neutral-900/[0.04] md:p-10">
                         <p className="text-primary-700 text-[15px] font-medium">The solution</p>
-                        <h2 className="mt-2 text-[1.75rem] leading-[1.1] font-semibold tracking-[-0.022em] text-neutral-900 md:text-[2rem]">Designed to Transform How You Sit.</h2>
+                        <h2 className="mt-2 text-[2rem] leading-[1.1] font-semibold tracking-[-0.022em] text-neutral-900 md:text-[2rem]">Designed to Transform How You Sit.</h2>
                         <p className={`mt-4 ${BRAND_LEAD}`}>
                             The Salli saddle chair tilts the pelvis forward naturally, restoring the spine&apos;s healthy S-curve. The result is active, healthy sitting that reduces pain and boosts circulation —
                             even during long procedures.

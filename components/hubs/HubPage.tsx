@@ -131,7 +131,7 @@ export default async function HubPage({ slug }: { slug: string }) {
             <header className="bg-white">
                 <div className="container pt-4 pb-4 md:pt-6 md:pb-5">
                     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                        <h1 className="max-w-3xl text-[1.75rem] leading-[1.1] font-bold tracking-[-0.025em] text-neutral-900 md:text-4xl">{hub.name}</h1>
+                        <h1 className="max-w-3xl text-[2rem] leading-[1.1] font-bold tracking-[-0.025em] text-neutral-900 md:text-4xl">{hub.name}</h1>
                         <span className="text-[13px] text-neutral-500 tabular-nums">
                             {productCount} {productCount === 1 ? "product" : "products"}
                         </span>
@@ -340,7 +340,7 @@ export default async function HubPage({ slug }: { slug: string }) {
             {/* ── Enquiry band ── */}
             <section className="bg-navy-gradient section">
                 <div className="container text-center">
-                    <h2 className="mx-auto max-w-2xl text-[1.75rem] leading-[1.1] font-semibold tracking-[-0.02em] text-white md:text-4xl">Need help choosing?</h2>
+                    <h2 className="mx-auto max-w-2xl text-[2rem] leading-[1.1] font-semibold tracking-[-0.02em] text-white md:text-4xl">Need help choosing?</h2>
                     <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/75 md:text-lg">
                         Tell us about your clinic and the procedures you do. We typically reply within 24 hours, or call us on{" "}
                         <a href={`tel:${phone.replace(/\s/g, "")}`} className="font-semibold whitespace-nowrap text-white underline-offset-4 hover:underline">

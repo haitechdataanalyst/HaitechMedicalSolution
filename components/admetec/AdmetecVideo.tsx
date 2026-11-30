@@ -68,7 +68,7 @@ export function AdmetecVideo({ video, showIndiaFacts = true, className = "" }: {
 
                 <div className="lg:col-span-5">
                     <p className="text-primary-700 text-[15px] font-medium">Watch · {watchTime(video.seconds)}</p>
-                    <h2 id={headingId} className="mt-2 text-[1.75rem] leading-[1.1] font-semibold tracking-[-0.022em] text-balance text-neutral-900 md:text-[2rem]">
+                    <h2 id={headingId} className="mt-2 text-[2rem] leading-[1.1] font-semibold tracking-[-0.022em] text-balance text-neutral-900 md:text-[2rem]">
                         {video.heading}
                     </h2>
                     <p className="mt-4 text-base leading-relaxed text-neutral-600">{linkAdmetec(video.summary)}</p>

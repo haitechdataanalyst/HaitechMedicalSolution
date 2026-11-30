@@ -74,7 +74,7 @@ export default async function OurFramesPage() {
                 <div className="container pb-16 md:pb-24">
                     <ScrollReveal variant="scale">
                         <div className="bg-navy-gradient rounded-3xl px-6 py-14 text-center md:px-16 md:py-20">
-                            <h2 className="mx-auto max-w-2xl text-[1.75rem] leading-[1.1] font-semibold tracking-[-0.022em] text-balance text-white md:text-[2.5rem]">
+                            <h2 className="mx-auto max-w-2xl text-[2rem] leading-[1.1] font-semibold tracking-[-0.022em] text-balance text-white md:text-[2.5rem]">
                                 Pick a Loupe, Then Pick Your Frame
                             </h2>
                             <p className="text-navy-200 mx-auto mt-4 max-w-xl text-base leading-relaxed md:text-lg">
