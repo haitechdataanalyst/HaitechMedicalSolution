@@ -153,6 +153,7 @@ export default function Header() {
                                     src="https://res.cloudinary.com/gwnakzdo/image/upload/v1793162552/haitech/brand/haitech/logo.webp"
                                     alt="Haitech Medical"
                                     priority
+                                    sizes="(min-width: 768px) 175px, 140px"
                                     className="h-auto w-[140px] md:w-[175px]"
                                 />
                             </Link>

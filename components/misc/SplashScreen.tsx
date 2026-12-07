@@ -126,6 +126,7 @@ export default function SplashScreen() {
                                 priority
                                 loading="eager"
                                 fetchPriority="high"
+                                sizes="(min-width: 1280px) 480px, (min-width: 1024px) 440px, (min-width: 768px) 360px, (min-width: 640px) 280px, 200px"
                                 className="h-auto w-[200px] sm:w-[280px] md:w-[360px] lg:w-[440px] xl:w-[480px]"
                             />
                         </div>
