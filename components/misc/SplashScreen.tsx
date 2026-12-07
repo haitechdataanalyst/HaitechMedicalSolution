@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useState } from "react";
 import Image from "next/image";
 
 const LOGO_IN_MS = 380;
@@ -17,8 +17,6 @@ export default function SplashScreen() {
     // Start as "entering" so white panels are in the DOM from the very first render —
     // this prevents the page from flashing through before the component mounts.
     const [phase, setPhase] = useState<Phase>("entering");
-    const [logoIn, setLogoIn] = useState(false);
-    const rafRef = useRef<number>(0);
 
     // scroll-lock
     useEffect(() => {
@@ -38,8 +36,10 @@ export default function SplashScreen() {
     }, [phase]);
 
     // Runs synchronously before the first paint on the client.
-    // Return visits: sets phase → "done" before the browser ever draws the panels.
-    // Fresh visits:  panels stay, logo animates in.
+    // Return visits: sets phase → "done" (the inline script in app/layout.tsx also hides the server-rendered
+    // splash from the first paint, via html.splash-seen).
+    // Fresh visits:  panels stay; the logo's entrance is the CSS animation .splash-logo-in (globals.css), which
+    // starts at first paint instead of waiting for hydration, so the logo is the page's LCP without a JS delay.
     useIsomorphicLayoutEffect(() => {
         if (sessionStorage.getItem("hms_splash")) {
             setPhase("done");
@@ -55,15 +55,10 @@ export default function SplashScreen() {
             return;
         }
 
-        rafRef.current = requestAnimationFrame(() => {
-            rafRef.current = requestAnimationFrame(() => setLogoIn(true));
-        });
-
         const t1 = setTimeout(() => setPhase((p) => (p === "entering" ? "idle" : p)), LOGO_IN_MS + 80);
         const t2 = setTimeout(() => setPhase((p) => (p === "idle" ? "opening" : p)), AUTO_OPEN_MS);
 
         return () => {
-            cancelAnimationFrame(rafRef.current);
             clearTimeout(t1);
             clearTimeout(t2);
         };
@@ -79,6 +74,7 @@ export default function SplashScreen() {
 
     return (
         <div
+            data-splash
             className="fixed inset-0 z-[9999] cursor-pointer overflow-hidden"
             onClick={open}
             role="button"
@@ -112,25 +108,27 @@ export default function SplashScreen() {
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center" style={{ zIndex: 2 }}>
                 {/* Drop-shadow shell */}
                 <div style={{ filter: "drop-shadow(0 10px 40px rgba(31,182,205,0.20)) drop-shadow(0 2px 12px rgba(0,0,0,0.07))" }}>
-                    {/* Entrance / exit wrapper */}
+                    {/* Exit wrapper: fades and scales out as the shutters open */}
                     <div
                         style={{
-                            opacity: isOpening ? 0 : logoIn ? 1 : 0,
-                            transform: isOpening ? "scale(1.07)" : logoIn ? "scale(1)" : "scale(0.88)",
-                            filter: logoIn ? "blur(0px)" : "blur(8px)",
-                            transition: isOpening
-                                ? `opacity ${Math.round(SHUTTER_MS * 0.45)}ms ease-in, transform ${Math.round(SHUTTER_MS * 0.45)}ms ease-in`
-                                : `opacity ${LOGO_IN_MS}ms cubic-bezier(0.16,1,0.3,1), transform ${LOGO_IN_MS}ms cubic-bezier(0.16,1,0.3,1), filter ${LOGO_IN_MS}ms cubic-bezier(0.16,1,0.3,1)`,
+                            opacity: isOpening ? 0 : 1,
+                            transform: isOpening ? "scale(1.07)" : "scale(1)",
+                            transition: isOpening ? `opacity ${Math.round(SHUTTER_MS * 0.45)}ms ease-in, transform ${Math.round(SHUTTER_MS * 0.45)}ms ease-in` : "none",
                         }}
                     >
-                        <Image
-                            src="https://res.cloudinary.com/gwnakzdo/image/upload/v1793162552/haitech/brand/haitech/logo.webp"
-                            alt="Haitech Medical Solutions"
-                            width={480}
-                            height={122}
-                            priority
-                            className="h-auto w-[200px] sm:w-[280px] md:w-[360px] lg:w-[440px] xl:w-[480px]"
-                        />
+                        {/* Entrance: CSS keyframes, so the logo paints from the server HTML without waiting for JS */}
+                        <div className="splash-logo-in">
+                            <Image
+                                src="https://res.cloudinary.com/gwnakzdo/image/upload/v1793162552/haitech/brand/haitech/logo.webp"
+                                alt="Haitech Medical Solutions"
+                                width={480}
+                                height={122}
+                                priority
+                                loading="eager"
+                                fetchPriority="high"
+                                className="h-auto w-[200px] sm:w-[280px] md:w-[360px] lg:w-[440px] xl:w-[480px]"
+                            />
+                        </div>
                     </div>
                 </div>
             </div>

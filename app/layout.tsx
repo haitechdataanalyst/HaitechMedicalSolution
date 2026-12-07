@@ -43,8 +43,13 @@ export default function RootLayout({
         <html lang="en-IN" data-scroll-behavior="smooth" suppressHydrationWarning>
             <head>
                 {/* Marks JS support before first paint so collapsible sections start collapsed
-                    without a layout shift, and stay fully open when JS is unavailable. */}
-                <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+                    without a layout shift, and stay fully open when JS is unavailable. Also marks a
+                    returning visitor (SplashScreen sets hms_splash) so the splash is hidden from first paint. */}
+                <script
+                    dangerouslySetInnerHTML={{
+                        __html: "document.documentElement.classList.add('js');try{if(sessionStorage.getItem('hms_splash'))document.documentElement.classList.add('splash-seen')}catch(e){}",
+                    }}
+                />
             </head>
             <body className={`${inter.variable} bg-surface font-sans antialiased`}>
                 <GoogleAnalytics />
