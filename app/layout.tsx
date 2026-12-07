@@ -42,6 +42,8 @@ export default function RootLayout({
     return (
         <html lang="en-IN" data-scroll-behavior="smooth" suppressHydrationWarning>
             <head>
+                {/* Product photos, the logo and the hero video all come from Cloudinary: open that connection at once */}
+                <link rel="preconnect" href="https://res.cloudinary.com" />
                 {/* Marks JS support before first paint so collapsible sections start collapsed
                     without a layout shift, and stay fully open when JS is unavailable. Also marks a
                     returning visitor (SplashScreen sets hms_splash) so the splash is hidden from first paint. */}
