@@ -5,6 +5,7 @@ import { AdmetecLink } from "@/components/brand/AdmetecText";
 export const articleLoupeGuide: ArticleData = {
     id: 2,
     title: "Complete Guide to Dental Loupe Magnifiers: Types, Benefits & Selection",
+    seoTitle: "Dental Loupe Magnifiers: Types & How to Choose",
     slug: "choosing-right-magnification",
     category: "Loupes",
     summary:

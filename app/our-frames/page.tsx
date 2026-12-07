@@ -44,6 +44,7 @@ export default async function OurFramesPage() {
                 </div>
 
                 <div className="container pb-16 md:pb-24">
+                    <h2 className="sr-only">Frame styles</h2>
                     <BalancedGrid layout="half" className="md:gap-5 lg:gap-6">
                         {frames.map((frame, index) => (
                             <ScrollReveal key={frame.id} variant="up" delay={(index % 2) * 90} className="w-full">

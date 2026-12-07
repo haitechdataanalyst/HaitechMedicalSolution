@@ -19,6 +19,9 @@ export function productImageAlt(product: Pick<Product, "name" | "sku">, view?: n
     return view && view > 1 ? `${base}, view ${view}` : base;
 }
 
+/** Search results cut titles near 60 characters; 46 + the " | Haitech Medical" suffix (19) stays under the audit's 65. */
+const TITLE_MAX_LENGTH = 46;
+
 /**
  * "Strauss A0 – Round Burs". The category label is added only when the name
  * does not already say what the product is.
@@ -27,7 +30,9 @@ export function productPageTitle(product: Pick<Product, "name" | "sku">, typeLab
     const name = productNameWithBrand(product);
     if (!typeLabel) return name;
     const singular = typeLabel.toLowerCase().replace(/s$/, "");
-    return name.toLowerCase().includes(singular) ? name : `${name} – ${typeLabel}`;
+    if (name.toLowerCase().includes(singular)) return name;
+    const withType = `${name} – ${typeLabel}`;
+    return withType.length <= TITLE_MAX_LENGTH ? withType : name;
 }
 
 /** Below this a stored category description is usually just the name again ("Bondent Group Endo") and says nothing. */
@@ -43,7 +48,9 @@ export function categoryMetaDescription(name: string, description: string | unde
     if (own && own.length >= MIN_USEFUL_DESCRIPTION) return own;
     if (itemNames.length === 0) return `Browse ${name} at Haitech Medical, India.`;
     const listed = itemNames.slice(0, LISTED_ITEMS).join(", ");
-    return `Browse ${name} from Haitech Medical: ${listed}${itemNames.length > LISTED_ITEMS ? " and more" : ""}. Supplied in India.`;
+    // A short stored description still says what the category is; keep it rather than dropping it.
+    const about = own ? ` ${/[.!?]$/.test(own) ? own : `${own}.`}` : "";
+    return `Browse ${name} from Haitech Medical: ${listed}${itemNames.length > LISTED_ITEMS ? " and more" : ""}.${about} Supplied in India.`;
 }
 
 const META_SUFFIX = " Supplied in India by Haitech Medical.";

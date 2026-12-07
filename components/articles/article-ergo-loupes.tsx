@@ -4,6 +4,7 @@ import { ArticleData } from "./articleTypes";
 export const articleErgoLoupes: ArticleData = {
     id: 6,
     title: "Ergo Loupes Explained: The Future of Comfort and Precision in Dentistry",
+    seoTitle: "Ergo Loupes Explained: Comfort and Precision",
     slug: "what-are-ergo-loupes",
     category: "Dental Equipment",
     summary:

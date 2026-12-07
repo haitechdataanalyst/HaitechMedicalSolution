@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: PageProps) {
         return getMetadata("articleNotFound");
     }
 
-    return getDynamicMetadata(article.title, article.excerpt, { path: `/support/articles/${article.slug}`, type: "article", image: article.imageSrc });
+    return getDynamicMetadata(article.seoTitle ?? article.title, article.excerpt, { path: `/support/articles/${article.slug}`, type: "article", image: article.imageSrc });
 }
 
 /**

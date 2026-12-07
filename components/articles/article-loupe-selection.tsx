@@ -4,6 +4,7 @@ import { ArticleData } from "./articleTypes";
 export const articleLoupeSelection: ArticleData = {
     id: 5,
     title: "How to Choose the Perfect Dental Loupes for Comfort, Precision, and Performance",
+    seoTitle: "How to Choose the Perfect Dental Loupes",
     slug: "choose-perfect-dental-loupes",
     category: "Dental Equipment",
     summary:

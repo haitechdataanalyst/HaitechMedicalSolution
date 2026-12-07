@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 /**
  * Canonical production origin. Canonicals, the sitemap, Open Graph URLs and
  * JSON-LD all resolve against this, so preview and local builds still point
- * search engines at the live site. Must match the Sitemap line in
- * public/robots.txt.
+ * search engines at the live site. app/robots.ts builds its Sitemap line from
+ * it, so the two cannot drift.
  */
 export const SITE_URL = "https://medical.haitech-group.com";
 export const SITE_NAME = "Haitech Medical Solutions";
@@ -38,14 +38,12 @@ const staticMetadataMap = {
     },
     ourFrames: {
         title: "Admetec Loupe Frames: 5 Styles",
-        description:
-            "Discover our premium frame collection for Admetec loupes. Available in multiple styles including Blues, Indie, Jazz, Soul, and Swing - each with a variety of colors to match your personality.",
+        description: "Explore Admetec loupe frames in five styles: Blues, Indie, Jazz, Soul and Swing. Each comes in a range of colours to match your personality.",
         path: "/our-frames",
     },
     ourHeadlights: {
         title: "Admetec LED Headlights for Loupes",
-        description:
-            "Discover our premium LED headlights for dental loupes. Choose from wireless Butterfly EVO series or reliable wired Orchid headlights. High-quality, ultra-lightweight, and designed for optimal illumination.",
+        description: "Admetec LED headlights for dental loupes: the wireless Butterfly EVO series and wired Orchid models. Ultra-lightweight, designed for optimal illumination.",
         path: "/our-headlights",
     },
     ourInstruments: {
@@ -55,22 +53,22 @@ const staticMetadataMap = {
         path: "/product-category/medesy",
     },
     support: {
-        title: "Support",
+        title: "Support: Contact, FAQs & Buying Guides",
         description: "Get help from Haitech Medical. Contact us or browse frequently asked questions.",
         path: "/support",
     },
     supportContact: {
-        title: "Contact Us",
+        title: "Contact Us: Dental Equipment Enquiries",
         description: "Get in touch with Haitech Medical. We're here to help with all your medical and dental equipment needs.",
         path: "/support/contact",
     },
     supportFaq: {
-        title: "Help Center",
+        title: "Help Center: Dental Equipment FAQs",
         description: "Find answers to frequently asked questions, browse guides, and get help with Haitech Medical products.",
         path: "/support/faq",
     },
     supportPolicies: {
-        title: "Policies",
+        title: "Privacy Policy and Terms & Conditions",
         description: "Read the Haitech Medical privacy policy and the terms and conditions that apply to quote requests, orders and use of this website.",
         path: "/support/policies",
     },
@@ -80,12 +78,12 @@ const staticMetadataMap = {
         path: "/support/policies/privacy",
     },
     supportTerms: {
-        title: "Terms & Conditions",
+        title: "Terms & Conditions for Quotes and Orders",
         description: "The terms and conditions that apply to using the Haitech Medical website, requesting quotes and placing orders.",
         path: "/support/policies/terms",
     },
     supportArticles: {
-        title: "Articles",
+        title: "Dental Equipment Guides & Articles",
         description: "Guides and articles on choosing, using and caring for dental loupes, headlights and other dental equipment.",
         path: "/support/articles",
     },

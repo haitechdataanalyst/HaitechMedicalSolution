@@ -5,6 +5,7 @@ import { AdmetecLink } from "@/components/brand/AdmetecText";
 export const articleLoupeMaintenance: ArticleData = {
     id: 3,
     title: "How to Clean and Maintain Your Loupes and Lights",
+    seoTitle: "How to Clean and Maintain Loupes and Lights",
     slug: "clean-maintain-loupes-lights",
     category: "Lights & Loupes",
     summary:

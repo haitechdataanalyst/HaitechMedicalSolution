@@ -3,6 +3,8 @@ import { ReactNode } from "react";
 export interface ArticleData {
     id: number;
     title: string;
+    /** Search-result title, 46 characters or fewer (the page adds " | Haitech Medical"). Falls back to title. */
+    seoTitle?: string;
     slug: string;
     category: string;
     excerpt: string;
